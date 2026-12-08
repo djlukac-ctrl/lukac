@@ -79,7 +79,11 @@
     document.querySelectorAll('[data-cms-image]').forEach((el) => {
       const key = el.dataset.cmsImage;
       const path = key && content[key] ? String(content[key]).trim() : '';
-      if (!path) return;
+      if (el.tagName === 'IMG' && el.hasAttribute('data-cms-image-alt')) {
+        const alt = String(content[el.dataset.cmsImageAlt] ?? '').trim();
+        if (path && alt) el.alt = alt;
+      }
+      if (!path && !el.hasAttribute('data-cms-image-alt')) return;
 
       const legacy = key && content[`${key}.position`] ? String(content[`${key}.position`]).trim().toLowerCase() : 'center';
       const legacyPair = legacyImagePositions[legacy] || [50, 50];
@@ -88,7 +92,7 @@
       const position = `${x}% ${y}%`;
 
       if (el.tagName === 'IMG') {
-        el.src = path;
+        if (path) el.src = path;
         el.style.objectFit = 'cover';
         el.style.objectPosition = position;
       } else {
@@ -199,7 +203,7 @@
       grid.replaceChildren(...cards);
     }
 
-    syncQuoteOptions(options);
+    if (document.querySelector('.home-quote__form')) syncQuoteOptions(options);
   }
 
   function escapeHtml(value) {
