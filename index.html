@@ -66,6 +66,21 @@
   <link rel="stylesheet" href="assets/css/formules.css?v=20260910-1">
   <link rel="stylesheet" href="assets/css/site-light.css?v=20260928-1">
   <link rel="stylesheet" href="assets/css/site-polish.css?v=20261110-5">
+  <style>
+    .home-event-directory{box-sizing:border-box;order:7;width:100%;max-width:var(--max,1280px);margin:0 auto;padding:40px 34px 56px}
+    .home-event-directory__head{border-top:1px solid rgba(255,255,255,.1);padding-top:30px;margin-bottom:22px}
+    .home-event-directory__head p{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#aaa7a2;margin:0 0 10px}
+    .home-event-directory__head h2{font:600 clamp(25px,3vw,39px)/1.12 'Space Grotesk',sans-serif;letter-spacing:-.035em;color:#fff;margin:0}
+    .home-event-directory__head h2 em{font-style:normal;color:#e32228}
+    .home-event-directory__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+    .home-event-directory__link{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:18px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:#111;color:#fff;text-decoration:none;transition:border-color .2s,background .2s}
+    .home-event-directory__number{font-size:10px;letter-spacing:.12em;color:#aaa7a2}
+    .home-event-directory__name{font-size:15px;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
+    .home-event-directory__arrow{margin-top:auto;color:#e32228;font-size:19px}
+    .home-event-directory__link:hover,.home-event-directory__link:focus-visible{border-color:#e32228;background:#181313}
+    @media(max-width:900px){.home-event-directory{padding:32px 22px 44px}.home-event-directory__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:620px){.home-event-directory{padding:24px 18px 38px}.home-event-directory__grid{grid-template-columns:1fr}.home-event-directory__link{flex-direction:row;align-items:center;padding:15px}.home-event-directory__arrow{margin:0 0 0 auto}}
+  </style>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -195,22 +210,7 @@
     </section>
 
 
-    <section id="evenements" aria-labelledby="evenements-title" style="max-width:1120px;margin:0 auto;padding:32px 24px 48px">
-      <div class="section-heading">
-        <p class="reviews-kicker">Vos événements</p>
-        <h2 id="evenements-title">Une prestation adaptée à chaque occasion.</h2>
-        <p>Découvrez comment je vous accompagne selon votre type d’événement.</p>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px">
-        <a href="/dj-mariage.html" style="display:block;padding:24px;border:1px solid #444;border-radius:16px;background:#111;color:#fff;text-decoration:none"><strong style="display:block;font-size:19px;margin-bottom:8px">Mariages</strong><span style="display:block;color:#aaa7a2;font-size:14px;line-height:1.6">Du vin d’honneur à la dernière danse.</span><span style="display:block;margin-top:16px;color:#ff666a;font-size:13px;font-weight:700">Découvrir →</span></a>
-        <a href="/dj-soiree-privee.html" style="display:block;padding:24px;border:1px solid #444;border-radius:16px;background:#111;color:#fff;text-decoration:none"><strong style="display:block;font-size:19px;margin-bottom:8px">Anniversaires &amp; soirées privées</strong><span style="display:block;color:#aaa7a2;font-size:14px;line-height:1.6">Anniversaires, retraites et fêtes de famille.</span><span style="display:block;margin-top:16px;color:#ff666a;font-size:13px;font-weight:700">Découvrir →</span></a>
-        <a href="/dj-entreprise.html" style="display:block;padding:24px;border:1px solid #444;border-radius:16px;background:#111;color:#fff;text-decoration:none"><strong style="display:block;font-size:19px;margin-bottom:8px">Soirées d’entreprise</strong><span style="display:block;color:#aaa7a2;font-size:14px;line-height:1.6">Repas du personnel et événements professionnels.</span><span style="display:block;margin-top:16px;color:#ff666a;font-size:13px;font-weight:700">Découvrir →</span></a>
-        <a href="/dj-association.html" style="display:block;padding:24px;border:1px solid #444;border-radius:16px;background:#111;color:#fff;text-decoration:none"><strong style="display:block;font-size:19px;margin-bottom:8px">Événements associatifs</strong><span style="display:block;color:#aaa7a2;font-size:14px;line-height:1.6">Fêtes locales et soirées dansantes.</span><span style="display:block;margin-top:16px;color:#ff666a;font-size:13px;font-weight:700">Découvrir →</span></a>
-        <a href="/dj-bar.html" style="display:block;padding:24px;border:1px solid #444;border-radius:16px;background:#111;color:#fff;text-decoration:none"><strong style="display:block;font-size:19px;margin-bottom:8px">Bars &amp; établissements festifs</strong><span style="display:block;color:#aaa7a2;font-size:14px;line-height:1.6">DJ sets et soirées à thème.</span><span style="display:block;margin-top:16px;color:#ff666a;font-size:13px;font-weight:700">Découvrir →</span></a>
-      </div>
-    </section>
-
-    <section class="formules-page home-formules" id="formules">
+<section class="formules-page home-formules" id="formules">
       <section class="formules-hero reveal">
         <p class="formules-kicker">Formules</p>
         <h1><span data-cms="formules.hero_title" style="color:inherit">Des formules sur mesure</span><br><span data-cms="formules.hero_highlight">pour votre événement.</span></h1>
@@ -278,6 +278,20 @@
           </div>
         </article>
       </div>
+    </section>
+
+    <section class="home-event-directory" id="evenements" aria-labelledby="evenements-title">
+      <div class="home-event-directory__head">
+        <p>Vos événements</p>
+        <h2 id="evenements-title">À chaque événement, <em>son ambiance.</em></h2>
+      </div>
+      <nav class="home-event-directory__grid" aria-label="Découvrez mes prestations par événement">
+        <a href="/dj-mariage.html" class="home-event-directory__link"><span class="home-event-directory__number">01</span><span class="home-event-directory__name">Mariages</span><span class="home-event-directory__arrow" aria-hidden="true">→</span></a>
+        <a href="/dj-soiree-privee.html" class="home-event-directory__link"><span class="home-event-directory__number">02</span><span class="home-event-directory__name">Anniversaires &amp; soirées privées</span><span class="home-event-directory__arrow" aria-hidden="true">→</span></a>
+        <a href="/dj-entreprise.html" class="home-event-directory__link"><span class="home-event-directory__number">03</span><span class="home-event-directory__name">Soirées d’entreprise</span><span class="home-event-directory__arrow" aria-hidden="true">→</span></a>
+        <a href="/dj-association.html" class="home-event-directory__link"><span class="home-event-directory__number">04</span><span class="home-event-directory__name">Événements associatifs</span><span class="home-event-directory__arrow" aria-hidden="true">→</span></a>
+        <a href="/dj-bar.html" class="home-event-directory__link"><span class="home-event-directory__number">05</span><span class="home-event-directory__name">Bars &amp; établissements festifs</span><span class="home-event-directory__arrow" aria-hidden="true">→</span></a>
+      </nav>
     </section>
 
   </main>
