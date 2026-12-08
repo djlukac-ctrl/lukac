@@ -367,6 +367,23 @@ function db(): PDO
     ]);
     $pdo->exec("UPDATE catalog_items SET name='DJ & Animateur', description='Prestation DJ avec animation au micro, jeux, quiz, blind test ou karaoké selon les envies.', updated_at=CURRENT_TIMESTAMP WHERE category='prestation' AND name='Animations interactives'");
 
+    // Refresh legacy SEO copy without overwriting custom editorial content.
+    $stmt->execute([
+        ':new' => 'Mariages, anniversaires, départs en retraite, soirées d’entreprise, événements associatifs et bars : je vous propose une prestation musicale et une animation adaptées à votre événement.',
+        ':key' => 'home.hero_lead',
+        ':old' => 'Mariages, anniversaires, soirées privées et événements professionnels : une prestation construite autour de vos invités, de votre lieu et de l’énergie du moment.',
+    ]);
+    $stmt->execute([
+        ':new' => 'DJ généraliste, je sélectionne et mixe des musiques de différentes générations et de styles variés, en adaptant mes sets à votre événement, à vos invités et à l’ambiance du moment.',
+        ':key' => 'prestations.dj.desc',
+        ':old' => 'Une ambiance sur mesure du début à la fin. Je m’adapte à votre événement et à vos invités pour créer une soirée dynamique, fluide et inoubliable.',
+    ]);
+    $stmt->execute([
+        ':new' => "Mariages, anniversaires et départs en retraite\nSoirées d’entreprise, associations et bars\nProgrammation musicale préparée avec vous\nAdaptation en direct selon l’ambiance",
+        ':key' => 'prestations.dj.items',
+        ':old' => "Mariages, anniversaires et soirées privées\nProgrammation musicale préparée avec vous\nAdaptation en direct selon l’ambiance",
+    ]);
+
     seed_reviews($pdo);
     seed_catalog($pdo);
     ensure_fee_catalog_items($pdo);
@@ -380,14 +397,14 @@ function default_content(): array
     return [
         'home.hero_line1' => 'Une soirée à votre image.',
         'home.hero_line2' => 'Une ambiance qui vous ressemble.',
-        'home.hero_lead' => 'Mariages, anniversaires, soirées privées et événements professionnels : une prestation construite autour de vos invités, de votre lieu et de l’énergie du moment.',
+        'home.hero_lead' => 'Mariages, anniversaires, départs en retraite, soirées d’entreprise, événements associatifs et bars : je vous propose une prestation musicale et une animation adaptées à votre événement.',
 
         'prestations.hero_title' => 'Des prestations pensées',
         'prestations.hero_highlight' => 'pour votre événement.',
         'prestations.hero_intro' => 'Chaque soirée est unique. Je vous propose des solutions sur mesure pour créer une ambiance qui vous ressemble, du début à la fin.',
         'prestations.dj.title' => 'DJ',
-        'prestations.dj.desc' => 'Une ambiance sur mesure du début à la fin. Je m’adapte à votre événement et à vos invités pour créer une soirée dynamique, fluide et inoubliable.',
-        'prestations.dj.items' => "Mariages, anniversaires et soirées privées\nProgrammation musicale préparée avec vous\nAdaptation en direct selon l’ambiance",
+        'prestations.dj.desc' => 'DJ généraliste, je sélectionne et mixe des musiques de différentes générations et de styles variés, en adaptant mes sets à votre événement, à vos invités et à l’ambiance du moment.',
+        'prestations.dj.items' => "Mariages, anniversaires et départs en retraite\nSoirées d’entreprise, associations et bars\nProgrammation musicale préparée avec vous\nAdaptation en direct selon l’ambiance",
         'prestations.animations.title' => 'DJ & Animateur',
         'prestations.animations.desc' => 'Une prestation DJ complète, enrichie d’animations au micro et de moments participatifs pour faire vivre votre soirée et créer une ambiance conviviale avec vos invités.',
         'prestations.animations.items' => "Karaoké\nQuiz musical et blind test\nJeux et animations personnalisées selon vos envies",
