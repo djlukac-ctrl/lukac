@@ -59,6 +59,11 @@ $definitions = [
         'formules.signature2.desc' => ['Description', 'textarea'],
         'formules.signature2.items' => ['Éléments inclus — 1 ligne par point', 'textarea'],
     ],
+    'Mariages' => ['events.mariage.image.alt' => ['Description alternative de la photo (ALT)', 'text']],
+    'Anniversaires & soirées privées' => ['events.privee.image.alt' => ['Description alternative de la photo (ALT)', 'text']],
+    'Soirées d’entreprise' => ['events.entreprise.image.alt' => ['Description alternative de la photo (ALT)', 'text']],
+    'Événements associatifs' => ['events.association.image.alt' => ['Description alternative de la photo (ALT)', 'text']],
+    'Bars & établissements festifs' => ['events.bar.image.alt' => ['Description alternative de la photo (ALT)', 'text']],
 ];
 
 $imageSlots = [
@@ -71,6 +76,11 @@ $imageSlots = [
     'Formule Expérience' => ['formules_experience' => ['formules.experience.image', 'Image de la formule Expérience']],
     'Pack Instant Magique' => ['signature_1' => ['formules.signature1.image', 'Image du Pack Instant Magique']],
     'Pack Instant Magique Signature' => ['signature_2' => ['formules.signature2.image', 'Image du Pack Instant Magique Signature']],
+    'Mariages' => ['events_mariage' => ['events.mariage.image', 'Photo principale — Mariages']],
+    'Anniversaires & soirées privées' => ['events_privee' => ['events.privee.image', 'Photo principale — Anniversaires & soirées privées']],
+    'Soirées d’entreprise' => ['events_entreprise' => ['events.entreprise.image', 'Photo principale — Soirées d’entreprise']],
+    'Événements associatifs' => ['events_association' => ['events.association.image', 'Photo principale — Événements associatifs']],
+    'Bars & établissements festifs' => ['events_bar' => ['events.bar.image', 'Photo principale — Bars & établissements festifs']],
 ];
 
 $legacyPositions = [
@@ -96,6 +106,11 @@ $pages = [
         'label' => 'Formules',
         'description' => 'Introduction et contenu des formules Essentiel, Ambiance et Expérience.',
         'groups' => ['Formules — introduction', 'Formule Essentiel', 'Formule Ambiance', 'Formule Expérience'],
+    ],
+    'evenements' => [
+        'label' => 'Événements',
+        'description' => 'Photos principales et descriptions alternatives des cinq pages événementielles.',
+        'groups' => ['Mariages', 'Anniversaires & soirées privées', 'Soirées d’entreprise', 'Événements associatifs', 'Bars & établissements festifs'],
     ],
 ];
 
@@ -220,7 +235,7 @@ admin_header('Contenu du site', 'contenu');
     <h2><?= e($pages[$page]['label']) ?></h2>
     <p><?= e($pages[$page]['description']) ?></p>
   </div>
-  <a class="btn" href="../index.html" target="_blank" rel="noopener">Voir la page ↗</a>
+  <?php if ($page !== 'evenements'): ?><a class="btn" href="../index.html" target="_blank" rel="noopener">Voir la page ↗</a><?php endif; ?>
 </div>
 
 <p class="content-help">Modifie uniquement le contenu de cette page. Les images acceptées sont JPG, PNG et WEBP, jusqu’à 5 Mo. Les deux curseurs permettent d’ajuster précisément le cadrage.</p>
@@ -231,21 +246,24 @@ admin_header('Contenu du site', 'contenu');
     <?php foreach ($visibleGroups as $groupTitle): $fields = $definitions[$groupTitle] ?? []; ?>
       <section class="form-card">
         <h2><?= e($groupTitle) ?></h2>
+        <?php $eventLinks = ['Mariages' => 'dj-mariage.html', 'Anniversaires & soirées privées' => 'dj-soiree-privee.html', 'Soirées d’entreprise' => 'dj-entreprise.html', 'Événements associatifs' => 'dj-association.html', 'Bars & établissements festifs' => 'dj-bar.html']; if ($page === 'evenements' && isset($eventLinks[$groupTitle])): ?><p><a class="btn" href="../<?= e($eventLinks[$groupTitle]) ?>" target="_blank" rel="noopener">Voir la page ↗</a></p><?php endif; ?>
         <?php if (!empty($imageSlots[$groupTitle])): ?>
           <div class="content-images">
             <?php foreach ($imageSlots[$groupTitle] as $token => [$imageKey, $imageLabel]):
               $currentImage = trim((string)($content[$imageKey] ?? ''));
+              $previewImage = $currentImage ?: (str_starts_with($imageKey, 'events.') ? 'assets/img/hero-lukac.png' : '');
               $legacy = (string)($content[$imageKey . '.position'] ?? 'center');
               [$legacyX, $legacyY] = $legacyPositions[$legacy] ?? [50, 50];
               $currentX = clamp_percent($content[$imageKey . '.position_x'] ?? null, $legacyX);
               $currentY = clamp_percent($content[$imageKey . '.position_y'] ?? null, $legacyY);
             ?>
               <div class="content-image-editor" data-image-editor>
-                <div class="content-image-editor__preview <?= $currentImage ? 'has-image' : '' ?>" data-image-preview<?= $currentImage ? ' style="background-image:url(../' . e($currentImage) . ');background-position:' . e((string)$currentX) . '% ' . e((string)$currentY) . '%"' : '' ?>>
-                  <?php if (!$currentImage): ?><span>Aucune image personnalisée</span><?php endif; ?>
+                <div class="content-image-editor__preview <?= $previewImage ? 'has-image' : '' ?>" data-image-preview<?= $previewImage ? ' style="background-image:url(../' . e($previewImage) . ');background-position:' . e((string)$currentX) . '% ' . e((string)$currentY) . '%"' : '' ?>>
+                  <?php if (!$previewImage): ?><span>Aucune image personnalisée</span><?php endif; ?>
                 </div>
                 <div class="content-image-editor__controls">
                   <strong><?= e($imageLabel) ?></strong>
+                  <?php if (!$currentImage && $previewImage): ?><small>Photo par défaut</small><?php endif; ?>
                   <label class="field"><span>Choisir / remplacer l’image</span><input type="file" name="images[<?= e($token) ?>]" accept="image/jpeg,image/png,image/webp"></label>
                   <label class="field">
                     <span>Position horizontale : <b data-x-value><?= e((string)$currentX) ?>%</b></span>
@@ -256,7 +274,7 @@ admin_header('Contenu du site', 'contenu');
                     <input type="range" min="0" max="100" step="1" value="<?= e((string)$currentY) ?>" name="image_y[<?= e($token) ?>]" data-image-y>
                   </label>
                   <button class="btn" type="button" data-image-center>Recentrer l’image</button>
-                  <?php if ($currentImage): ?><label class="content-image-remove"><input type="checkbox" name="remove_image[<?= e($token) ?>]" value="1"> Supprimer l’image actuelle</label><?php endif; ?>
+                  <?php if ($currentImage): ?><label class="content-image-remove"><input type="checkbox" name="remove_image[<?= e($token) ?>]" value="1"> <?= $page === 'evenements' ? 'Revenir à la photo par défaut' : 'Supprimer l’image actuelle' ?></label><?php endif; ?>
                 </div>
               </div>
             <?php endforeach; ?>
@@ -292,6 +310,17 @@ document.querySelectorAll('[data-image-editor]').forEach((editor) => {
     if (xv) xv.textContent = `${x.value}%`;
     if (yv) yv.textContent = `${y.value}%`;
   };
+  const file = editor.querySelector('input[type="file"]');
+  let previewUrl = null;
+  file?.addEventListener('change', () => {
+    if (!file.files?.[0] || !preview) return;
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = URL.createObjectURL(file.files[0]);
+    preview.style.backgroundImage = 'url("' + previewUrl + '")';
+    preview.classList.add('has-image');
+    preview.querySelector('span')?.remove();
+    update();
+  });
   x?.addEventListener('input', update);
   y?.addEventListener('input', update);
   center?.addEventListener('click', () => { x.value = 50; y.value = 50; update(); });
