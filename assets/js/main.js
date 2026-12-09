@@ -332,11 +332,13 @@ if (menuToggle && mobileNav) {
 document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
 
 // Navigation dans l'ordre réel des blocs de la page.
+const isHomeNavigation = Boolean(homeHero && reviewsSection && homePrestations);
+const homeNavPrefix = isHomeNavigation ? '' : '/';
 const navItems = [
-  ['Accueil', '#top'],
-  ['Avis clients', '#avis'],
-  ['Prestations', '#prestations'],
-  ['Formules', '#formules']
+  ['Accueil', isHomeNavigation ? '#top' : '/'],
+  ['Avis clients', homeNavPrefix + '#avis'],
+  ['Prestations', homeNavPrefix + '#prestations'],
+  ['Formules', homeNavPrefix + '#formules']
 ];
 
 const desktopNav = document.querySelector('.desktop-nav');
@@ -345,7 +347,7 @@ if (desktopNav) {
 }
 
 if (mobileNav) {
-  mobileNav.innerHTML = navItems.map(([label, href]) => `<a href="${href}">${label}</a>`).join('') + '<a class="mobile-nav__cta" href="#devis">Demander un devis</a>';
+  mobileNav.innerHTML = navItems.map(([label, href]) => `<a href="${href}">${label}</a>`).join('') + '<a class="mobile-nav__cta" href="' + (isHomeNavigation ? '#devis' : '/devis.php') + '">Demander un devis</a>';
   mobileNav.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
