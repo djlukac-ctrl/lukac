@@ -67,19 +67,25 @@
   <link rel="stylesheet" href="assets/css/site-light.css?v=20260928-1">
   <link rel="stylesheet" href="assets/css/site-polish.css?v=20261110-5">
   <style>
-    .home-event-directory{box-sizing:border-box;order:7;width:100%;max-width:var(--max,1280px);margin:0 auto;padding:40px 34px 56px}
-    .home-event-directory__head{border-top:1px solid rgba(255,255,255,.1);padding-top:30px;margin-bottom:22px}
-    .home-event-directory__head p{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#aaa7a2;margin:0 0 10px}
-    .home-event-directory__head h2{font:600 clamp(25px,3vw,39px)/1.12 'Space Grotesk',sans-serif;letter-spacing:-.035em;color:#fff;margin:0}
-    .home-event-directory__head h2 em{font-style:normal;color:#e32228}
-    .home-event-directory__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-    .home-event-directory__link{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:18px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:#111;color:#fff;text-decoration:none;transition:border-color .2s,background .2s}
-    .home-event-directory__number{font-size:10px;letter-spacing:.12em;color:#aaa7a2}
-    .home-event-directory__name{font-size:15px;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
-    .home-event-directory__arrow{margin-top:auto;color:#e32228;font-size:19px}
-    .home-event-directory__link:hover,.home-event-directory__link:focus-visible{border-color:#e32228;background:#181313}
-    @media(max-width:900px){.home-event-directory{padding:32px 22px 44px}.home-event-directory__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    @media(max-width:620px){.home-event-directory{padding:24px 18px 38px}.home-event-directory__grid{grid-template-columns:1fr}.home-event-directory__link{flex-direction:row;align-items:center;padding:15px}.home-event-directory__arrow{margin:0 0 0 auto}}
+    .home-event-directory{box-sizing:border-box;order:2;width:100%;max-width:var(--max,1280px);margin:0 auto;padding:32px 34px 48px;scroll-margin-top:96px}
+    .home-event-directory__head{margin-bottom:24px;text-align:center}
+    .home-event-directory__head p{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#c93431;margin:0 0 10px}
+    .home-event-directory__head h2{font:600 clamp(28px,3.2vw,43px)/1.12 'Space Grotesk',sans-serif;letter-spacing:-.035em;color:#181716;margin:0}
+    .home-event-directory__head h2 em{font-style:normal;color:#c93431}
+    .home-event-directory__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+    .home-event-directory__link{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid rgba(24,23,22,.12);border-radius:16px;background:#fff;color:#181716;text-decoration:none;box-shadow:0 6px 20px rgba(24,23,22,.06);transition:border-color .2s,box-shadow .2s,transform .2s}
+    .home-event-directory__visual{aspect-ratio:16/9;overflow:hidden;background:#181716}
+    .home-event-directory__visual img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+    .home-event-directory__copy{display:flex;flex:1;flex-direction:column;gap:8px;padding:15px}
+    .home-event-directory__name{font:600 16px/1.3 'Space Grotesk',sans-serif;overflow-wrap:anywhere}
+    .home-event-directory__desc{font-size:12px;line-height:1.55;color:#6f6862}
+    .home-event-directory__arrow{margin-top:auto;padding-top:8px;color:#c93431;font-size:12px;font-weight:700}
+    .home-event-directory__link:hover,.home-event-directory__link:focus-visible{border-color:#c93431;box-shadow:0 12px 26px rgba(24,23,22,.12);transform:translateY(-3px)}
+    .home-event-directory__link:hover img{transform:scale(1.05)}
+    @media(prefers-reduced-motion:reduce){.home-event-directory__link,.home-event-directory__visual img{transition:none}.home-event-directory__link:hover,.home-event-directory__link:focus-visible,.home-event-directory__link:hover img{transform:none}}
+    @media(max-width:1050px){.home-event-directory__grid{grid-template-columns:repeat(6,minmax(0,1fr))}.home-event-directory__link{grid-column:span 2}.home-event-directory__link:nth-child(n+4){grid-column:span 3}}
+    @media(max-width:620px){.home-event-directory{padding:24px 18px 38px}.home-event-directory__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-event-directory__link,.home-event-directory__link:nth-child(n+4){grid-column:auto}.home-event-directory__link:last-child{grid-column:1/-1}.home-event-directory__link:last-child .home-event-directory__visual{aspect-ratio:3/1}.home-event-directory__copy{padding:12px}.home-event-directory__name{font-size:15px}}
+    @media(max-width:350px){.home-event-directory__grid{grid-template-columns:1fr}.home-event-directory__link:last-child .home-event-directory__visual{aspect-ratio:16/9}}
   </style>
 </head>
 <body>
@@ -167,6 +173,35 @@
         <blockquote class="review reveal reveal--delay"><div class="review__recommendation">Cyrille recommande <span>Luka C.</span></div><div class="review__date">10 mars 2025</div><p>Une très bonne soirée, parfaitement animée, avec une musique au top. Une prestation chaleureusement recommandée pour de futurs événements.</p></blockquote>
       </div>
       <div class="reviews-actions reveal"><a class="btn--primary" href="https://www.facebook.com/profile.php?id=100093212362664&sk=reviews" target="_blank" rel="noopener noreferrer">Laisser un avis <span>→</span></a></div>
+    </section>
+
+    <section class="home-event-directory" id="evenements" aria-labelledby="evenements-title">
+      <div class="home-event-directory__head">
+        <p>Vos événements</p>
+        <h2 id="evenements-title">À chaque événement, <em>son ambiance.</em></h2>
+      </div>
+      <nav class="home-event-directory__grid" aria-label="Découvrez mes prestations par événement">
+        <a href="/dj-mariage.html" class="home-event-directory__link">
+          <div class="home-event-directory__visual"><img src="/assets/img/hero-lukac.png" data-cms-image="events.mariage.image" alt="" loading="lazy" decoding="async" width="480" height="270"></div>
+          <div class="home-event-directory__copy"><span class="home-event-directory__name">Mariages</span><span class="home-event-directory__desc">Une soirée à la hauteur de votre union.</span><span class="home-event-directory__arrow">Découvrir <span aria-hidden="true">→</span></span></div>
+        </a>
+        <a href="/dj-soiree-privee.html" class="home-event-directory__link">
+          <div class="home-event-directory__visual"><img src="/assets/img/hero-lukac.png" data-cms-image="events.privee.image" alt="" loading="lazy" decoding="async" width="480" height="270"></div>
+          <div class="home-event-directory__copy"><span class="home-event-directory__name">Anniversaires &amp; soirées privées</span><span class="home-event-directory__desc">Partagez des moments inoubliables.</span><span class="home-event-directory__arrow">Découvrir <span aria-hidden="true">→</span></span></div>
+        </a>
+        <a href="/dj-entreprise.html" class="home-event-directory__link">
+          <div class="home-event-directory__visual"><img src="/assets/img/hero-lukac.png" data-cms-image="events.entreprise.image" alt="" loading="lazy" decoding="async" width="480" height="270"></div>
+          <div class="home-event-directory__copy"><span class="home-event-directory__name">Soirées d’entreprise</span><span class="home-event-directory__desc">Rassemblez vos collaborateurs.</span><span class="home-event-directory__arrow">Découvrir <span aria-hidden="true">→</span></span></div>
+        </a>
+        <a href="/dj-association.html" class="home-event-directory__link">
+          <div class="home-event-directory__visual"><img src="/assets/img/hero-lukac.png" data-cms-image="events.association.image" alt="" loading="lazy" decoding="async" width="480" height="270"></div>
+          <div class="home-event-directory__copy"><span class="home-event-directory__name">Événements associatifs</span><span class="home-event-directory__desc">Faites vivre vos manifestations.</span><span class="home-event-directory__arrow">Découvrir <span aria-hidden="true">→</span></span></div>
+        </a>
+        <a href="/dj-bar.html" class="home-event-directory__link">
+          <div class="home-event-directory__visual"><img src="/assets/img/hero-lukac.png" data-cms-image="events.bar.image" alt="" loading="lazy" decoding="async" width="480" height="270"></div>
+          <div class="home-event-directory__copy"><span class="home-event-directory__name">Bars &amp; établissements festifs</span><span class="home-event-directory__desc">Donnez du rythme à votre établissement.</span><span class="home-event-directory__arrow">Découvrir <span aria-hidden="true">→</span></span></div>
+        </a>
+      </nav>
     </section>
 
     <section class="prestations-page home-prestations" id="prestations">
@@ -280,19 +315,7 @@
       </div>
     </section>
 
-    <section class="home-event-directory" id="evenements" aria-labelledby="evenements-title">
-      <div class="home-event-directory__head">
-        <p>Vos événements</p>
-        <h2 id="evenements-title">À chaque événement, <em>son ambiance.</em></h2>
-      </div>
-      <nav class="home-event-directory__grid" aria-label="Découvrez mes prestations par événement">
-        <a href="/dj-mariage.html" class="home-event-directory__link"><span class="home-event-directory__number">01</span><span class="home-event-directory__name">Mariages</span><span class="home-event-directory__arrow" aria-hidden="true">→</span></a>
-        <a href="/dj-soiree-privee.html" class="home-event-directory__link"><span class="home-event-directory__number">02</span><span class="home-event-directory__name">Anniversaires &amp; soirées privées</span><span class="home-event-directory__arrow" aria-hidden="true">→</span></a>
-        <a href="/dj-entreprise.html" class="home-event-directory__link"><span class="home-event-directory__number">03</span><span class="home-event-directory__name">Soirées d’entreprise</span><span class="home-event-directory__arrow" aria-hidden="true">→</span></a>
-        <a href="/dj-association.html" class="home-event-directory__link"><span class="home-event-directory__number">04</span><span class="home-event-directory__name">Événements associatifs</span><span class="home-event-directory__arrow" aria-hidden="true">→</span></a>
-        <a href="/dj-bar.html" class="home-event-directory__link"><span class="home-event-directory__number">05</span><span class="home-event-directory__name">Bars &amp; établissements festifs</span><span class="home-event-directory__arrow" aria-hidden="true">→</span></a>
-      </nav>
-    </section>
+    
 
   </main>
 
@@ -304,7 +327,7 @@
   </footer>
 
   <script src="assets/js/main.js?v=20261008-1"></script>
-  <script src="assets/js/cms.js?v=20260922-4"></script>
+  <script src="assets/js/cms.js?v=20261209-1"></script>
   <script src="assets/js/quote-selection-guard.js?v=20260922-3"></script>
   <script src="assets/js/partners.js?v=20261109-1"></script>
   <script src="assets/js/polish.js?v=20260928-1"></script>
