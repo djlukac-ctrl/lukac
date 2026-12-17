@@ -1348,3 +1348,111 @@ tbody tr:hover{
   padding:0 6px!important;
   font-size:9px!important;
 }
+
+
+/* =========================================================
+   Administration Luka C — thème clair, décembre 2026
+   Palette commune, y compris les modules à styles locaux.
+   ========================================================= */
+:root{
+  color-scheme:light;
+  --bg:#f4f6f9;--panel:#fff;--panel2:#f8fafc;
+  --text:#202632;--muted:#596575;--line:#dce2e9;
+  --accent:#c82330;--warm:#a36a13;--green:#287445;--yellow:#94600d;--red:#b42330;
+  --admin-shadow:0 4px 18px rgba(26,39,58,.055);
+}
+body:not(.login-page),.admin-main,body.login-page{background:var(--bg)!important;color:var(--text)!important}
+.admin-shell::before,.login-page::before,.login-page::after,.login-stage{display:none!important}
+.admin-sidebar{background:#fff!important;border-color:var(--line)!important;box-shadow:none!important}
+.admin-brand,.admin-sidebar__bottom,.admin-nav__group + .admin-nav__group{border-color:var(--line)!important}
+.admin-brand span,.admin-nav__label,.admin-nav__group:nth-child(2) .admin-nav__label{color:var(--muted)!important}
+.admin-brand img,.login-brand-wrap img{filter:none!important}
+.admin-brand::after,.admin-nav__group:nth-child(2)::before{display:none}
+.admin-sidebar nav a,.admin-sidebar__bottom a,.admin-sidebar__bottom button{color:#465365!important}
+.admin-sidebar nav a:hover,.admin-sidebar__bottom a:hover,.admin-sidebar__bottom button:hover{background:#f1f4f8!important;color:var(--text)!important;border-color:var(--line)!important}
+.admin-sidebar nav a.is-active{background:#fff0f1!important;color:#a91e28!important;border-color:#f5d6d9!important;box-shadow:inset 3px 0 0 var(--accent)!important}
+.admin-nav__group a.is-active::after{display:none}
+.admin-nav__icon,.admin-nav__group a:hover .admin-nav__icon{background:#f4f6f9;color:#596575;border-color:var(--line)}
+.admin-nav__group a.is-active .admin-nav__icon{background:#fbe2e4;color:#a91e28;border-color:#f1c4c8;box-shadow:none}
+.admin-topbar{border-color:var(--line)}
+.admin-topbar::after{box-shadow:none}
+.admin-topbar h1{color:var(--text)!important;text-shadow:none}
+.admin-topbar>div>span,.dashboard-intro__eyebrow,.quote-section-kicker,.content-page-heading__eyebrow,.docs-card__head span,.catalogue-section__head span,.formula-builder__head span{color:var(--accent)!important}
+.admin-notification,.admin-notification:hover{background:#fff!important;color:var(--text)!important;border-color:var(--line)!important;box-shadow:var(--admin-shadow)!important}
+.admin-notification.has-alert{background:#fff0f1!important;border-color:#f1c4c8!important}
+.admin-notification__count{border-color:var(--bg)!important}
+.admin-card,.form-card,.admin-table-wrap,.availability-year,.dashboard-intro,.dashboard-panel,.dashboard-side .dashboard-panel,.dashboard-calendar,.content-page-heading,.content-groups .form-card,.manual-card,.dark-card,.prestations-stat,.prestations-panel,.docs-card,.catalogue-section,.equipment-metric,.equipment-section,.formula-builder,.reserved-add,.reserved-row,.review-admin-card,.login-card{
+  background:var(--panel)!important;color:var(--text)!important;border-color:var(--line)!important;box-shadow:var(--admin-shadow)!important
+}
+.dashboard-intro::before,.content-page-heading::before{display:none}
+.admin-topbar h1,.admin-shell h2,.admin-shell h3,.admin-shell h4,.dashboard-watch__row strong,.dashboard-watch__row:nth-child(2) strong,.dashboard-watch__row:nth-child(3) strong,.dashboard-watch__row:nth-child(4) strong,.dashboard-visitor strong,.dashboard-panel tbody td:first-child strong,table strong,.quote-meta strong,.dashboard-todo__top strong,.detail-field strong,.prestations-stat strong,.prestation-date strong,.prestation-client strong,.prestation-event strong,.docs-source strong,.quote-line__name strong,.quote-line__total,.docs-cost strong,.docs-summary__item strong,.docs-list__item strong,.catalogue-private strong,.catalogue-summary__main strong,.catalogue-summary__price strong,.equipment-metric strong,.equipment-name strong,.equipment-value strong,.formula-equipment-option strong,.reserved-row__date strong,.content-image-editor__controls strong,.login-card h1{
+  color:var(--text)!important;text-shadow:none!important
+}
+.dashboard-watch__alert,.dashboard-watch__row strong.dashboard-watch__alert,.dashboard-visitor:nth-child(1) strong,.dashboard-visitor:nth-child(3) strong,.equipment-metric--accent strong,.equipment-value--pricing strong,.formula-card__price strong{color:var(--accent)!important;text-shadow:none!important}
+.admin-card__label,.field label,.field>span,.content-help,.dashboard-intro p,.dashboard-panel__head p,.dashboard-watch__row span,.dashboard-visitor span,.dashboard-panel tbody td:first-child span,.dashboard-todo__meta,.calendar-legend,.calendar-weekdays div,.calendar-empty,.calendar-event span,.manual-head p,.manual-form .field label,.detail-lead,.detail-field span,.detail-field small,.tracking-form .field label,.tracking-check small,.money-box span,.prestations-stat span,.prestations-stat small,.prestations-panel__head p,.prestation-date span,.prestation-client span,.prestation-event span,.prestation-money,.prestation-empty,.docs-field label,.docs-field small,.docs-source,.docs-section__title span,.quote-line__name small,.quote-line label,.docs-cost span,.docs-cost small,.docs-summary__item span,.docs-list__item small,.docs-empty,.catalogue-intro,.catalogue-private,.catalogue-count,.catalogue-summary__main span,.catalogue-summary__price span,.catalogue-summary__state,.catalogue-field label,.catalogue-active,.catalogue-add summary,.equipment-intro,.equipment-metric span,.equipment-metric small,.equipment-section__head span,.equipment-name span,.equipment-value span,.equipment-field label,.equipment-active,.equipment-add summary,.equipment-empty,.formula-builder__head p,.formula-card__price span,.formula-equipment-option small,.formula-card__footer span,.reserved-intro,.reserved-add__field label,.reserved-row__date span,.reserved-empty,.reserved-past summary,.review-admin-card__meta,.review-empty,.login-kicker,.login-card>p,.login-card .field label{color:var(--muted)!important}
+.admin-link,.dashboard-todo__action,.quote-project p,.quote-message,.quote-choice li,.review-admin-card p,.review-check{color:#354254!important}
+.admin-link:hover,.dashboard-todo__action:hover,.catalogue-add summary:hover,.reserved-past summary:hover{color:var(--accent)!important;text-shadow:none!important}
+.dashboard-panel__head,.dashboard-calendar__head,.calendar-legend,.calendar-weekdays,.dashboard-watch__row,.prestations-panel__head,.docs-card__head,.catalogue-section__head,.catalogue-item,.catalogue-add,.equipment-section__head,.equipment-item,.equipment-add,.formula-builder__head,.formula-card,.formula-card__footer,.review-admin-card__bottom,.availability-row,.content-groups .form-card>h2{border-color:var(--line)!important}
+.dashboard-panel__head,.content-groups .form-card>h2{background:#f8fafc!important}
+.dashboard-panel .admin-table-wrap,table{background:transparent!important}
+.dashboard-panel table thead,th{background:#f8fafc!important;color:var(--muted)!important}
+td{color:var(--text)!important}
+th,td{border-bottom-color:var(--line)!important}
+tbody tr:hover,.dashboard-panel tbody tr:hover{background:#f3f6fa!important}
+.dashboard-visitor,.dashboard-shortcuts__list a,.quote-meta div,.quote-project,.quote-choice,.content-image-editor,.dashboard-todo__item,.dashboard-todo__task,.dashboard-todo__empty,.manual-check,.detail-field,.tracking-check,.money-box,.meeting-card,.meeting-status label,.prestation-row,.quote-add,.quote-line,.docs-cost,.docs-summary__item,.docs-list__item,.docs-empty,.catalogue-count,.catalogue-form,.catalogue-add details,.equipment-form,.equipment-add details,.formula-equipment-option,.reserved-empty{
+  background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important;box-shadow:none!important
+}
+.dashboard-shortcuts__list a:hover,.dashboard-todo__item:hover,.prestation-row:hover,.docs-list__item:hover,.reserved-row:hover,.catalogue-summary:hover,.equipment-summary:hover,.catalogue-item[open]{background:#f0f3f7!important;border-color:#cdd5df!important;color:var(--text)!important}
+.dashboard-todo__task--urgent,.manual-error,.equipment-state--watch,.equipment-state--replace,.follow-pill.is-todo,.reserved-delete{background:#fff0f1!important;color:#a91e28!important;border-color:#f0c5ca!important}
+.dashboard-todo__task--wait,.follow-pill,.equipment-state,.docs-status{background:#f0f3f7!important;color:#465365!important;border-color:var(--line)!important}
+.follow-pill.is-done,.docs-status--accepted,.review-visibility.is-on{background:#e8f5ec!important;color:#22663b!important;border-color:#bdddc7!important}
+.docs-status--sent{background:#fff5df!important;color:#85540b!important;border-color:#ebd5a5!important}
+.docs-status--refused{background:#fff0f1!important;color:#a91e28!important;border-color:#f0c5ca!important}
+.docs-status--expired,.review-visibility.is-off{background:#edf0f4!important;color:#596575!important}
+.equipment-metric--accent,.docs-summary__item--total,.docs-source,.catalogue-private{background:#fff5f5!important;border-color:#f1c9cd!important}
+.equipment-value--pricing span,.equipment-delete{color:#a91e28!important}
+.field input,.field textarea,.field select,.availability-row select,.content-groups .field input,.content-groups .field textarea,.content-image-editor__controls input[type=file],.docs-field input,.docs-field textarea,.docs-field select,.quote-add select,.quote-line input,.catalogue-field input,.catalogue-field textarea,.catalogue-field select,.equipment-field input,.equipment-field select,.equipment-field textarea,.reserved-add input,.login-card .field input{
+  background:#fff!important;color:var(--text)!important;border-color:#cbd4df!important;box-shadow:none!important
+}
+.admin-shell input::placeholder,.admin-shell textarea::placeholder,.login-card input::placeholder{color:#758193}
+.admin-shell input:focus,.admin-shell textarea:focus,.admin-shell select:focus,.login-card .field input:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px rgba(200,35,48,.10)!important}
+.admin-shell input[type=checkbox],.admin-shell input[type=radio]{accent-color:var(--accent)}
+.admin-shell select option,.login-card select option{background:#fff;color:var(--text)}
+.admin-actions--sticky{background:rgba(255,255,255,.96)!important;border-color:var(--line)!important;box-shadow:0 -4px 18px rgba(26,39,58,.07)!important}
+.btn,.content-page-heading .btn,.calendar-nav,.quote-line__remove{background:#fff!important;color:var(--text)!important;border-color:#cbd4df!important;box-shadow:none!important}
+.btn:hover,.content-page-heading .btn:hover,.calendar-nav:hover,.quote-line__remove:hover{background:#f0f3f7!important;color:var(--text)!important;border-color:#aab8c8!important}
+.btn--primary,.content-page-heading .btn--primary,.login-card .btn--primary{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important;box-shadow:none!important}
+.btn--primary:hover,.content-page-heading .btn--primary:hover,.login-card .btn--primary:hover{background:#a91e28!important;color:#fff!important;border-color:#a91e28!important}
+.btn--danger,.equipment-delete{color:#a91e28!important;border-color:#f0c5ca!important;background:#fff0f1!important}
+.reserved-delete:hover{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
+.status{background:#edf0f4!important;color:#465365!important;border-color:transparent!important;box-shadow:none!important}
+.status--new,.status--refused,.flash--error{background:#fff0f1!important;color:#a91e28!important;border-color:#f0c5ca!important}
+.status--accepted,.status--booked,.flash--success{background:#e8f5ec!important;color:#22663b!important;border-color:#bdddc7!important}
+.status--contacted,.status--sent,.status--quote_sent{background:#fff5df!important;color:#85540b!important;border-color:#ebd5a5!important}
+.status--archived,.status--read{color:#596575!important}
+.content-page-nav__item{background:#fff!important;color:#465365!important;border-color:var(--line)!important;box-shadow:none!important}
+.content-page-nav__item:hover{background:#f8fafc!important;color:var(--text)!important;border-color:#cbd4df!important}
+.content-page-nav__item.is-active{background:#fff0f1!important;color:#a91e28!important;border-color:#f0c5ca!important;box-shadow:inset 0 -2px 0 var(--accent)!important}
+.content-page-nav__item:before{color:var(--muted)!important}
+.content-page-nav__item.is-active:before{color:var(--accent)!important}
+.content-page-nav__item:after,.content-page-heading:after{border-color:var(--line)!important;box-shadow:none!important}
+.content-image-editor__preview{background-color:#eef1f5!important;color:var(--muted)!important;border-color:#cbd4df!important}
+.content-image-editor__preview.has-image:after{background:rgba(255,255,255,.92)!important;color:var(--text)!important}
+.content-image-remove{background:#fff0f1!important;color:#a91e28!important}
+.quote-meta span,.quote-project>span,.quote-choice p,.content-page-heading p,.content-groups .field label,.content-groups .field>span{color:var(--muted)!important}
+.calendar-day{background:#fff!important;border-color:var(--line)!important}
+.calendar-day.is-outside{background:#f3f5f8!important}
+.calendar-day__num{color:#354254!important}
+.calendar-day.is-outside .calendar-day__num{color:#8490a0!important}
+.calendar-day.is-today{background:#fff5f5!important}
+.calendar-day.is-today .calendar-day__num{background:var(--accent)!important;color:#fff!important}
+.calendar-event{background:#fff0f1!important;color:#8f1b25!important;border-color:#f0c5ca!important;border-left-color:var(--accent)!important}
+.calendar-event:hover{background:#fbe2e4!important}
+.calendar-event--meeting{background:#eaf1fa!important;color:#254d7a!important;border-color:#c8d9ed!important;border-left-color:#4978af!important}
+.calendar-event--meeting:hover{background:#dce9f8!important}
+.calendar-dot--meeting{background:#4978af!important}
+.login-card{backdrop-filter:none!important}
+.login-card::before,.login-card::after{display:none!important}
+.login-card .field label{color:var(--muted)!important}
+@media(max-width:980px){.admin-sidebar{border-right:0!important;border-bottom:1px solid var(--line)!important}}
+@media print{body:not(.login-page),.admin-main{background:#fff!important}}
