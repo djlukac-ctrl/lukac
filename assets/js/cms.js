@@ -309,9 +309,15 @@
 
   function applyReviews(reviews) {
     const grid = document.querySelector('.reviews-grid');
-    if (!grid || !Array.isArray(reviews) || reviews.length === 0) return;
+    if (!grid || !Array.isArray(reviews)) return;
+    if (reviews.length === 0) {
+      const message = document.createElement('p');
+      message.textContent = 'Retrouvez les avis clients sur ma page Facebook.';
+      grid.replaceChildren(message);
+      return;
+    }
 
-    const cards = reviews.slice(0, Number(grid.dataset.reviewLimit) === 5 ? 5 : 3).map((review) => {
+    const cards = reviews.slice(0, 3).map((review) => {
       const blockquote = document.createElement('blockquote');
       blockquote.className = 'review';
 
