@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="DJ généraliste et animateur pour mariages, anniversaires, soirées d’entreprise, associations et bars. Haute-Marne, Marne, Aube, Meuse. Devis personnalisé.">
-  <meta name="theme-color" content="#070707">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://lukac.fr/">
 
   <meta property="og:type" content="website">
@@ -60,125 +60,23 @@
   }
   </script>
 
-  <link rel="preload" as="image" href="assets/img/hero-lukac.png">
-  <link rel="stylesheet" href="assets/css/modern-dark.css?v=20260909-2">
-  <link rel="stylesheet" href="assets/css/prestations.css?v=20260910-1">
-  <link rel="stylesheet" href="assets/css/formules.css?v=20260910-1">
-  <link rel="stylesheet" href="assets/css/site-light.css?v=20260928-1">
-  <link rel="stylesheet" href="assets/css/site-polish.css?v=20261110-5">
-  <style>
-    .home-event-directory{box-sizing:border-box;order:2;width:100%;max-width:var(--max,1280px);margin:0 auto;padding:32px 34px 48px;scroll-margin-top:96px}
-    .home-event-directory__head{margin-bottom:24px;text-align:center}
-    .home-event-directory__head p{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#c93431;margin:0 0 10px}
-    .home-event-directory__head h2{font:600 clamp(28px,3.2vw,43px)/1.12 'Space Grotesk',sans-serif;letter-spacing:-.035em;color:#f5f3f1;margin:0}
-    .home-event-directory__head h2 em{font-style:normal;color:#c93431}
-    .home-event-directory__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-    .home-event-directory__link{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #353232;border-radius:16px;background:#191818;color:#f5f3f1;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18);transition:border-color .2s,box-shadow .2s,transform .2s}
-    .home-event-directory__visual{aspect-ratio:16/9;overflow:hidden;background:#181716}
-    .home-event-directory__visual img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
-    .home-event-directory__copy{display:flex;flex:1;flex-direction:column;gap:8px;padding:15px}
-    .home-event-directory__name{font:600 16px/1.3 'Space Grotesk',sans-serif;overflow-wrap:anywhere;color:#f5f3f1}
-    .home-event-directory__desc{font-size:12px;line-height:1.55;color:#b4b0ad}
-    .home-event-directory__arrow{margin-top:auto;padding-top:8px;color:#ff666a;font-size:12px;font-weight:700}
-    .home-event-directory__link:hover,.home-event-directory__link:focus-visible{border-color:#c93431;box-shadow:0 12px 26px rgba(0,0,0,.32);transform:translateY(-3px)}
-    .home-event-directory__link:hover img{transform:scale(1.05)}
-    @media(prefers-reduced-motion:reduce){.home-event-directory__link,.home-event-directory__visual img{transition:none}.home-event-directory__link:hover,.home-event-directory__link:focus-visible,.home-event-directory__link:hover img{transform:none}}
-    @media(max-width:1050px){.home-event-directory__grid{grid-template-columns:repeat(6,minmax(0,1fr))}.home-event-directory__link{grid-column:span 2}.home-event-directory__link:nth-child(n+4){grid-column:span 3}}
-    @media(max-width:620px){.home-event-directory{padding:24px 18px 38px}.home-event-directory__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-event-directory__link,.home-event-directory__link:nth-child(n+4){grid-column:auto}.home-event-directory__link:last-child{grid-column:1/-1}.home-event-directory__link:last-child .home-event-directory__visual{aspect-ratio:3/1}.home-event-directory__copy{padding:12px}.home-event-directory__name{font-size:15px}}
-    @media(max-width:350px){.home-event-directory__grid{grid-template-columns:1fr}.home-event-directory__link:last-child .home-event-directory__visual{aspect-ratio:16/9}}
-  </style>
+  <link rel="stylesheet" href="assets/css/refonte-2027.css?v=1">
 </head>
-<body>
-  <header class="site-header" id="top">
-    <a class="brand" href="#top" aria-label="Luka C — Accueil">
-      <img src="assets/img/logo-lukac.png" alt="Luka C" class="brand__logo" decoding="async">
-      <span class="brand__fallback" hidden>LUKA C</span>
-    </a>
-
-    <nav class="desktop-nav" aria-label="Navigation principale">
-      <a href="#prestations">Prestations</a>
-      <a href="#formules">Formules</a>
-      <a href="#options">Options</a>
-      <a href="#avis">Avis clients</a>
-    </nav>
-
-    <a class="header-cta" href="devis.php">Demander un devis <span>→</span></a>
-
-    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
-      <span></span><span></span>
-    </button>
-  </header>
-
-  <nav class="mobile-nav" aria-label="Navigation mobile" hidden>
-    <a href="#prestations">Prestations</a>
-    <a href="#formules">Formules</a>
-    <a href="#options">Options</a>
-    <a href="#avis">Avis clients</a>
-    <a class="mobile-nav__cta" href="devis.php">Demander un devis</a>
-  </nav>
-
-  <main>
-    <section class="hero-modern">
-      <div class="hero-modern__copy reveal">
-        <p class="hero-modern__eyebrow">DJ généraliste &amp; animateur événementiel — Saint-Dizier • Lac du Der</p>
-        <h1><span data-cms="home.hero_line1" style="color:inherit">Une soirée à votre image.</span><br><span data-cms="home.hero_line2">Une ambiance qui vous ressemble.</span></h1>
-        <p class="hero-modern__lead" data-cms="home.hero_lead">Mariages, anniversaires, départs en retraite, soirées d’entreprise, événements associatifs et bars : je vous propose une prestation musicale et une animation adaptées à votre événement.</p>
-        <div class="hero-modern__editorial">
-          <div class="hero-modern__editorial-row">
-            <div class="hero-modern__editorial-label">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.6 4.6L18 9.2l-4.4 1.6L12 15.4l-1.6-4.6L6 9.2l4.4-1.6L12 3Z"/><path d="M19 14l.9 2.6 2.1.8-2.1.8L19 21l-.9-2.8-2.1-.8 2.1-.8L19 14Z"/></svg>
-              <span>Événements</span>
-            </div>
-            <div class="hero-modern__editorial-content">
-              <span>Mariages</span>
-              <span>Anniversaires</span>
-              <span>Départs en retraite</span>
-              <span>Baptêmes</span>
-              <span>Entreprises &amp; associations</span>
-              <span>Bars</span>
-            </div>
-          </div>
-
-          <div class="hero-modern__editorial-row hero-modern__editorial-row--area">
-            <div class="hero-modern__editorial-label">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>
-              <span>Secteur</span>
-            </div>
-            <div class="hero-modern__editorial-content hero-modern__editorial-content--area">
-              <span>Haute-Marne (52), Marne (51), Aube (10), Meuse (55) et au-delà selon votre projet</span>
-              
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-modern__visual reveal reveal--delay">
-        <div class="hero-modern__frame">
-          <img src="assets/img/hero-lukac.png" alt="Luka C en prestation DJ" data-cms-image="home.hero.image" loading="eager" decoding="async" fetchpriority="high">
-          <span class="hero-modern__label"><i></i> Luka C — DJ & animation</span>
-        </div>
-      </div>
-    </section>
-
-
-    <section class="section--reviews" id="avis">
-      <div class="section-heading reveal">
-        <p class="reviews-kicker">Avis clients</p>
-        <h2>La plus belle récompense de mon travail<br><em>reste la satisfaction des clients.</em></h2>
-        <p>Merci à celles et ceux qui prennent le temps de partager leur expérience après leur événement.</p>
-      </div>
-      <div class="reviews-grid">
-        <blockquote class="review reveal"><div class="review__recommendation">Charlotte recommande <span>Luka C.</span></div><div class="review__date">22 septembre 2025</div><p>Une ambiance qui a mis tout le monde d’accord, beaucoup d’énergie et des transitions impeccables. Une soirée inoubliable, avec une recommandation à 200 %.</p></blockquote>
-        <blockquote class="review reveal reveal--delay-small"><div class="review__recommendation">Laura recommande <span>Luka C.</span></div><div class="review__date">25 mai 2025</div><p>Une prestation de mariage dynamique, à l’écoute des demandes et avec une excellente animation. Une recommandation à 100 %.</p></blockquote>
-        <blockquote class="review reveal reveal--delay"><div class="review__recommendation">Cyrille recommande <span>Luka C.</span></div><div class="review__date">10 mars 2025</div><p>Une très bonne soirée, parfaitement animée, avec une musique au top. Une prestation chaleureusement recommandée pour de futurs événements.</p></blockquote>
-      </div>
-      <div class="reviews-actions reveal"><a class="btn--primary" href="https://www.facebook.com/profile.php?id=100093212362664&sk=reviews" target="_blank" rel="noopener noreferrer">Laisser un avis <span>→</span></a></div>
-    </section>
-
+<body class="lc-light">
+<header class="lc-header" id="top"><div class="lc-header__inner"><a class="lc-logo" href="index.html"><img src="assets/img/logo-lukac.png" alt="Luka C"></a><nav class="lc-nav" aria-label="Navigation principale" id="navigation"><a href="index.html" aria-current="page">Accueil</a><a href="dj.html">DJ &amp; Animateur</a><a href="location.html">Location de matériel</a><a href="#avis">Avis clients</a><a href="#contact">Contact</a></nav><a class="lc-button lc-header-cta" href="devis.php">Demander un devis <span aria-hidden="true">→</span></a><button type="button" class="lc-menu" aria-controls="navigation" aria-expanded="false" aria-label="Ouvrir le menu">☰</button></div></header>
+<main class="lc-main">
+<section class="lc-intro lc-wrap" aria-labelledby="presentation">
+<div class="lc-intro__visual"><div class="lc-intro__photo"><img src="assets/img/hero-lukac.png" data-cms-image="home.hero.image" alt="Luka C en prestation DJ" fetchpriority="high"></div></div>
+<div class="lc-intro__copy"><p class="lc-kicker">Luka C <span></span></p><h1 id="presentation">DJ généraliste &amp; animateur</h1><p>Passionné par la musique et l’événementiel, je vous accompagne dans l’organisation et l’animation de vos soirées, avec une approche professionnelle, à l’écoute et toujours conviviale. Mon objectif : faire de votre événement un moment unique, festif et à votre image !</p><p class="lc-area">Saint-Dizier · Lac du Der · Haute-Marne, Marne, Aube et Meuse</p><div class="lc-types"><a href="dj-mariage.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg><strong>Mariages</strong></a><a href="dj-soiree-privee.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 4-13 9 9-13 4ZM12 5l1-2m4 5 4-2m-2 7 3 1M9 10l5 5"/></svg><strong>Soirées privées</strong></a><a href="dj-entreprise.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 13h18m-11 0v3h4v-3"/></svg><strong>Entreprises</strong></a><a href="dj-association.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3M4 10a3 3 0 0 0 0-6m16 6a3 3 0 0 1 0-6M3 13a5 5 0 0 0-2 4v3m20-7a5 5 0 0 1 2 4v3"/></svg><strong>Associations</strong></a><a href="dj-bar.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-9 10L3 4ZM12 14v7M7 21h10M7 8h10"/></svg><strong>Bars</strong></a></div></div>
+</section>
+<section class="lc-services lc-wrap" aria-label="Découvrez mes deux activités">
+<article class="lc-service"><div class="lc-service__photo"><img src="assets/img/hero-lukac.png" data-cms-image="prestations.dj.image" alt="Prestation DJ Luka C" loading="lazy"></div><div class="lc-service__copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h3v7H4a1 1 0 0 1-1-1zM21 13h-3v7h2a1 1 0 0 0 1-1z"/></svg><h2>DJ &amp; Animateur</h2><p>Une animation musicale sur mesure, une ambiance adaptée à vos invités et une vraie présence pour faire vivre votre événement.</p><a class="lc-button" href="dj.html">En savoir plus <span aria-hidden="true">→</span></a></div></article>
+<article class="lc-service"><div class="lc-service__photo lc-rental-photo" data-rental-photo><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 5v9l9 5 9-5V8M12 13v9M7.5 5.5l9 5"/></svg><span>Photobooth</span></div><div class="lc-service__copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 5v9l9 5 9-5V8M12 13v9M7.5 5.5l9 5"/></svg><h2>Location de matériel</h2><p>Découvrez prochainement la location de photobooth, livré et installé pour vos événements.</p><a class="lc-button lc-button--outline" href="location.html">Découvrir la location <span aria-hidden="true">→</span></a></div></article>
+</section>
     <section class="home-event-directory" id="evenements" aria-labelledby="evenements-title">
       <div class="home-event-directory__head">
         <p>Vos événements</p>
-        <h2 id="evenements-title">À chaque événement, <em>son ambiance.</em></h2>
+        <h2 id="evenements-title">Des prestations adaptées à chaque occasion.</h2>
       </div>
       <nav class="home-event-directory__grid" aria-label="Découvrez mes prestations par événement">
         <a href="/dj-mariage.html" class="home-event-directory__link">
@@ -204,132 +102,18 @@
       </nav>
     </section>
 
-    <section class="prestations-page home-prestations" id="prestations">
-      <section class="prestations-hero reveal">
-        <p class="prestations-kicker">Prestations</p>
-        <h1><span data-cms="prestations.hero_title" style="color:inherit">Des prestations pensées</span><br><span data-cms="prestations.hero_highlight">pour votre événement.</span></h1>
-        <p data-cms="prestations.hero_intro">Chaque soirée est unique. Je vous propose des solutions sur mesure pour créer une ambiance qui vous ressemble, du début à la fin.</p>
-      </section>
 
-      <section class="prestations-list">
-        <article class="prestation-card reveal">
-          <div class="prestation-card__content">
-            <span class="prestation-card__kicker">DJ & ambiance musicale</span>
-            <h2 data-cms="prestations.dj.title">DJ</h2>
-            <p data-cms="prestations.dj.desc">DJ généraliste, je sélectionne et mixe des musiques de différentes générations et de styles variés, en adaptant mes sets à votre événement, à vos invités et à l’ambiance du moment.</p>
-            <ul data-cms-list="prestations.dj.items"><li>Mariages, anniversaires et départs en retraite</li><li>Soirées d’entreprise, associations et bars</li><li>Programmation musicale préparée avec vous</li><li>Adaptation en direct selon l’ambiance</li></ul>
-          </div>
-          <div class="prestation-card__visual prestation-card__visual--dj" data-cms-image="prestations.dj.image"></div>
-        </article>
-
-        <article class="prestation-card reveal reveal--delay-small">
-          <div class="prestation-card__content">
-            <span class="prestation-card__kicker">Créer des moments ensemble</span>
-            <h2 data-cms="prestations.animations.title">DJ & Animateur</h2>
-            <p data-cms="prestations.animations.desc">Une prestation DJ complète, enrichie d’animations au micro et de moments participatifs pour faire vivre votre soirée et créer une ambiance conviviale avec vos invités.</p>
-            <ul data-cms-list="prestations.animations.items"><li>Karaoké</li><li>Quiz musical et blind test</li><li>Jeux et animations personnalisées selon vos envies</li></ul>
-          </div>
-          <div class="prestation-card__visual prestation-card__visual--animations" data-cms-image="prestations.animations.image"><div class="prestation-card__visual-copy"><span>Participer.</span><strong>Partager.</strong><small>Des animations qui créent de vrais souvenirs.</small></div></div>
-        </article>
-
-        <article class="prestation-card reveal reveal--delay">
-          <div class="prestation-card__content">
-            <span class="prestation-card__kicker">Dès les premiers instants</span>
-            <h2 data-cms="prestations.cocktail.title">Sonorisation de vin d’honneur</h2>
-            <p data-cms="prestations.cocktail.desc">Je m’occupe de la diffusion musicale pour accompagner vos moments clés avec élégance, tout en gardant un volume adapté aux échanges entre invités.</p>
-            <ul data-cms-list="prestations.cocktail.items"><li>Musique adaptée au moment</li><li>Volume maîtrisé</li><li>Installation propre et professionnelle</li></ul>
-          </div>
-          <div class="prestation-card__visual prestation-card__visual--cocktail" data-cms-image="prestations.cocktail.image"><div class="prestation-card__visual-copy"><span>Élégant.</span><strong>Discret.</strong><small>La bonne ambiance, au bon volume.</small></div></div>
-        </article>
-      </section>
-    </section>
-
-
-<section class="formules-page home-formules" id="formules">
-      <section class="formules-hero reveal">
-        <p class="formules-kicker">Formules</p>
-        <h1><span data-cms="formules.hero_title" style="color:inherit">Des formules sur mesure</span><br><span data-cms="formules.hero_highlight">pour votre événement.</span></h1>
-        <p data-cms="formules.hero_intro">Que ce soit pour une petite soirée ou un événement plus important, je vous propose des solutions complètes et personnalisées.</p>
-      </section>
-
-      <section class="formules-grid">
-        <article class="formule-card reveal">
-          <div class="formule-card__visual formule-card__visual--essentiel" data-cms-image="formules.essentiel.image"><span data-cms="formules.essentiel.title">Essentiel</span></div>
-          <div class="formule-card__body"><h2 data-cms="formules.essentiel.title">Essentiel</h2><p class="formule-card__intro" data-cms="formules.essentiel.intro">L’essentiel pour une soirée réussie.</p><ul data-cms-list="formules.essentiel.items"><li>Sonorisation professionnelle adaptée</li><li>Espace DJ élégant avec façade blanche</li><li>Éclairage dynamique de la piste de danse</li><li>Micros sans fil à disposition</li></ul></div>
-        </article>
-
-        <article class="formule-card formule-card--featured reveal reveal--delay-small">
-          <div class="formule-card__visual formule-card__visual--ambiance" data-cms-image="formules.ambiance.image"><span data-cms="formules.ambiance.title">Ambiance</span></div>
-          <div class="formule-card__body"><h2 data-cms="formules.ambiance.title">Ambiance</h2><p class="formule-card__intro" data-cms="formules.ambiance.intro">Plus de lumière, plus de dynamisme, plus d’ambiance.</p><ul data-cms-list="formules.ambiance.items"><li>Sonorisation professionnelle</li><li>Espace DJ élégant avec façade blanche</li><li>Mise en lumière renforcée de la piste de danse</li><li>Éclairages mobiles et dynamiques au rythme de la musique</li><li>Totems lumineux pour une installation plus immersive</li><li>Effet de fumée pour sublimer les jeux de lumière</li><li>Micros sans fil à disposition</li></ul></div>
-        </article>
-
-        <article class="formule-card reveal reveal--delay">
-          <div class="formule-card__visual formule-card__visual--experience" data-cms-image="formules.experience.image"><span data-cms="formules.experience.title">Expérience</span></div>
-          <div class="formule-card__body"><h2 data-cms="formules.experience.title">Expérience</h2><p class="formule-card__intro" data-cms="formules.experience.intro">Une mise en scène lumineuse complète pour une soirée inoubliable.</p><ul data-cms-list="formules.experience.items"><li>Sonorisation professionnelle</li><li>Espace DJ élégant avec façade blanche</li><li>Mise en lumière complète de la piste de danse</li><li>Éclairages mobiles et effets dynamiques</li><li>Totems lumineux pour une installation immersive</li><li>Effets de fumée verticaux pour les moments forts</li><li>Effets LED supplémentaires pour enrichir l’ambiance lumineuse</li><li>Micros sans fil à disposition</li></ul></div>
-        </article>
-      </section>
-
-      <section class="options-section reveal" id="options">
-        <div class="section-title"><p class="formules-kicker">Options</p><h2>Personnalisez votre <span style="color:#c93431">événement.</span></h2><p>Ajoutez les options qui correspondent à vos envies et imaginez une prestation qui vous ressemble.</p></div>
-        <div class="options-grid">
-          <article class="option-card"><div class="option-card__image" data-cms-image="options.fumee.image"></div><span class="option-card__mark">01</span><h3 data-cms="options.fumee.title">Fumée lourde</h3><p data-cms="options.fumee.desc">Un nuage au sol élégant pour sublimer votre ouverture de bal et créer un moment encore plus magique.</p></article>
-          <article class="option-card"><div class="option-card__image" data-cms-image="options.etincelles.image"></div><span class="option-card__mark">02</span><h3 data-cms="options.etincelles.title">Étincelles froides</h3><p data-cms="options.etincelles.desc">Des gerbes d’étincelles spectaculaires pour accompagner votre entrée, votre ouverture de bal ou un temps fort. Disponible avec 2 ou 4 jets de scène.</p></article>
-          <article class="option-card"><div class="option-card__image" data-cms-image="options.eclairage.image"></div><span class="option-card__mark">03</span><h3 data-cms="options.eclairage.title">Éclairage mural</h3><p data-cms="options.eclairage.desc">Donnez une nouvelle dimension à votre salle grâce à un éclairage d’ambiance réparti autour de l’espace.</p></article>
-          <article class="option-card"><div class="option-card__image" data-cms-image="options.ecran.image"></div><span class="option-card__mark">04</span><h3 data-cms="options.ecran.title">Écran & projecteur</h3><p data-cms="options.ecran.desc">Diffusez vos vidéos, diaporamas, surprises ou souvenirs directement pendant votre événement.</p></article>
-        </div>
-      </section>
-
-      <section class="formules-cta reveal"><div><strong>Une idée particulière ?</strong><p>Parlez-moi de votre projet. Je vous conseillerai les options les plus adaptées à votre événement et à votre lieu de réception.</p></div><a href="devis.php">Demander un devis <span>→</span></a></section>
-    </section>
-    <section class="home-process" id="fonctionnement">
-      <div class="home-visible__head">
-        <p class="home-visible__kicker">Comment ça se passe ?</p>
-        <h2>Simple, clair et <em>personnalisé.</em></h2>
-        <p>De la première prise de contact jusqu’au jour de votre événement, chaque étape est préparée avec vous.</p>
+    <section class="section--reviews" id="avis">
+      <div class="section-heading reveal">
+        <p class="reviews-kicker">Avis clients</p>
+        <h2>Des clients <em>ravis !</em></h2>
+        <p>Merci à celles et ceux qui prennent le temps de partager leur expérience après leur événement.</p>
       </div>
-      <div class="home-process__path">
-        <svg class="home-process__curve" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M40,70 C185,38 340,40 500,74 C665,108 820,94 960,66" />
-        </svg>
-        <article class="home-process__step">
-          <div class="home-process__node">01</div>
-          <div class="home-process__copy">
-            <h3>Vous me parlez de votre projet</h3>
-            <p>Date, lieu, type d’événement, horaires et premières envies : le formulaire me permet de comprendre rapidement votre besoin.</p>
-          </div>
-        </article>
-        <article class="home-process__step">
-          <div class="home-process__node">02</div>
-          <div class="home-process__copy">
-            <h3>On prépare votre soirée ensemble</h3>
-            <p>Environ 3 mois avant votre événement, nous fixons un rendez-vous pour préparer ensemble le déroulé de la soirée, les musiques, les animations et les options.</p>
-          </div>
-        </article>
-        <article class="home-process__step">
-          <div class="home-process__node">03</div>
-          <div class="home-process__copy">
-            <h3>Le jour J, je m’occupe de l’ambiance</h3>
-            <p>Installation, sonorisation, lumière et animation : tout est prêt pour accompagner votre soirée du début à la fin.</p>
-          </div>
-        </article>
-      </div>
+      <div class="reviews-grid" aria-live="polite"><p>Les avis clients sont disponibles sur ma page Facebook.</p></div><div class="reviews-actions reveal"><a class="btn--primary" href="https://www.facebook.com/profile.php?id=100093212362664&sk=reviews" target="_blank" rel="noopener noreferrer">Laisser un avis <span>→</span></a></div>
     </section>
 
-    
 
-  </main>
-
-  <footer class="site-footer">
-    <a class="brand brand--footer" href="#top"><img src="assets/img/logo-lukac.png" alt="Luka C" class="brand__logo brand__logo--footer" loading="lazy" decoding="async"></a>
-    <p>DJ généraliste &amp; animateur événementiel • Saint-Dizier et Lac du Der • Haute-Marne, Marne, Aube, Meuse et au-delà</p>
-    <div class="site-footer__links"><a href="#prestations">Prestations</a><a href="#formules">Formules</a><a href="#avis">Avis clients</a><a href="devis.php">Demander un devis</a></div>
-    <small>© 2026 Luka C • Tous droits réservés</small>
-  </footer>
-
-  <script src="assets/js/main.js?v=20261209-2"></script>
-  <script src="assets/js/cms.js?v=20261209-1"></script>
-  <script src="assets/js/quote-selection-guard.js?v=20260922-3"></script>
-  <script src="assets/js/partners.js?v=20261109-1"></script>
-  <script src="assets/js/polish.js?v=20260928-1"></script>
-</body>
-</html>
+</main>
+<footer class="lc-footer" id="contact"><div class="lc-wrap lc-footer__grid"><div><a class="lc-logo" href="index.html"><img src="assets/img/logo-lukac.png" alt="Luka C" loading="lazy"></a><p>DJ &amp; animateur événementiel<br>Saint-Dizier et Lac du Der</p></div><div><h2>Liens rapides</h2><a href="dj.html">DJ &amp; Animateur</a><a href="location.html">Location de matériel</a><a href="#avis">Avis clients</a></div><div><h2>Restons en contact</h2><a href="devis.php">Demander un devis</a><a href="https://www.instagram.com/djlukac/" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/profile.php?id=100093212362664" rel="noopener noreferrer">Facebook</a></div></div><div class="lc-wrap lc-footer__bottom">© 2026 Luka C — Tous droits réservés</div></footer>
+<script src="assets/js/cms.js?v=20261209-1"></script><script src="assets/js/refonte-2027.js?v=1"></script>
+</body></html>
