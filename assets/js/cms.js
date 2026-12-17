@@ -311,7 +311,7 @@
     const grid = document.querySelector('.reviews-grid');
     if (!grid || !Array.isArray(reviews) || reviews.length === 0) return;
 
-    const cards = reviews.slice(0, 3).map((review) => {
+    const cards = reviews.slice(0, Number(grid.dataset.reviewLimit) === 5 ? 5 : 3).map((review) => {
       const blockquote = document.createElement('blockquote');
       blockquote.className = 'review';
 
@@ -320,7 +320,10 @@
 
       const recommendation = document.createElement('div');
       recommendation.className = 'review__recommendation';
-      recommendation.innerHTML = `${firstName} recommande <span>Luka C.</span>`;
+      recommendation.append(document.createTextNode(`${firstName} recommande `));
+      const brand = document.createElement('span');
+      brand.textContent = 'Luka C.';
+      recommendation.append(brand);
 
       const date = document.createElement('div');
       date.className = 'review__date';
