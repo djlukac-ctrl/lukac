@@ -19,10 +19,14 @@ try {
     $pdo = new PDO('sqlite:' . $database, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
     $pdo->exec('PRAGMA busy_timeout=10000');
     $cutoff = (new DateTimeImmutable('today', new DateTimeZone('Europe/Paris')))->modify('-12 months')->format('Y-m-d');
+    $securityCutoff = (new DateTimeImmutable('now', new DateTimeZone('Europe/Paris')))->modify('-6 months')->getTimestamp();
     if (!$apply) {
         $stmt = $pdo->prepare('SELECT COUNT(*) FROM site_visitors WHERE visit_date <= :cutoff');
         $stmt->execute([':cutoff' => $cutoff]);
-        echo "Simulation : " . $stmt->fetchColumn() . " identifiant(s) à purger au " . $cutoff . ". Aucun changement.\n";
+        $visitorCount = (int) $stmt->fetchColumn();
+        $stmt = $pdo->prepare("SELECT COUNT(*) FROM login_attempts WHERE first_attempt_at <= :cutoff AND locked_until <= :now");
+        $stmt->execute([":cutoff" => $securityCutoff, ":now" => time()]);
+        echo "Simulation : " . $visitorCount . " identifiant(s) de visite et " . $stmt->fetchColumn() . " ancien(s) état(s) anti-abus à purger. Aucun changement.\n";
         exit(0);
     }
     $pdo->beginTransaction();
@@ -32,8 +36,11 @@ try {
     $stmt = $pdo->prepare('DELETE FROM site_visitors WHERE visit_date <= :cutoff');
     $stmt->execute([':cutoff' => $cutoff]);
     $count = $stmt->rowCount();
+    $stmt = $pdo->prepare('DELETE FROM login_attempts WHERE first_attempt_at <= :cutoff AND locked_until <= :now');
+    $stmt->execute([':cutoff' => $securityCutoff, ':now' => time()]);
+    $securityCount = $stmt->rowCount();
     $pdo->commit();
-    echo "Identifiants purgés : " . $count . ". Totaux quotidiens conservés.\n";
+    echo "Identifiants purgés : " . $count . ". Totaux quotidiens conservés. Anciens états anti-abus purgés : " . $securityCount . ".\n";
 } catch (Throwable $e) {
     if (isset($pdo) && $pdo->inTransaction()) {
         $pdo->rollBack();
