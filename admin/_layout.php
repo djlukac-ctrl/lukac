@@ -47,6 +47,7 @@ function admin_header(string $title, string $active = ''): void
   <link rel="stylesheet" href="../assets/css/admin.css?v=20260910-2">
   <link rel="stylesheet" href="../assets/css/admin-content.css?v=20260910-1">
   <link rel="stylesheet" href="../assets/css/admin-light.css?v=20261217-1">
+  <link rel="stylesheet" href="../assets/css/admin-refonte-2027.css?v=1">
 </head>
 <body>
 <div class="admin-shell">
