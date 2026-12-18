@@ -20,6 +20,8 @@ $nextEvent = $pdo->query("
     ORDER BY COALESCE(q.event_date,p.event_date) ASC
     LIMIT 1
 ")->fetch();
+// Vérification manuelle : les dates enregistrées ne prouvent pas le dernier échange réel.
+$retentionReview = $pdo->query("SELECT q.id, q.name, q.status, q.event_type, MAX(q.created_at, COALESCE(NULLIF(q.updated_at,''), q.created_at), COALESCE(NULLIF(q.followed_up_at,''), q.created_at)) AS reference_at, EXISTS(SELECT 1 FROM prestations p WHERE p.source_quote_id=q.id) AS linked_prestation, EXISTS(SELECT 1 FROM commercial_quotes c WHERE c.source_quote_id=q.id) AS linked_quote FROM quotes q WHERE q.status IN ('new','read','sent','refused','contacted','quote_sent') AND date(MAX(q.created_at, COALESCE(NULLIF(q.updated_at,''),q.created_at), COALESCE(NULLIF(q.followed_up_at,''),q.created_at)), '+12 months') <= date('now','localtime','+30 days') ORDER BY reference_at ASC, q.id ASC")->fetchAll();
 $quoteActions = $pdo->query("SELECT * FROM quotes WHERE status IN ('new','read','sent')")->fetchAll();
 
 $now = time();
@@ -383,6 +385,27 @@ admin_header('Tableau de bord', 'dashboard');
           <strong>—</strong>
         <?php endif; ?>
       </div>
+    </section>
+
+    <section class="dashboard-panel dashboard-shortcuts">
+      <h2>Données à vérifier</h2>
+      <p style="font-size:12px;line-height:1.55;color:#77706a;margin:0 0 12px">Demandes non acceptées à contrôler avant les 12 mois (alerte 30 jours avant). Vérifie la date du dernier échange réel et les éventuelles obligations d’archivage. Aucune suppression automatique.</p>
+      <?php if (!$retentionReview): ?>
+        <p style="font-size:12px;color:#77706a;margin:0">Aucune demande à vérifier selon les dates enregistrées.</p>
+      <?php else: ?>
+        <div class="dashboard-shortcuts__list" style="max-height:360px;overflow:auto">
+          <?php foreach ($retentionReview as $review): ?>
+            <a href="devis.php?id=<?= (int)$review['id'] ?>">
+              <span><strong><?= e($review['name']) ?></strong><br>
+                <small><?= e(quote_status_label($review['status'])) ?> · dernière activité enregistrée : <?= e(date('d/m/Y', strtotime($review['reference_at']))) ?></small>
+                <?php if ($review['linked_prestation'] || $review['linked_quote']): ?>
+                  <br><small style="color:#c93431">Dossier lié : ne pas supprimer sans vérification des documents associés.</small>
+                <?php endif; ?>
+              </span><span>→</span>
+            </a>
+          <?php endforeach; ?>
+        </div>
+      <?php endif; ?>
     </section>
 
     <section class="dashboard-panel dashboard-visitors">
