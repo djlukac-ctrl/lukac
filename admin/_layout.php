@@ -10,10 +10,18 @@ function admin_header(string $title, string $active = ''): void
         $newQuoteCount = 0;
     }
 
+    $newMessageCount = 0;
+    try {
+        $newMessageCount = (int) db()->query("SELECT COUNT(*) FROM contact_messages WHERE is_read=0")->fetchColumn();
+    } catch (Throwable $e) {
+        $newMessageCount = 0;
+    }
+
     $groups = [
         'Pilotage' => [
             'dashboard' => ['Tableau de bord', 'index.php', '⌂'],
             'devis' => ['Demandes de devis', 'devis.php', '✉'],
+            'messages' => ['Messages de contact', 'messages.php', '✉'],
         ],
         'Commercial' => [
             'prestations' => ['Prestations', 'prestations.php', '◆'],
@@ -52,6 +60,7 @@ function admin_header(string $title, string $active = ''): void
             <a class="<?= $active === $key ? 'is-active' : '' ?>" href="<?= e($href) ?>">
               <span class="admin-nav__item-main"><span class="admin-nav__icon" aria-hidden="true"><?= e($icon) ?></span><span><?= e($label) ?></span></span>
               <?php if ($key === 'devis' && $newQuoteCount > 0): ?><span class="admin-nav__badge"><?= $newQuoteCount ?></span><?php endif; ?>
+              <?php if ($key === 'messages' && $newMessageCount > 0): ?><span class="admin-nav__badge"><?= $newMessageCount ?></span><?php endif; ?>
             </a>
           <?php endforeach; ?>
         </div>
