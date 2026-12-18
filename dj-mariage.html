@@ -40,12 +40,6 @@
   .lc-wedding__map .leaflet-tile-pane{filter:saturate(.55)}
   .lc-wedding__map .leaflet-tooltip{font-family:'DM Sans',Arial,sans-serif;font-weight:800;font-size:13px;border-radius:6px;color:var(--ink)}
   .lc-wedding__map .leaflet-control-attribution{font-size:10px}
-  .lc-wedding__map .leaflet-tooltip.lc-map-town-label{background:transparent;border:0;box-shadow:none;padding:1px 3px;color:#303435;font-size:12px;line-height:1.15;font-weight:800;text-shadow:0 1px 2px #fff,0 -1px 2px #fff,1px 0 2px #fff,-1px 0 2px #fff;pointer-events:none}
-  .lc-wedding__map .leaflet-tooltip.lc-map-town-label::before{display:none}
-  .lc-wedding__map .leaflet-tooltip.lc-map-lake-label{color:#315d72;font-style:italic}
-  @media(max-width:500px){
-    .lc-wedding__map .leaflet-tooltip.lc-map-town-label{font-size:10px;max-width:70px;white-space:normal;text-align:center;padding:1px}
-  }
   .lc-wedding__map-fallback{position:absolute;inset:0;z-index:1001;display:grid;place-items:center;overflow:hidden;background:linear-gradient(90deg,#d9dfdf40 1px,transparent 1px),linear-gradient(#d9dfdf40 1px,transparent 1px),#f5f6f4;background-size:28px 28px;color:var(--muted)}
   .lc-wedding__map-fallback[hidden]{display:none}
   .lc-map-diagram{position:relative;width:min(calc(100% - 48px),260px);aspect-ratio:1;border:2px solid #e60020;border-radius:50%;background:#e6002010}
@@ -191,27 +185,6 @@
       }).addTo(map).bindTooltip('Saint-Dizier', {
         permanent: true, direction: 'top', offset: [0,-5]
       });
-      // Repères permanents indépendants des libellés du fond de carte.
-      const communes = [
-        ['Vitry-le-François', 48.72472, 4.58439, 'left'],
-        ['Bar-le-Duc', 48.77275, 5.16108, 'top'],
-        ['Ligny-en-Barrois', 48.68861, 5.32389, 'right'],
-        ['Montier-en-Der', 48.478227, 4.770732, 'left'],
-        ['Wassy', 48.49889, 4.94750, 'bottom'],
-        ['Joinville', 48.441389, 5.138333, 'right'],
-        ['Brienne-le-Château', 48.39167, 4.52556, 'bottom']
-      ];
-      communes.forEach(([nom, lat, lng, direction]) => {
-        L.circleMarker([lat, lng], {
-          radius: 3, color: '#fff', weight: 1.5, fillColor: '#555b60',
-          fillOpacity: 1, interactive: false
-        }).addTo(map).bindTooltip(nom, {
-          permanent: true, direction, className: 'lc-map-town-label',
-          offset: direction === 'left' ? [-4,0] : direction === 'right' ? [4,0] : direction === 'top' ? [0,-4] : [0,4]
-        });
-      });
-      L.tooltip({permanent:true, direction:'left', className:'lc-map-town-label lc-map-lake-label', offset:[-1,0]})
-        .setLatLng([48.56806, 4.77944]).setContent('Lac du Der').addTo(map);
       map.fitBounds(zone.getBounds(), { padding: [18, 18], animate: false });
       tiles.addTo(map);
       L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
