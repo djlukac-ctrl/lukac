@@ -12,65 +12,111 @@
 <meta property="og:description" content="DJ généraliste pour votre mariage en Haute-Marne, Marne, Aube et Meuse. Préparation personnalisée, animation au choix, sonorisation et éclairage.">
 <meta property="og:url" content="https://lukac.fr/dj-mariage.html">
 <meta property="og:image" content="https://lukac.fr/assets/img/hero-lukac.png">
-  <link rel="stylesheet" href="assets/css/modern-dark.css?v=20260909-2">
-  <link rel="stylesheet" href="assets/css/prestations.css?v=20260910-1">
-  <link rel="stylesheet" href="assets/css/formules.css?v=20260910-1">
-  <link rel="stylesheet" href="assets/css/site-light.css?v=20260928-1">
-  <link rel="stylesheet" href="assets/css/site-polish.css?v=20261110-5">
-
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="assets/css/refonte-2027.css?v=7">
 <style>
-.event-page{max-width:1120px;margin:auto;padding:55px 24px 80px;color:#fff}.event-crumb{font-size:13px;color:#aaa7a2;margin-bottom:28px}.event-crumb a,.event-links a{color:inherit;text-decoration:underline;text-underline-offset:4px}.event-hero{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:center}.event-hero h1{font:600 clamp(38px,5vw,66px)/1.06 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:12px 0 20px}.event-hero h1 span{display:block;color:#e32228;font-size:.57em;line-height:1.2;margin-top:12px}.event-page p{color:#aaa7a2;line-height:1.75;font-size:15px}.event-hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}.event-page h2{font:600 clamp(25px,3vw,39px)/1.15 'Space Grotesk',sans-serif;margin:0 0 16px}.event-section{margin-top:52px}.event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.event-card{padding:24px;border:1px solid #333;border-radius:18px;background:#111}.event-card h3{margin:0 0 12px;font-size:20px}.event-cta{padding:28px;border:1px solid #333;border-radius:18px;background:#111}.event-button{display:inline-flex;background:#e32228;color:white!important;border-radius:999px;padding:13px 22px;font-weight:700;text-decoration:none;margin-top:10px}.event-links{display:flex;flex-wrap:wrap;gap:12px;color:#aaa7a2}.event-kicker{font-size:11px!important;letter-spacing:.15em;text-transform:uppercase;color:#e32228!important;font-weight:700}@media(max-width:760px){.event-hero,.event-grid{grid-template-columns:1fr}.event-page{padding:36px 18px 55px}.event-section{margin-top:36px}}
-.event-grid--wedding{grid-template-columns:repeat(2,minmax(0,1fr))}.event-detail-link{display:inline-block;color:#ff666a;font-weight:600;text-decoration:underline;text-underline-offset:4px;margin-top:8px}.event-detail-link:hover,.event-detail-link:focus-visible{color:#fff}@media(max-width:760px){.event-grid--wedding{grid-template-columns:1fr}}
+  .lc-wedding{padding:24px 0 52px}
+  .lc-wedding__crumb{font-size:13px;color:var(--muted);margin:0 0 24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .lc-wedding__crumb a:hover,.lc-wedding__link:hover{text-decoration:underline;text-underline-offset:4px}
+  .lc-wedding__hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center}
+  .lc-wedding h1,.lc-wedding h2{font-size:clamp(34px,4vw,54px);line-height:1.04;letter-spacing:-.025em;color:var(--ink);margin:0}
+  .lc-wedding p:not(.lc-kicker){color:var(--muted);line-height:1.7;margin:12px 0 0}
+  .lc-wedding__hero h1{max-width:740px}
+  .lc-wedding__hero .lc-button,.lc-wedding__cta .lc-button{margin-top:22px}
+  .lc-wedding__photo{border-radius:16px;overflow:hidden;background:#ededf0;aspect-ratio:4/3}
+  .lc-wedding__photo img{width:100%;height:100%;object-fit:cover}
+  .lc-wedding__section{margin-top:42px}
+  .lc-wedding__section>h2{margin-bottom:20px}
+  .lc-wedding__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .lc-wedding__card,.lc-wedding__cta{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,30px)}
+  .lc-wedding__card h3{font-size:20px;line-height:1.3;margin:0;color:var(--ink)}
+  .lc-wedding__card p{font-size:15px}
+  .lc-wedding__link{display:inline-block;color:var(--red);font-size:14px;font-weight:800;margin-top:14px}
+  .lc-wedding__links{display:flex;gap:8px 24px;flex-wrap:wrap}
+  .lc-wedding__links a{margin-top:0}
+  .lc-wedding__cta{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .lc-wedding__cta>div{max-width:760px}
+  .lc-wedding__cta .lc-button{flex-shrink:0;margin:0}
+  @media(max-width:760px){
+    .lc-wedding{padding:18px 0 34px}
+    .lc-wedding__crumb{margin-bottom:18px}
+    .lc-wedding__hero,.lc-wedding__grid{grid-template-columns:1fr}
+    .lc-wedding__hero{gap:20px}
+    .lc-wedding__section{margin-top:30px}
+    .lc-wedding__cta{flex-direction:column;align-items:flex-start;gap:18px}
+  }
 </style>
 </head>
-<body>
-<header class="site-header" id="top">
-    <a class="brand" href="/" aria-label="Luka C — Accueil">
-      <img src="assets/img/logo-lukac.png" alt="Luka C" class="brand__logo" decoding="async">
-      <span class="brand__fallback" hidden>LUKA C</span>
-    </a>
-
-    <nav class="desktop-nav" aria-label="Navigation principale">
-      <a href="/#prestations">Prestations</a>
-      <a href="/#formules">Formules</a>
-      <a href="/#options">Options</a>
-      <a href="/#avis">Avis clients</a>
+<body class="lc-light">
+<header class="lc-header" id="top"><div class="lc-header__inner"><a class="lc-logo" href="index.html"><img src="assets/img/logo-lukac.png" alt="Luka C"></a><nav class="lc-nav" aria-label="Navigation principale" id="navigation"><a href="index.html">Accueil</a><a href="dj.html" >DJ &amp; Animateur</a><span class="lc-nav__disabled" aria-disabled="true" title="Prochainement">Location de matériel</span><a href="contact.html">Contact</a></nav><div class="lc-header-socials" role="group" aria-label="Réseaux sociaux"><a href="https://www.facebook.com/profile.php?id=100093212362664" target="_blank" rel="noopener noreferrer" aria-label="Facebook (nouvel onglet)" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-3H14V8c0-1 .4-2 2-2h2V3.3c-.7-.2-1.6-.3-2.6-.3C12 3 10 5 10 8v2H7v3h3v8z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/djlukac" target="_blank" rel="noopener noreferrer" aria-label="Instagram (nouvel onglet)" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@djluka.c" target="_blank" rel="noopener noreferrer" aria-label="TikTok (nouvel onglet)" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h3c.3 2.7 1.8 4.2 4 4.5v3a8 8 0 0 1-4-1.4v7.1a5.8 5.8 0 1 1-5.8-5.8h.8v3.2a2.7 2.7 0 1 0 2 2.6z"/></svg></a></div><button type="button" class="lc-menu" aria-controls="navigation" aria-expanded="false" aria-label="Ouvrir le menu">☰</button></div></header>
+<main class="lc-main">
+  <div class="lc-wrap lc-wedding">
+    <nav class="lc-wedding__crumb" aria-label="Fil d’Ariane">
+      <a href="index.html">Accueil</a><span aria-hidden="true">/</span><a href="dj.html">DJ &amp; Animateur</a><span aria-hidden="true">/</span><span aria-current="page">Mariage</span>
     </nav>
-
-    <a class="header-cta" href="/devis.php">Demander un devis <span>→</span></a>
-
-    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
-      <span></span><span></span>
-    </button>
-  </header>
-
-  <nav class="mobile-nav" aria-label="Navigation mobile" hidden>
-    <a href="/#prestations">Prestations</a>
-    <a href="/#formules">Formules</a>
-    <a href="/#options">Options</a>
-    <a href="/#avis">Avis clients</a>
-    <a class="mobile-nav__cta" href="/devis.php">Demander un devis</a>
-  </nav>
-
-  
-<main class="event-page">
-<nav aria-label="Fil d’Ariane" class="event-crumb"><a href="/">Accueil</a> / <a href="/#prestations">Prestations</a> / DJ mariage</nav>
-<section class="event-hero">
-<div><p class="event-kicker">Luka C · DJ généraliste &amp; animateur</p><h1>DJ mariage<span>Votre mariage, du premier morceau au dernier</span></h1><p>La musique accompagne les moments qui comptent lors de votre mariage. Nous préparons ensemble le déroulé de la soirée, les morceaux importants et, selon la prestation choisie, les animations. La sonorisation du vin d’honneur peut également compléter votre prestation.</p><a class="event-button" href="/devis.php">Demander un devis →</a></div>
-<img src="/assets/img/hero-lukac.png" alt="Luka C en prestation DJ" data-cms-image="events.mariage.image" data-cms-image-alt="events.mariage.image.alt" decoding="async">
-</section>
-<section class="event-section"><h2>Une journée qui vous ressemble</h2>
-<div class="event-grid event-grid--wedding">
-<article class="event-card"><h3>La préparation de votre mariage</h3><p>Environ trois mois avant votre mariage, nous fixons un rendez-vous pour préparer le déroulement de la soirée, votre entrée, votre ouverture de bal et vos choix musicaux. La sonorisation du vin d’honneur est proposée en prestation complémentaire.</p></article>
-<article class="event-card"><h3>Une ambiance pour toutes les générations</h3><p>DJ généraliste, j’adapte la programmation à vos goûts, à vos invités et à l’énergie de la soirée. Choisissez une prestation DJ centrée sur la musique ou une prestation DJ &amp; Animateur, avec des animations au micro et des moments participatifs selon vos envies.</p></article>
-<article class="event-card"><h3>Une installation à votre image</h3><p>Choisissez parmi les trois formules Essentiel, Ambiance et Expérience pour adapter la sonorisation et la mise en lumière à votre salle et à l’ambiance souhaitée.</p><a class="event-detail-link" href="/#formules">Découvrir les formules →</a></article>
-<article class="event-card"><h3>Des options pour sublimer votre mariage</h3><p>Personnalisez votre mariage grâce à mes différentes options : fumée lourde, étincelles froides, éclairage mural, écran et projecteur, photobooth ou encore livre d’or audio. Créez des moments uniques et offrez à vos invités des souvenirs inoubliables.</p><a class="event-detail-link" href="/#options">Découvrir toutes les options →</a></article>
-</div></section>
-<section class="event-section"><h2>Mon secteur d’intervention</h2><p>Basé près de Saint-Dizier et du Lac du Der, je me déplace en Haute-Marne (52), Marne (51), Aube (10), Meuse (55) et au-delà selon votre projet.</p><p><a href="/#formules">Découvrir les formules</a> · <a href="/#options">Voir les options</a> · <a href="/#avis">Lire les avis clients</a></p></section>
-<section class="event-section event-cta"><h2>Parlons de votre projet</h2><p>Précisez la date, le lieu de réception, le nombre d’invités et les moments que vous souhaitez mettre en musique. Je pourrai ainsi vous proposer une prestation adaptée.</p><a class="event-button" href="/devis.php">Demander un devis personnalisé →</a></section>
-<section class="event-section"><h2>Autres prestations</h2><nav class="event-links" aria-label="Autres prestations"><a href="/dj-soiree-privee.html">DJ anniversaire &amp; soirée privée</a> · <a href="/dj-entreprise.html">DJ soirée d’entreprise</a> · <a href="/dj-association.html">DJ événement associatif</a> · <a href="/dj-bar.html">DJ pour bars &amp; soirées festives</a></nav></section>
+    <section class="lc-wedding__hero" aria-labelledby="wedding-title">
+      <div>
+        <p class="lc-kicker">DJ &amp; Animateur · Mariage</p>
+        <h1 id="wedding-title">Votre mariage, du premier morceau au dernier.</h1>
+        <p>La musique accompagne les moments qui comptent lors de votre mariage. Nous préparons ensemble le déroulé de la soirée, les morceaux importants et, selon la prestation choisie, les animations. La sonorisation du vin d’honneur peut également compléter votre prestation.</p>
+        <a class="lc-button" href="dj.html#devis">Demander un devis <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="lc-wedding__photo">
+        <img src="assets/img/hero-lukac.png" alt="Luka C en prestation DJ" data-cms-image="events.mariage.image" data-cms-image-alt="events.mariage.image.alt" decoding="async" fetchpriority="high">
+      </div>
+    </section>
+    <section class="lc-wedding__section" aria-labelledby="wedding-service">
+      <p class="lc-kicker">Votre prestation</p>
+      <h2 id="wedding-service">Une journée qui vous ressemble.</h2>
+      <div class="lc-wedding__grid">
+        <article class="lc-wedding__card">
+          <h3>La préparation de votre mariage</h3>
+          <p>Environ trois mois avant votre mariage, nous fixons un rendez-vous pour préparer le déroulement de la soirée, votre entrée, votre ouverture de bal et vos choix musicaux. La sonorisation du vin d’honneur et de la cérémonie laïque est proposée en prestation complémentaire.</p>
+        </article>
+        <article class="lc-wedding__card">
+          <h3>Une ambiance pour toutes les générations</h3>
+          <p>DJ généraliste, j’adapte la programmation à vos goûts, à vos invités et à l’énergie de la soirée. Choisissez une prestation DJ centrée sur la musique ou une prestation DJ &amp; Animateur, avec des animations au micro et des moments participatifs selon vos envies.</p>
+          <a class="lc-wedding__link" href="dj.html#prestations">Découvrir les prestations →</a>
+        </article>
+        <article class="lc-wedding__card">
+          <h3>Une installation à votre image</h3>
+          <p>Choisissez parmi les trois formules Essentiel, Ambiance et Expérience pour adapter la sonorisation et la mise en lumière à votre salle et à l’ambiance souhaitée.</p>
+          <a class="lc-wedding__link" href="dj.html#formules">Découvrir les formules →</a>
+        </article>
+        <article class="lc-wedding__card">
+          <h3>Des options pour sublimer votre mariage</h3>
+          <p>Personnalisez votre mariage grâce à mes différentes options : fumée lourde, étincelles froides, éclairage mural, écran et projecteur, photobooth ou encore livre d’or audio. Créez des moments uniques et offrez à vos invités des souvenirs inoubliables.</p>
+          <a class="lc-wedding__link" href="dj.html#options">Découvrir toutes les options →</a>
+        </article>
+      </div>
+    </section>
+    <section class="lc-wedding__section" aria-labelledby="wedding-area">
+      <p class="lc-kicker">À proximité de chez vous</p>
+      <h2 id="wedding-area">Mon secteur d’intervention.</h2>
+      <p>Basé près de Saint-Dizier et du Lac du Der, je me déplace en Haute-Marne (52), Marne (51), Aube (10), Meuse (55) et au-delà selon votre projet.</p>
+      <a class="lc-wedding__link" href="dj.html#avis">Lire les avis clients →</a>
+    </section>
+    <section class="lc-wedding__section lc-wedding__cta" aria-labelledby="wedding-quote">
+      <div>
+        <p class="lc-kicker">Demande de devis</p>
+        <h2 id="wedding-quote">Parlons de votre projet.</h2>
+        <p>Précisez la date, le lieu de réception, le nombre d’invités et les moments que vous souhaitez mettre en musique. Je pourrai ainsi vous proposer une prestation adaptée.</p>
+      </div>
+      <a class="lc-button" href="dj.html#devis">Demander un devis <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="lc-wedding__section" aria-labelledby="wedding-other">
+      <h2 id="wedding-other">Autres événements.</h2>
+      <nav class="lc-wedding__links" aria-label="Autres événements">
+        <a class="lc-wedding__link" href="dj-soiree-privee.html">Soirées privées →</a>
+        <a class="lc-wedding__link" href="dj-entreprise.html">Soirées d’entreprise →</a>
+        <a class="lc-wedding__link" href="dj-association.html">Événements associatifs →</a>
+        <a class="lc-wedding__link" href="dj-bar.html">Bars →</a>
+      </nav>
+    </section>
+  </div>
 </main>
-<footer class="site-footer"><a class="brand brand--footer" href="/"><img src="/assets/img/logo-lukac.png" alt="Luka C" class="brand__logo brand__logo--footer" loading="lazy"></a><p>DJ généraliste &amp; animateur événementiel · Saint-Dizier et Lac du Der</p><div class="site-footer__links"><a href="/#prestations">Prestations</a><a href="/#formules">Formules</a><a href="/#avis">Avis clients</a><a href="/devis.php">Demander un devis</a></div><small>© Luka C · Tous droits réservés</small></footer>
-<script src="/assets/js/main.js?v=20261209-2"></script>
-<script src="/assets/js/cms.js?v=20261208-1"></script>
-</body></html>
+<footer class="lc-footer lc-footer--minimal"><div class="lc-wrap lc-footer__legal"><a class="lc-logo" href="index.html" aria-label="Luka C — Accueil"><img src="assets/img/logo-lukac.png" alt="Luka C" loading="lazy"></a><nav aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Politique de confidentialité</a></nav></div><div class="lc-wrap lc-footer__bottom">© 2026 Luka C — Tous droits réservés</div></footer>
+<script src="assets/js/cms.js?v=20261217-3"></script>
+<script src="assets/js/refonte-2027.js?v=1"></script>
+</body>
+</html>
