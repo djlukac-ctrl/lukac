@@ -11,9 +11,14 @@ $definitions = [
         'social.discord' => ['Discord', 'url'],
     ],
     'Accueil' => [
-        'home.hero_line1' => ['Titre principal — ligne 1', 'text'],
-        'home.hero_line2' => ['Titre principal — ligne 2', 'text'],
-        'home.hero_lead' => ['Texte d’introduction', 'textarea'],
+        'home.intro.title' => ['Titre principal', 'text'],
+        'home.intro.text' => ['Texte d’introduction', 'textarea'],
+    ],
+    'Accueil — activités' => [
+        'home.service.dj.title' => ['DJ & Animateur — titre', 'text'],
+        'home.service.dj.text' => ['DJ & Animateur — description', 'textarea'],
+        'home.service.rental.title' => ['Location de matériel — titre', 'text'],
+        'home.service.rental.text' => ['Location de matériel — description', 'textarea'],
     ],
     'Prestations — introduction' => [
         'prestations.hero_title' => ['Titre', 'text'],
@@ -105,8 +110,8 @@ $pages = [
     ],
     'accueil' => [
         'label' => 'Accueil',
-        'description' => 'Photo principale et textes d’introduction de la page d’accueil.',
-        'groups' => ['Accueil'],
+        'description' => 'Photo principale, présentation et textes des deux activités de la page d’accueil.',
+        'groups' => ['Accueil', 'Accueil — activités'],
     ],
     'prestations' => [
         'label' => 'Prestations',
