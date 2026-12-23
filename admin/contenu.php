@@ -125,8 +125,8 @@ $pages = [
     ],
 ];
 
-$page = (string)($_GET['page'] ?? $_POST['page'] ?? 'accueil');
-if (!isset($pages[$page])) $page = 'accueil';
+$page = $_POST['page'] ?? $_GET['page'] ?? 'accueil';
+if (!is_string($page) || !isset($pages[$page])) $page = 'accueil';
 $visibleGroups = $pages[$page]['groups'];
 
 function delete_content_image(?string $path): void
@@ -258,35 +258,58 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $content = site_content();
 admin_header('Contenu du site', 'contenu');
 ?>
-<?php if ($saved): ?><div class="flash flash--success"><?= $page === 'reseaux' ? 'Les liens des réseaux sociaux ont été enregistrés. Recharge le site pour voir les modifications.' : 'Le contenu, les images et leur cadrage précis ont été enregistrés. Recharge le site pour voir les modifications.' ?></div><?php endif; ?>
-<?php if ($error): ?><div class="flash flash--error"><?= e($error) ?></div><?php endif; ?>
+<style>
+.content-overview{display:grid;gap:14px}
+.content-overview__tools{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.content-section{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--admin-shadow)}
+.content-section[open]{border-color:#edb9c1}
+.content-section__summary{display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;list-style:none;padding:22px 26px;border-radius:15px;transition:background .15s}
+.content-section__summary::-webkit-details-marker{display:none}
+.content-section__summary:hover{background:#fafafa}
+.content-section__summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.content-section[open]>.content-section__summary{background:#fff5f6;border-radius:15px 15px 0 0;border-bottom:1px solid #f5cbd1}
+.content-section__title{display:block;font:italic 800 clamp(25px,2.4vw,32px)/1.1 'Barlow Condensed','Arial Narrow',Arial,sans-serif;text-transform:uppercase;color:var(--text);margin-bottom:5px}
+.content-section__description{display:block;font-size:12px;color:var(--muted);line-height:1.55}
+.content-section__arrow{width:12px;height:12px;flex-shrink:0;border-bottom:2px solid var(--accent);border-right:2px solid var(--accent);transform:rotate(45deg);margin:0 6px 6px 0;transition:transform .15s}
+.content-section[open]>.content-section__summary .content-section__arrow{transform:rotate(225deg);margin-bottom:0}
+.content-section__body{padding:22px 24px}
+.content-section__actions{display:flex;justify-content:flex-end;gap:10px;padding-top:16px}
+.content-section__intro{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.content-section__intro .content-help{margin:0}
+.content-section__intro .btn{flex-shrink:0}
+.content-section .content-image-editor__controls input[type=range]{accent-color:var(--accent)}
+@media(max-width:760px){.content-section__summary{padding:17px 18px}.content-section__body{padding:14px 12px}.content-section__intro{align-items:flex-start;flex-direction:column}.content-section__actions .btn{width:100%}}
+</style>
 
-<nav class="content-page-nav" aria-label="Pages du contenu">
-  <?php foreach ($pages as $slug => $meta): ?>
-    <a href="contenu.php?page=<?= e($slug) ?>" class="content-page-nav__item <?= $page === $slug ? 'is-active' : '' ?>">
-      <span><?= e($meta['label']) ?></span>
-    </a>
-  <?php endforeach; ?>
-</nav>
-
-<div class="content-page-heading">
-  <div>
-    <span class="content-page-heading__eyebrow">Page du site</span>
-    <h2><?= e($pages[$page]['label']) ?></h2>
-    <p><?= e($pages[$page]['description']) ?></p>
-  </div>
-  <?php if ($page !== 'evenements'): ?><a class="btn" href="../index.html" target="_blank" rel="noopener">Voir la page ↗</a><?php endif; ?>
+<div class="content-overview__tools">
+  <button type="button" class="btn" data-content-expand>Tout déplier</button>
+  <button type="button" class="btn" data-content-collapse>Tout replier</button>
 </div>
-
-<p class="content-help"><?= $page === 'reseaux' ? 'Utilise les liens complets en https://. Un champ vide masque le réseau correspondant.' : 'Modifie uniquement le contenu de cette page. Les images acceptées sont JPG, PNG et WEBP, jusqu’à 5 Mo. Les deux curseurs permettent d’ajuster précisément le cadrage.' ?></p>
-<form method="post" enctype="multipart/form-data" class="admin-form">
-  <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
-  <input type="hidden" name="page" value="<?= e($page) ?>">
+<div class="content-overview">
+<?php foreach ($pages as $sectionSlug => $sectionMeta): ?>
+<details class="content-section" id="section-<?= e($sectionSlug) ?>"<?= $page === $sectionSlug ? ' open' : '' ?>>
+  <summary class="content-section__summary">
+    <span>
+      <span class="content-section__title"><?= e($sectionMeta['label']) ?></span>
+      <span class="content-section__description"><?= e($sectionMeta['description']) ?></span>
+    </span>
+    <span class="content-section__arrow" aria-hidden="true"></span>
+  </summary>
+  <div class="content-section__body">
+    <?php if ($page === $sectionSlug && $saved): ?><div class="flash flash--success" role="status"><?= $sectionSlug === 'reseaux' ? 'Les liens des réseaux sociaux ont été enregistrés. Recharge le site pour voir les modifications.' : 'Le contenu, les images et leur cadrage précis ont été enregistrés. Recharge le site pour voir les modifications.' ?></div><?php endif; ?>
+    <?php if ($page === $sectionSlug && $error): ?><div class="flash flash--error" role="alert"><?= e($error) ?></div><?php endif; ?>
+    <div class="content-section__intro">
+      <p class="content-help"><?= $sectionSlug === 'reseaux' ? 'Utilise les liens complets en https://.' : 'Images JPG, PNG ou WEBP, jusqu’à 5 Mo chacune. Les deux curseurs permettent d’ajuster le cadrage.' ?></p>
+      <?php if ($sectionSlug !== 'evenements'): ?><a class="btn" href="../<?= in_array($sectionSlug, ['prestations', 'formules'], true) ? 'dj.html' : 'index.html' ?>" target="_blank" rel="noopener">Voir la page ↗</a><?php endif; ?>
+    </div>
+    <form method="post" action="contenu.php?page=<?= e($sectionSlug) ?>#section-<?= e($sectionSlug) ?>" enctype="multipart/form-data" class="admin-form" data-content-form>
+      <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
+      <input type="hidden" name="page" value="<?= e($sectionSlug) ?>">
   <div class="content-groups">
-    <?php foreach ($visibleGroups as $groupTitle): $fields = $definitions[$groupTitle] ?? []; ?>
+    <?php foreach ($sectionMeta['groups'] as $groupTitle): $fields = $definitions[$groupTitle] ?? []; ?>
       <section class="form-card">
-        <h2><?= e($groupTitle) ?></h2>
-        <?php $eventLinks = ['Mariages' => 'dj-mariage.html', 'Anniversaires & soirées privées' => 'dj-soiree-privee.html', 'Soirées d’entreprise' => 'dj-entreprise.html', 'Événements associatifs' => 'dj-association.html', 'Bars & établissements festifs' => 'dj-bar.html']; if ($page === 'evenements' && isset($eventLinks[$groupTitle])): ?><p><a class="btn" href="../<?= e($eventLinks[$groupTitle]) ?>" target="_blank" rel="noopener">Voir la page ↗</a></p><?php endif; ?>
+        <?php if ($groupTitle !== $sectionMeta['label']): ?><h2><?= e($groupTitle) ?></h2><?php endif; ?>
+        <?php $eventLinks = ['Mariages' => 'dj-mariage.html', 'Anniversaires & soirées privées' => 'dj-soiree-privee.html', 'Soirées d’entreprise' => 'dj-entreprise.html', 'Événements associatifs' => 'dj-association.html', 'Bars & établissements festifs' => 'dj-bar.html']; if ($sectionSlug === 'evenements' && isset($eventLinks[$groupTitle])): ?><p><a class="btn" href="../<?= e($eventLinks[$groupTitle]) ?>" target="_blank" rel="noopener">Voir la page ↗</a></p><?php endif; ?>
         <?php if (!empty($imageSlots[$groupTitle])): ?>
           <div class="content-images">
             <?php foreach ($imageSlots[$groupTitle] as $token => [$imageKey, $imageLabel]):
@@ -314,7 +337,7 @@ admin_header('Contenu du site', 'contenu');
                     <input type="range" min="0" max="100" step="1" value="<?= e((string)$currentY) ?>" name="image_y[<?= e($token) ?>]" data-image-y>
                   </label>
                   <button class="btn" type="button" data-image-center>Recentrer l’image</button>
-                  <?php if ($currentImage): ?><label class="content-image-remove"><input type="checkbox" name="remove_image[<?= e($token) ?>]" value="1"> <?= $page === 'evenements' ? 'Revenir à la photo par défaut' : 'Supprimer l’image actuelle' ?></label><?php endif; ?>
+                  <?php if ($currentImage): ?><label class="content-image-remove"><input type="checkbox" name="remove_image[<?= e($token) ?>]" value="1"> <?= $sectionSlug === 'evenements' ? 'Revenir à la photo par défaut' : 'Supprimer l’image actuelle' ?></label><?php endif; ?>
                 </div>
               </div>
             <?php endforeach; ?>
@@ -335,9 +358,40 @@ admin_header('Contenu du site', 'contenu');
       </section>
     <?php endforeach; ?>
   </div>
-  <div class="admin-actions admin-actions--sticky"><button class="btn btn--primary" type="submit">Enregistrer <?= e(strtolower($pages[$page]['label'])) ?></button></div>
+  <div class="admin-actions content-section__actions"><button class="btn btn--primary" type="submit">Enregistrer <?= e($sectionMeta['label']) ?></button></div>
 </form>
+  </div>
+</details>
+<?php endforeach; ?>
+</div>
 <script>
+const contentSections = document.querySelectorAll('.content-section');
+document.querySelector('[data-content-expand]').addEventListener('click', () => contentSections.forEach(section => { section.open = true; }));
+document.querySelector('[data-content-collapse]').addEventListener('click', () => contentSections.forEach(section => { section.open = false; }));
+
+// Each form saves only its own section. Warn before losing edits elsewhere.
+const dirtyContentForms = new Set();
+let contentSubmitting = false;
+document.querySelectorAll('[data-content-form]').forEach(form => {
+  const markDirty = () => dirtyContentForms.add(form);
+  form.addEventListener('input', markDirty);
+  form.addEventListener('change', markDirty);
+  form.addEventListener('submit', event => {
+    if ([...dirtyContentForms].some(other => other !== form) &&
+        !window.confirm('Les modifications non enregistrées dans les autres rubriques seront perdues. Enregistrer cette rubrique quand même ?')) {
+      event.preventDefault();
+      return;
+    }
+    contentSubmitting = true;
+  });
+});
+window.addEventListener('beforeunload', event => {
+  if (dirtyContentForms.size && !contentSubmitting) {
+    event.preventDefault();
+    event.returnValue = '';
+  }
+});
+
 document.querySelectorAll('[data-image-editor]').forEach((editor) => {
   const preview = editor.querySelector('[data-image-preview]');
   const x = editor.querySelector('[data-image-x]');
@@ -363,7 +417,7 @@ document.querySelectorAll('[data-image-editor]').forEach((editor) => {
   });
   x?.addEventListener('input', update);
   y?.addEventListener('input', update);
-  center?.addEventListener('click', () => { x.value = 50; y.value = 50; update(); });
+  center?.addEventListener('click', () => { x.value = 50; y.value = 50; update(); x.dispatchEvent(new Event('input', { bubbles: true })); });
 });
 </script>
 <?php admin_footer(); ?>
