@@ -406,6 +406,13 @@ function db(): PDO
 function default_content(): array
 {
     return [
+        'home.intro.title' => 'DJ généraliste & animateur',
+        'home.intro.text' => 'Passionné par la musique et l’événementiel, je vous accompagne dans l’organisation et l’animation de vos soirées, avec une approche professionnelle, à l’écoute et toujours conviviale. Mon objectif : faire de votre événement un moment unique, festif et à votre image !',
+        'home.service.dj.title' => 'DJ & Animateur',
+        'home.service.dj.text' => 'Une animation musicale sur mesure, une ambiance adaptée à vos invités et une vraie présence pour faire vivre votre événement.',
+        'home.service.rental.title' => 'Location de matériel',
+        'home.service.rental.text' => 'Découvrez prochainement la location de photobooth, livré et installé pour vos événements.',
+
         'home.hero_line1' => 'Une soirée à votre image.',
         'home.hero_line2' => 'Une ambiance qui vous ressemble.',
         'home.hero_lead' => 'Mariages, anniversaires, départs en retraite, soirées d’entreprise, événements associatifs et bars : je vous propose une prestation musicale et une animation adaptées à votre événement.',
