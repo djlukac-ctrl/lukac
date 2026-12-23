@@ -30,3 +30,6 @@
 
 /* Location temporairement fermée : conserver la présentation sans lien actif. */
 .lc-nav__disabled{color:#777;cursor:default;padding:16px 0}.lc-button--disabled,.lc-button--disabled:hover{opacity:.65;color:#555;background:#f4f4f4;border-color:#aaa;cursor:default;transform:skewX(-7deg);box-shadow:none}@media(max-width:950px){.lc-nav__disabled{padding:10px 0}}
+
+/* Quatre réseaux sociaux, sans débordement sur les petits écrans. */
+@media(max-width:420px){.lc-header__inner{padding-inline:10px}.lc-header .lc-logo{width:120px}.lc-header-socials{gap:4px}.lc-header-socials a{width:28px;height:28px}}

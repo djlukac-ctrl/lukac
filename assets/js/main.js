@@ -363,9 +363,10 @@ if (footer && !footer.querySelector('.site-footer__socials')) {
   socials.className = 'site-footer__socials';
   socials.setAttribute('aria-label', 'Réseaux sociaux');
   socials.innerHTML = `
-    <a href="https://www.facebook.com/profile.php?id=100093212362664" target="_blank" rel="noopener noreferrer">Facebook</a>
-    <a href="https://www.instagram.com/djlukac" target="_blank" rel="noopener noreferrer">Instagram</a>
-    <a href="https://www.tiktok.com/@djluka.c" target="_blank" rel="noopener noreferrer">TikTok</a>
+    <a data-social="facebook" href="https://www.facebook.com/profile.php?id=100093212362664" target="_blank" rel="noopener noreferrer">Facebook</a>
+    <a data-social="instagram" href="https://www.instagram.com/djlukac" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a data-social="tiktok" href="https://www.tiktok.com/@djluka.c" target="_blank" rel="noopener noreferrer">TikTok</a>
+    <a data-social="discord" href="https://discord.gg/cUqnnTtzyD" target="_blank" rel="noopener noreferrer">Discord</a>
   `;
   const footerSmall = footer.querySelector('small');
   if (footerSmall) footer.insertBefore(socials, footerSmall);
@@ -379,15 +380,16 @@ if (siteHeader && !siteHeader.querySelector('.header-socials')) {
   headerSocials.className = 'header-socials';
   headerSocials.setAttribute('aria-label', 'Réseaux sociaux');
   headerSocials.innerHTML = `
-    <a href="https://www.facebook.com/profile.php?id=100093212362664" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+    <a data-social="facebook" href="https://www.facebook.com/profile.php?id=100093212362664" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-9h3l.45-3.5H13.5V7.25c0-1.01.28-1.7 1.73-1.7H17V2.42c-.31-.04-1.38-.13-2.62-.13-2.6 0-4.38 1.59-4.38 4.5V9.5H7v3.5h3v9h3.5z"/></svg>
     </a>
-    <a href="https://www.instagram.com/djlukac" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+    <a data-social="instagram" href="https://www.instagram.com/djlukac" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zm5.25-3.2a1.05 1.05 0 1 1-1.05 1.05 1.05 1.05 0 0 1 1.05-1.05z"/></svg>
     </a>
-    <a href="https://www.tiktok.com/@djluka.c" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+    <a data-social="tiktok" href="https://www.tiktok.com/@djluka.c" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 2h3.1c.2 1.6 1.1 2.9 2.7 3.7v3.1a7.8 7.8 0 0 1-2.8-.8v6.4a6.4 6.4 0 1 1-5.5-6.3v3.2a3.3 3.3 0 1 0 2.5 3.1V2z"/></svg>
     </a>
+    <a data-social="discord" href="https://discord.gg/cUqnnTtzyD" target="_blank" rel="noopener noreferrer" aria-label="Rejoindre Le Palace sur Discord (nouvel onglet)" title="Rejoindre Le Palace sur Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52c-.21.38-.45.89-.62 1.29a18.3 18.3 0 0 0-5.62 0c-.17-.4-.42-.91-.63-1.29a19.7 19.7 0 0 0-4.89 1.53C.58 8.99-.25 13.48.17 17.91a19.9 19.9 0 0 0 6 3.04c.49-.66.93-1.36 1.31-2.1-.72-.27-1.42-.6-2.08-.99l.51-.39c4.01 1.85 8.36 1.85 12.32 0l.51.39c-.66.39-1.36.72-2.08.99.38.74.81 1.44 1.31 2.1a19.8 19.8 0 0 0 6-3.04c.49-5.14-.84-9.59-3.65-13.54ZM8.1 15.22c-1.2 0-2.18-1.1-2.18-2.45s.96-2.46 2.18-2.46c1.23 0 2.2 1.11 2.18 2.46 0 1.35-.96 2.45-2.18 2.45Zm7.8 0c-1.2 0-2.18-1.1-2.18-2.45s.96-2.46 2.18-2.46 2.2 1.11 2.18 2.46c0 1.35-.96 2.45-2.18 2.45Z"/></svg></a>
   `;
   const headerCta = siteHeader.querySelector('.header-cta');
   if (headerCta) siteHeader.insertBefore(headerSocials, headerCta);

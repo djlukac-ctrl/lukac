@@ -750,7 +750,12 @@ function admin_exists(): bool
 function site_content(): array
 {
     $rows = db()->query('SELECT content_key, value FROM content')->fetchAll();
-    $out = [];
+    $out = [
+        'social.facebook' => 'https://www.facebook.com/profile.php?id=100093212362664',
+        'social.instagram' => 'https://www.instagram.com/djlukac',
+        'social.tiktok' => 'https://www.tiktok.com/@djluka.c',
+        'social.discord' => 'https://discord.gg/cUqnnTtzyD',
+    ];
     foreach ($rows as $row) {
         $out[$row['content_key']] = $row['value'];
     }

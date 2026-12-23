@@ -4,6 +4,12 @@ require_admin();
 $pdo = db();
 
 $definitions = [
+    'Réseaux sociaux' => [
+        'social.facebook' => ['Facebook', 'url'],
+        'social.instagram' => ['Instagram', 'url'],
+        'social.tiktok' => ['TikTok', 'url'],
+        'social.discord' => ['Discord', 'url'],
+    ],
     'Accueil' => [
         'home.hero_line1' => ['Titre principal — ligne 1', 'text'],
         'home.hero_line2' => ['Titre principal — ligne 2', 'text'],
@@ -92,6 +98,11 @@ $legacyPositions = [
 ];
 
 $pages = [
+    'reseaux' => [
+        'label' => 'Réseaux sociaux',
+        'description' => 'Liens affichés sur toutes les pages du site. Laisse un champ vide pour masquer ce réseau.',
+        'groups' => ['Réseaux sociaux'],
+    ],
     'accueil' => [
         'label' => 'Accueil',
         'description' => 'Photo principale et textes d’introduction de la page d’accueil.',
@@ -160,6 +171,25 @@ function clamp_percent($value, int $default = 50): int
     return max(0, min(100, (int)$value));
 }
 
+function valid_social_link(string $key, string $url): bool
+{
+    if ($url === '') return true;
+    $hosts = [
+        'social.facebook' => ['facebook.com', 'fb.com', 'fb.me'],
+        'social.instagram' => ['instagram.com'],
+        'social.tiktok' => ['tiktok.com'],
+        'social.discord' => ['discord.gg', 'discord.com'],
+    ];
+    if (strlen($url) > 2048 || !filter_var($url, FILTER_VALIDATE_URL)) return false;
+    $parts = parse_url($url);
+    if (!$parts || strtolower($parts['scheme'] ?? '') !== 'https' || isset($parts['user']) || isset($parts['pass']) || isset($parts['port'])) return false;
+    $host = strtolower($parts['host'] ?? '');
+    foreach ($hosts[$key] ?? [] as $allowed) {
+        if ($host === $allowed || str_ends_with($host, '.' . $allowed)) return true;
+    }
+    return false;
+}
+
 $saved = false;
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -171,14 +201,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $stmt = $pdo->prepare('INSERT INTO content(content_key,value,updated_at) VALUES(:k,:v,CURRENT_TIMESTAMP) ON CONFLICT(content_key) DO UPDATE SET value=excluded.value, updated_at=CURRENT_TIMESTAMP');
-    foreach ($allowedKeys as $key) {
-        if (array_key_exists($key, $posted)) {
-            $stmt->execute([':k' => $key, ':v' => trim((string)$posted[$key])]);
-        }
-    }
-
-    $current = site_content();
     try {
+        if (!is_array($posted)) throw new RuntimeException('Contenu invalide.');
+        if ($page === 'reseaux') {
+            foreach ($allowedKeys as $key) {
+                if (!isset($posted[$key]) || !is_string($posted[$key]) || !valid_social_link($key, trim($posted[$key]))) {
+                    throw new RuntimeException('Vérifie le lien HTTPS de ' . $definitions['Réseaux sociaux'][$key][0] . '.');
+                }
+            }
+            $pdo->beginTransaction();
+        }
+        foreach ($allowedKeys as $key) {
+            if (array_key_exists($key, $posted)) {
+                $stmt->execute([':k' => $key, ':v' => trim((string)$posted[$key])]);
+            }
+        }
+        if ($page === 'reseaux') $pdo->commit();
+        $current = site_content();
         foreach ($visibleGroups as $groupTitle) {
             foreach ($imageSlots[$groupTitle] ?? [] as $token => [$key, $label]) {
                 $x = clamp_percent($_POST['image_x'][$token] ?? 50);
@@ -211,6 +250,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $saved = true;
     } catch (Throwable $e) {
+        if ($page === 'reseaux' && $pdo->inTransaction()) $pdo->rollBack();
         $error = $e->getMessage();
     }
 }
@@ -218,7 +258,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $content = site_content();
 admin_header('Contenu du site', 'contenu');
 ?>
-<?php if ($saved): ?><div class="flash flash--success">Le contenu, les images et leur cadrage précis ont été enregistrés. Recharge le site pour voir les modifications.</div><?php endif; ?>
+<?php if ($saved): ?><div class="flash flash--success"><?= $page === 'reseaux' ? 'Les liens des réseaux sociaux ont été enregistrés. Recharge le site pour voir les modifications.' : 'Le contenu, les images et leur cadrage précis ont été enregistrés. Recharge le site pour voir les modifications.' ?></div><?php endif; ?>
 <?php if ($error): ?><div class="flash flash--error"><?= e($error) ?></div><?php endif; ?>
 
 <nav class="content-page-nav" aria-label="Pages du contenu">
@@ -238,7 +278,7 @@ admin_header('Contenu du site', 'contenu');
   <?php if ($page !== 'evenements'): ?><a class="btn" href="../index.html" target="_blank" rel="noopener">Voir la page ↗</a><?php endif; ?>
 </div>
 
-<p class="content-help">Modifie uniquement le contenu de cette page. Les images acceptées sont JPG, PNG et WEBP, jusqu’à 5 Mo. Les deux curseurs permettent d’ajuster précisément le cadrage.</p>
+<p class="content-help"><?= $page === 'reseaux' ? 'Utilise les liens complets en https://. Un champ vide masque le réseau correspondant.' : 'Modifie uniquement le contenu de cette page. Les images acceptées sont JPG, PNG et WEBP, jusqu’à 5 Mo. Les deux curseurs permettent d’ajuster précisément le cadrage.' ?></p>
 <form method="post" enctype="multipart/form-data" class="admin-form">
   <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
   <input type="hidden" name="page" value="<?= e($page) ?>">
@@ -287,7 +327,7 @@ admin_header('Contenu du site', 'contenu');
               <?php if ($type === 'textarea'): ?>
                 <textarea id="<?= e($key) ?>" name="content[<?= e($key) ?>]"><?= e($content[$key] ?? '') ?></textarea>
               <?php else: ?>
-                <input id="<?= e($key) ?>" name="content[<?= e($key) ?>]" value="<?= e($content[$key] ?? '') ?>">
+                <input type="<?= $type === 'url' ? 'url' : 'text' ?>" id="<?= e($key) ?>" name="content[<?= e($key) ?>]" value="<?= e($content[$key] ?? '') ?>"<?= $type === 'url' ? ' maxlength="2048" placeholder="https://"' : '' ?>>
               <?php endif; ?>
             </div>
           <?php endforeach; ?>
