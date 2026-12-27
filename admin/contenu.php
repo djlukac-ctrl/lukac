@@ -70,6 +70,7 @@ $definitions = [
         'formules.signature2.desc' => ['Description', 'textarea'],
         'formules.signature2.items' => ['Éléments inclus — 1 ligne par point', 'textarea'],
     ],
+    'Sainte-Barbe' => ['events.sainte_barbe.image.alt' => ['Description alternative de la photo (ALT)', 'text']],
     'Mariages' => ['events.mariage.image.alt' => ['Description alternative de la photo (ALT)', 'text']],
     'Anniversaires & soirées privées' => ['events.privee.image.alt' => ['Description alternative de la photo (ALT)', 'text']],
     'Soirées d’entreprise' => ['events.entreprise.image.alt' => ['Description alternative de la photo (ALT)', 'text']],
@@ -87,6 +88,7 @@ $imageSlots = [
     'Formule Expérience' => ['formules_experience' => ['formules.experience.image', 'Image de la formule Expérience']],
     'Pack Instant Magique' => ['signature_1' => ['formules.signature1.image', 'Image du Pack Instant Magique']],
     'Pack Instant Magique Signature' => ['signature_2' => ['formules.signature2.image', 'Image du Pack Instant Magique Signature']],
+    'Sainte-Barbe' => ['events_sainte_barbe' => ['events.sainte_barbe.image', 'Photo principale — Sainte-Barbe']],
     'Mariages' => ['events_mariage' => ['events.mariage.image', 'Photo principale — Mariages']],
     'Anniversaires & soirées privées' => ['events_privee' => ['events.privee.image', 'Photo principale — Anniversaires & soirées privées']],
     'Soirées d’entreprise' => ['events_entreprise' => ['events.entreprise.image', 'Photo principale — Soirées d’entreprise']],
@@ -125,8 +127,8 @@ $pages = [
     ],
     'evenements' => [
         'label' => 'Événements',
-        'description' => 'Photos principales et descriptions alternatives des cinq pages événementielles.',
-        'groups' => ['Mariages', 'Anniversaires & soirées privées', 'Soirées d’entreprise', 'Événements associatifs', 'Bars & établissements festifs'],
+        'description' => 'Photos principales et descriptions alternatives des six pages événementielles.',
+        'groups' => ['Mariages', 'Anniversaires & soirées privées', 'Soirées d’entreprise', 'Événements associatifs', 'Sainte-Barbe', 'Bars & établissements festifs'],
     ],
 ];
 
@@ -314,7 +316,7 @@ admin_header('Contenu du site', 'contenu');
     <?php foreach ($sectionMeta['groups'] as $groupTitle): $fields = $definitions[$groupTitle] ?? []; ?>
       <section class="form-card">
         <?php if ($groupTitle !== $sectionMeta['label']): ?><h2><?= e($groupTitle) ?></h2><?php endif; ?>
-        <?php $eventLinks = ['Mariages' => 'dj-mariage.html', 'Anniversaires & soirées privées' => 'dj-soiree-privee.html', 'Soirées d’entreprise' => 'dj-entreprise.html', 'Événements associatifs' => 'dj-association.html', 'Bars & établissements festifs' => 'dj-bar.html']; if ($sectionSlug === 'evenements' && isset($eventLinks[$groupTitle])): ?><p><a class="btn" href="../<?= e($eventLinks[$groupTitle]) ?>" target="_blank" rel="noopener">Voir la page ↗</a></p><?php endif; ?>
+        <?php $eventLinks = ['Mariages' => 'dj-mariage.html', 'Anniversaires & soirées privées' => 'dj-soiree-privee.html', 'Soirées d’entreprise' => 'dj-entreprise.html', 'Événements associatifs' => 'dj-association.html', 'Sainte-Barbe' => 'dj-sainte-barbe.html', 'Bars & établissements festifs' => 'dj-bar.html']; if ($sectionSlug === 'evenements' && isset($eventLinks[$groupTitle])): ?><p><a class="btn" href="../<?= e($eventLinks[$groupTitle]) ?>" target="_blank" rel="noopener">Voir la page ↗</a></p><?php endif; ?>
         <?php if (!empty($imageSlots[$groupTitle])): ?>
           <div class="content-images">
             <?php foreach ($imageSlots[$groupTitle] as $token => [$imageKey, $imageLabel]):
