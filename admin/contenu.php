@@ -38,6 +38,10 @@ $definitions = [
         'rental.audio.text' => ['Description', 'textarea'],
         'rental.audio.published' => ['Publication sur le site', 'published'],
     ],
+    'Fiche Livre d’or audio' => [
+        'rental.audio.detail.title' => ['Titre de la fiche', 'text'],
+        'rental.audio.detail.intro' => ['Texte d’introduction de la fiche', 'textarea'],
+    ],
     'Prestations — introduction' => [
         'prestations.hero_title' => ['Titre', 'text'],
         'prestations.hero_highlight' => ['Titre mis en avant', 'text'],
@@ -137,8 +141,8 @@ $pages = [
     ],
     'location' => [
         'label' => 'Location de matériel',
-        'description' => 'Présentation, photos, publication des articles et introduction de la fiche Photobooth. Sans prix public.',
-        'groups' => ['Location — introduction', 'Location — Photobooth', 'Fiche Photobooth', 'Location — Livre d’or audio'],
+        'description' => 'Présentation, photos, publication des articles et introduction des fiches de location. Sans prix public.',
+        'groups' => ['Location — introduction', 'Location — Photobooth', 'Fiche Photobooth', 'Location — Livre d’or audio', 'Fiche Livre d’or audio'],
     ],
     'prestations' => [
         'label' => 'Prestations',
@@ -345,6 +349,7 @@ admin_header('Contenu du site', 'contenu');
         <?php if ($groupTitle !== $sectionMeta['label']): ?><h2><?= e($groupTitle) ?></h2><?php endif; ?>
         <?php $eventLinks = ['Mariages' => 'dj-mariage.html', 'Anniversaires & soirées privées' => 'dj-soiree-privee.html', 'Soirées d’entreprise' => 'dj-entreprise.html', 'Événements associatifs' => 'dj-association.html', 'Sainte-Barbe' => 'dj-sainte-barbe.html', 'Bars & établissements festifs' => 'dj-bar.html']; if ($sectionSlug === 'evenements' && isset($eventLinks[$groupTitle])): ?><p><a class="btn" href="../<?= e($eventLinks[$groupTitle]) ?>" target="_blank" rel="noopener">Voir la page ↗</a></p><?php endif; ?>
         <?php if ($groupTitle === 'Fiche Photobooth'): ?><p><a class="btn" href="../location-photobooth.html" target="_blank" rel="noopener">Voir la fiche ↗</a></p><p class="content-help">La fiche utilise la photo et le statut de publication de l’article Photobooth ci-dessus.</p><?php endif; ?>
+        <?php if ($groupTitle === 'Fiche Livre d’or audio'): ?><p><a class="btn" href="../location-livre-or-audio.html" target="_blank" rel="noopener">Voir la fiche ↗</a></p><p class="content-help">La fiche utilise la photo et le statut de publication de l’article Livre d’or audio ci-dessus.</p><?php endif; ?>
         <?php if (!empty($imageSlots[$groupTitle])): ?>
           <div class="content-images">
             <?php foreach ($imageSlots[$groupTitle] as $token => [$imageKey, $imageLabel]):
