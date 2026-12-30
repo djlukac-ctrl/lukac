@@ -378,6 +378,12 @@ function db(): PDO
     ]);
     $pdo->exec("UPDATE catalog_items SET name='DJ & Animateur', description='Prestation DJ avec animation au micro, jeux, quiz, blind test ou karaoké selon les envies.', updated_at=CURRENT_TIMESTAMP WHERE category='prestation' AND name='Animations interactives'");
 
+    $stmt->execute([
+        ':new' => 'Découvrez nos équipements à louer pour vos événements : photobooth et livre d’or audio.',
+        ':key' => 'home.service.rental.text',
+        ':old' => 'Découvrez prochainement la location de photobooth, livré et installé pour vos événements.',
+    ]);
+
     // Refresh legacy SEO copy without overwriting custom editorial content.
     $stmt->execute([
         ':new' => 'Mariages, anniversaires, départs en retraite, soirées d’entreprise, événements associatifs et bars : je vous propose une prestation musicale et une animation adaptées à votre événement.',
@@ -411,7 +417,16 @@ function default_content(): array
         'home.service.dj.title' => 'DJ & Animateur',
         'home.service.dj.text' => 'Une animation musicale sur mesure, une ambiance adaptée à vos invités et une vraie présence pour faire vivre votre événement.',
         'home.service.rental.title' => 'Location de matériel',
-        'home.service.rental.text' => 'Découvrez prochainement la location de photobooth, livré et installé pour vos événements.',
+        'home.service.rental.text' => 'Découvrez nos équipements à louer pour vos événements : photobooth et livre d’or audio.',
+
+        'rental.intro' => 'Des équipements pour créer et conserver des souvenirs de vos événements, disponibles à la location indépendamment d’une prestation DJ.',
+        'rental.photobooth.title' => 'Photobooth',
+        'rental.photobooth.text' => 'Des photos souvenirs à partager, des tirages instantanés et un cadre photo personnalisé. Deux formules au choix : 150 ou 300 tirages.',
+        'rental.photobooth.published' => '1',
+        'rental.audio.title' => 'Livre d’or audio',
+        'rental.audio.text' => 'Invitez vos proches à enregistrer leurs messages vocaux et conservez les voix et les souvenirs de votre événement.',
+        'rental.audio.published' => '1',
+        'rental.title' => 'Location de matériel',
 
         'home.hero_line1' => 'Une soirée à votre image.',
         'home.hero_line2' => 'Une ambiance qui vous ressemble.',
