@@ -65,6 +65,32 @@
     calendarReady = true;
     updateCalendar();
   }
+  // Keep the popup within the visible viewport, independently of the main section's overflow.
+  function positionCalendar() {
+    if (calendarPanel.hidden) return;
+    const viewport = window.visualViewport;
+    const left = viewport?.offsetLeft || 0, top = viewport?.offsetTop || 0;
+    const width = viewport?.width || document.documentElement.clientWidth;
+    const height = viewport?.height || window.innerHeight;
+    const gap = 10;
+    const bounds = trigger.getBoundingClientRect();
+    const headerBottom = document.querySelector('.lc-header')?.getBoundingClientRect().bottom || top;
+    const bottom = top + height - gap;
+    // On very short screens, allow the calendar to overlay the sticky header.
+    const minTop = bottom - Math.max(top + gap, headerBottom + gap) >= 260
+      ? Math.max(top + gap, headerBottom + gap) : top + gap;
+    calendarPanel.style.maxHeight = Math.max(0, bottom - minTop) + 'px';
+    calendarPanel.style.maxWidth = Math.max(0, width - gap * 2) + 'px';
+    const panel = calendarPanel.getBoundingClientRect();
+    const mobile = width <= 620;
+    let x = mobile ? left + (width - panel.width) / 2 : bounds.left;
+    let y = mobile ? minTop + (bottom - minTop - panel.height) / 2 : bounds.bottom + gap;
+    if (!mobile && y + panel.height > bottom && bounds.top - gap - panel.height >= minTop) {
+      y = bounds.top - gap - panel.height;
+    }
+    calendarPanel.style.left = Math.max(left + gap, Math.min(x, left + width - gap - panel.width)) + 'px';
+    calendarPanel.style.top = Math.max(minTop, Math.min(y, bottom - panel.height)) + 'px';
+  }
   function renderCalendar() {
     const first = new Date(viewYear,viewMonth-1,1);
     const count = new Date(viewYear,viewMonth,0).getDate();
@@ -96,8 +122,9 @@
     const prev=calendarPanel.querySelector('[data-cal-prev]'), next=calendarPanel.querySelector('[data-cal-next]');
     prev.disabled = viewYear*12+viewMonth<=ty*12+tm;
     next.disabled = viewYear>=9999&&viewMonth===12;
-    prev.addEventListener('click',()=>{if(--viewMonth===0){viewMonth=12;viewYear--;}renderCalendar();calendarPanel.querySelector('[data-cal-prev]').focus();});
-    next.addEventListener('click',()=>{if(++viewMonth===13){viewMonth=1;viewYear++;}renderCalendar();calendarPanel.querySelector('[data-cal-next]').focus();});
+    prev.addEventListener('click',()=>{if(--viewMonth===0){viewMonth=12;viewYear--;}renderCalendar();calendarPanel.querySelector('[data-cal-prev]').focus({preventScroll:true});});
+    next.addEventListener('click',()=>{if(++viewMonth===13){viewMonth=1;viewYear++;}renderCalendar();calendarPanel.querySelector('[data-cal-next]').focus({preventScroll:true});});
+    positionCalendar();
   }
   trigger.addEventListener('click', async () => {
     if (!calendarPanel.hidden) {closeCalendar();return;}
@@ -113,13 +140,17 @@
       calendarBusy=false;updateCalendar();
       if (!selectedEquipment().length) return;
       calendarPanel.hidden=false;trigger.setAttribute('aria-expanded','true');renderCalendar();
-      calendarPanel.querySelector('.lukac-calendar__day:not(:disabled)')?.focus();
+      calendarPanel.querySelector('.lukac-calendar__day:not(:disabled)')?.focus({preventScroll:true});
     } catch (_) {
       calendarBusy=false;updateCalendar('Impossible d’actualiser les disponibilités. Réessayez.');
     }
   });
   // The original event path survives a calendar redraw, even if its clicked button was removed.
   document.addEventListener('click',event=>{if(!event.composedPath().includes(picker))closeCalendar();});
+  window.addEventListener('resize',positionCalendar);
+  window.addEventListener('scroll',positionCalendar,{passive:true});
+  window.visualViewport?.addEventListener('resize',positionCalendar);
+  window.visualViewport?.addEventListener('scroll',positionCalendar);
   picker.addEventListener('keydown',event=>{if(event.key==='Escape'){closeCalendar();trigger.focus();}});
   camera.addEventListener('change',()=>updateCalendar());
   audio.addEventListener('change',()=>updateCalendar());
