@@ -5,10 +5,13 @@ require_admin();
 $pdo = db();
 $flash = '';
 $error = '';
+$equipmentLabels = ['dj' => 'DJ & Animateur', 'photobooth' => 'Photobooth', 'audio' => 'Livre d’or audio'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf($_POST['csrf'] ?? null);
     $action = (string)($_POST['action'] ?? '');
+    $equipment = $_POST['equipment'] ?? 'dj';
+    if (!is_string($equipment) || !isset($equipmentLabels[$equipment])) $equipment = '';
 
     if ($action === 'add') {
         $date = trim((string)($_POST['event_date'] ?? ''));
@@ -18,13 +21,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             && ($errors === false || (($errors['warning_count'] ?? 0) === 0 && ($errors['error_count'] ?? 0) === 0))
             && $parsed->format('Y-m-d') === $date;
 
-        if (!$valid) {
+        if ($equipment === '') {
+            $error = 'Merci de choisir une activité ou un matériel.';
+        } elseif (!$valid) {
             $error = 'Merci de choisir une date valide.';
         } elseif ($parsed < new DateTimeImmutable('today')) {
             $error = 'Une date passée ne peut pas être ajoutée comme réservation.';
         } else {
-            $stmt = $pdo->prepare('INSERT OR IGNORE INTO reserved_dates(event_date) VALUES(:date)');
-            $stmt->execute([':date' => $date]);
+            if ($equipment === 'dj') {
+                $stmt = $pdo->prepare('INSERT OR IGNORE INTO reserved_dates(event_date) VALUES(:date)');
+                $stmt->execute([':date' => $date]);
+            } else {
+                $stmt = $pdo->prepare('INSERT OR IGNORE INTO rental_reserved_dates(equipment,event_date) VALUES(:equipment,:date)');
+                $stmt->execute([':equipment' => $equipment, ':date' => $date]);
+            }
             $flash = $stmt->rowCount() > 0
                 ? 'La date a bien été ajoutée aux réservations.'
                 : 'Cette date est déjà enregistrée comme réservée.';
@@ -33,17 +43,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($action === 'delete') {
         $date = trim((string)($_POST['event_date'] ?? ''));
-        if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
-            $stmt = $pdo->prepare('DELETE FROM reserved_dates WHERE event_date = :date');
-            $stmt->execute([':date' => $date]);
+        if ($equipment !== '' && preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+            if ($equipment === 'dj') {
+                $stmt = $pdo->prepare('DELETE FROM reserved_dates WHERE event_date = :date');
+                $stmt->execute([':date' => $date]);
+            } else {
+                $stmt = $pdo->prepare('DELETE FROM rental_reserved_dates WHERE equipment = :equipment AND event_date = :date');
+                $stmt->execute([':equipment' => $equipment, ':date' => $date]);
+            }
             $flash = 'La date a été retirée des réservations.';
         }
     }
 }
 
 $rows = $pdo
-    ->query('SELECT event_date FROM reserved_dates ORDER BY event_date ASC')
-    ->fetchAll(PDO::FETCH_COLUMN);
+    ->query("SELECT event_date, 'dj' AS equipment FROM reserved_dates UNION ALL SELECT event_date, equipment FROM rental_reserved_dates ORDER BY event_date ASC, equipment ASC")
+    ->fetchAll();
 
 $future = [];
 $past = [];
@@ -51,11 +66,13 @@ $today = new DateTimeImmutable('today');
 $weekdays = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
 $months = [1=>'janvier',2=>'février',3=>'mars',4=>'avril',5=>'mai',6=>'juin',7=>'juillet',8=>'août',9=>'septembre',10=>'octobre',11=>'novembre',12=>'décembre'];
 
-foreach ($rows as $date) {
+foreach ($rows as $row) {
+    $date = $row['event_date'];
     $parsed = DateTimeImmutable::createFromFormat('!Y-m-d', (string)$date);
     if (!$parsed) continue;
     $item = [
         'iso' => (string)$date,
+        'equipment' => $row['equipment'],
         'label' => $weekdays[(int)$parsed->format('w')] . ' ' . $parsed->format('j') . ' ' . $months[(int)$parsed->format('n')] . ' ' . $parsed->format('Y'),
     ];
     if ($parsed >= $today) $future[] = $item;
@@ -74,7 +91,7 @@ admin_header('Dates réservées', 'disponibilites');
 .reserved-add{
   position:relative;
   display:grid;
-  grid-template-columns:minmax(240px,340px) auto;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;
   gap:14px;
   align-items:end;
   max-width:760px;
@@ -104,7 +121,7 @@ admin_header('Dates réservées', 'disponibilites');
   text-transform:uppercase;
   color:#8f8a84;
 }
-.reserved-add input{
+.reserved-add input,.reserved-add select{
   width:100%;
   box-sizing:border-box;
   height:46px;
@@ -114,7 +131,7 @@ admin_header('Dates réservées', 'disponibilites');
   border:1px solid rgba(255,255,255,.09);
   padding:0 14px;
 }
-.reserved-add input:focus{
+.reserved-add input:focus,.reserved-add select:focus{
   outline:none;
   border-color:rgba(227,34,40,.58);
   box-shadow:0 0 0 3px rgba(227,34,40,.075),0 0 22px rgba(227,34,40,.035);
@@ -239,12 +256,18 @@ admin_header('Dates réservées', 'disponibilites');
 
 <div class="reserved-page">
 <p class="reserved-intro">
-  Ajoute ici uniquement les dates déjà réservées. Toutes les autres dates futures restent automatiquement disponibles dans le calendrier de demande de devis.
+  Ajoute ici les dates réservées ou indisponibles pour chaque activité ou matériel. Les calendriers DJ, Photobooth et Livre d’or audio sont indépendants. Pour une prestation DJ incluant un photobooth, bloque également la date du photobooth.
 </p>
 
 <form method="post" class="reserved-add">
   <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
   <input type="hidden" name="action" value="add">
+  <div class="reserved-add__field">
+    <label for="equipment">Activité ou matériel</label>
+    <select id="equipment" name="equipment" required>
+      <?php foreach ($equipmentLabels as $key => $label): ?><option value="<?= e($key) ?>"><?= e($label) ?></option><?php endforeach; ?>
+    </select>
+  </div>
   <div class="reserved-add__field">
     <label for="event_date">Nouvelle date réservée</label>
     <input id="event_date" type="date" name="event_date" min="<?= e((new DateTimeImmutable('today'))->format('Y-m-d')) ?>" required>
@@ -261,12 +284,13 @@ admin_header('Dates réservées', 'disponibilites');
       <div class="reserved-row">
         <div class="reserved-row__date">
           <strong><?= e($item['label']) ?></strong>
-          <span><?= e($item['iso']) ?></span>
+          <span><?= e($equipmentLabels[$item['equipment']]) ?></span>
         </div>
         <form method="post" onsubmit="return confirm('Rendre cette date de nouveau disponible ?');">
           <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
           <input type="hidden" name="action" value="delete">
           <input type="hidden" name="event_date" value="<?= e($item['iso']) ?>">
+          <input type="hidden" name="equipment" value="<?= e($item['equipment']) ?>">
           <button class="reserved-delete" type="submit">Rendre disponible</button>
         </form>
       </div>
@@ -282,12 +306,13 @@ admin_header('Dates réservées', 'disponibilites');
         <div class="reserved-row">
           <div class="reserved-row__date">
             <strong><?= e($item['label']) ?></strong>
-            <span><?= e($item['iso']) ?></span>
+            <span><?= e($equipmentLabels[$item['equipment']]) ?></span>
           </div>
           <form method="post" onsubmit="return confirm('Supprimer cette ancienne réservation ?');">
             <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
             <input type="hidden" name="action" value="delete">
             <input type="hidden" name="event_date" value="<?= e($item['iso']) ?>">
+          <input type="hidden" name="equipment" value="<?= e($item['equipment']) ?>">
             <button class="reserved-delete" type="submit">Supprimer</button>
           </form>
         </div>
