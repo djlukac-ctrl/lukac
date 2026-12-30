@@ -12,5 +12,6 @@ $reviews = db()->query('SELECT id, client_name, review_text, rating, review_date
 echo json_encode([
     'content' => site_content(),
     'reserved_dates' => array_values($reservedDates),
+    'rental_reserved_dates' => rental_reserved_calendar(),
     'reviews' => $reviews,
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
