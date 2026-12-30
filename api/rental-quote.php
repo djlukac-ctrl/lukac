@@ -28,7 +28,7 @@ if ($method !== 'GET' && $method !== 'POST') {
 }
 if ($method === 'GET') {
     try {
-        rental_response(200, ['csrf' => csrf_token(), 'items' => rental_available_items(), 'today' => date('Y-m-d')]);
+        rental_response(200, ['csrf' => csrf_token(), 'items' => rental_available_items(), 'reserved_dates' => rental_reserved_calendar(), 'today' => date('Y-m-d')]);
     } catch (Throwable $e) {
         rental_response(503, ['ok' => false, 'message' => 'Le formulaire est momentanément indisponible.']);
     }
@@ -103,7 +103,15 @@ try {
     $stmt->execute([':email' => $values['email']]);
     if ((int)$stmt->fetchColumn() >= 5) rental_response(429, ['ok' => false, 'message' => 'Trop de demandes rapprochées. Réessayez plus tard.']);
 
-    // La réservation DJ ne détermine pas automatiquement la disponibilité du matériel.
+    $reserved = rental_reserved_calendar();
+    $unavailable = [];
+    if ($photobooth && in_array($values['event_date'], $reserved['photobooth'], true)) $unavailable[] = 'Photobooth';
+    if ($audio && in_array($values['event_date'], $reserved['audio'], true)) $unavailable[] = 'Livre d’or audio';
+    if ($unavailable) {
+        rental_response(409, ['ok' => false, 'reserved_dates' => $reserved,
+            'message' => 'Le matériel suivant est déjà réservé pour cette date : ' . implode(', ', $unavailable) . '. Choisissez une autre date ou modifiez le matériel.']);
+    }
+    // Une demande de devis ne constitue pas une réservation.
     $stmt = $pdo->prepare('INSERT INTO quotes(name,email,phone,postal_address,event_type,event_date,venue,services,selections,message)
         VALUES(:name,:email,:phone,:postal_address,:event_type,:event_date,:venue,:services,:selections,:message)');
     $stmt->execute([
