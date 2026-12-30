@@ -20,6 +20,20 @@ $definitions = [
         'home.service.rental.title' => ['Location de matériel — titre', 'text'],
         'home.service.rental.text' => ['Location de matériel — description', 'textarea'],
     ],
+    'Location — introduction' => [
+        'rental.title' => ['Titre principal', 'text'],
+        'rental.intro' => ['Texte d’introduction', 'textarea'],
+    ],
+    'Location — Photobooth' => [
+        'rental.photobooth.title' => ['Nom', 'text'],
+        'rental.photobooth.text' => ['Description', 'textarea'],
+        'rental.photobooth.published' => ['Publication sur le site', 'published'],
+    ],
+    'Location — Livre d’or audio' => [
+        'rental.audio.title' => ['Nom', 'text'],
+        'rental.audio.text' => ['Description', 'textarea'],
+        'rental.audio.published' => ['Publication sur le site', 'published'],
+    ],
     'Prestations — introduction' => [
         'prestations.hero_title' => ['Titre', 'text'],
         'prestations.hero_highlight' => ['Titre mis en avant', 'text'],
@@ -80,6 +94,8 @@ $definitions = [
 
 $imageSlots = [
     'Accueil' => ['home_hero' => ['home.hero.image', 'Photo principale de l’accueil']],
+    'Location — Photobooth' => ['rental_camera' => ['rental.photobooth.image', 'Photo du photobooth']],
+    'Location — Livre d’or audio' => ['rental_audio' => ['rental.audio.image', 'Photo du livre d’or audio']],
     'Prestations — DJ' => ['prestations_dj' => ['prestations.dj.image', 'Image de la prestation DJ']],
     'Prestations — DJ & Animateur' => ['prestations_animations' => ['prestations.animations.image', 'Image des animations']],
     'Prestations — Vin d’honneur' => ['prestations_cocktail' => ['prestations.cocktail.image', 'Image du vin d’honneur']],
@@ -114,6 +130,11 @@ $pages = [
         'label' => 'Accueil',
         'description' => 'Photo principale, présentation et textes des deux activités de la page d’accueil.',
         'groups' => ['Accueil', 'Accueil — activités'],
+    ],
+    'location' => [
+        'label' => 'Location de matériel',
+        'description' => 'Présentation, photos et publication des deux articles. Sans prix public.',
+        'groups' => ['Location — introduction', 'Location — Photobooth', 'Location — Livre d’or audio'],
     ],
     'prestations' => [
         'label' => 'Prestations',
@@ -220,7 +241,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         foreach ($allowedKeys as $key) {
             if (array_key_exists($key, $posted)) {
-                $stmt->execute([':k' => $key, ':v' => trim((string)$posted[$key])]);
+                $value = trim((string)$posted[$key]);
+                if (str_ends_with($key, '.published')) $value = $value === '1' ? '1' : '0';
+                $stmt->execute([':k' => $key, ':v' => $value]);
             }
         }
         if ($page === 'reseaux') $pdo->commit();
@@ -307,7 +330,7 @@ admin_header('Contenu du site', 'contenu');
     <?php if ($page === $sectionSlug && $error): ?><div class="flash flash--error" role="alert"><?= e($error) ?></div><?php endif; ?>
     <div class="content-section__intro">
       <p class="content-help"><?= $sectionSlug === 'reseaux' ? 'Utilise les liens complets en https://.' : 'Images JPG, PNG ou WEBP, jusqu’à 5 Mo chacune. Les deux curseurs permettent d’ajuster le cadrage.' ?></p>
-      <?php if ($sectionSlug !== 'evenements'): ?><a class="btn" href="../<?= in_array($sectionSlug, ['prestations', 'formules'], true) ? 'dj.html' : 'index.html' ?>" target="_blank" rel="noopener">Voir la page ↗</a><?php endif; ?>
+      <?php if ($sectionSlug !== 'evenements'): ?><a class="btn" href="../<?= $sectionSlug === 'location' ? 'location.html' : (in_array($sectionSlug, ['prestations', 'formules'], true) ? 'dj.html' : 'index.html') ?>" target="_blank" rel="noopener">Voir la page ↗</a><?php endif; ?>
     </div>
     <form method="post" action="contenu.php?page=<?= e($sectionSlug) ?>#section-<?= e($sectionSlug) ?>" enctype="multipart/form-data" class="admin-form" data-content-form>
       <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
@@ -356,6 +379,11 @@ admin_header('Contenu du site', 'contenu');
               <label for="<?= e($key) ?>"><?= e($label) ?></label>
               <?php if ($type === 'textarea'): ?>
                 <textarea id="<?= e($key) ?>" name="content[<?= e($key) ?>]"><?= e($content[$key] ?? '') ?></textarea>
+              <?php elseif ($type === 'published'): ?>
+                <select id="<?= e($key) ?>" name="content[<?= e($key) ?>]">
+                  <option value="1"<?= (string)($content[$key] ?? '1') === '1' ? ' selected' : '' ?>>Publié</option>
+                  <option value="0"<?= (string)($content[$key] ?? '1') !== '1' ? ' selected' : '' ?>>Masqué</option>
+                </select>
               <?php else: ?>
                 <input type="<?= $type === 'url' ? 'url' : 'text' ?>" id="<?= e($key) ?>" name="content[<?= e($key) ?>]" value="<?= e($content[$key] ?? '') ?>"<?= $type === 'url' ? ' maxlength="2048" placeholder="https://"' : '' ?>>
               <?php endif; ?>
