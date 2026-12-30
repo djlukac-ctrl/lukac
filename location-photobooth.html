@@ -14,6 +14,7 @@
   <meta property="og:description" content="Un photobooth pour vos événements : photos numériques illimitées, tirages instantanés et personnalisation.">
   <meta property="og:url" content="https://lukac.fr/location-photobooth.html">
   <link rel="stylesheet" href="assets/css/refonte-2027.css?v=20261223-1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
   <style>
     .lc-photobooth{padding:30px 0 64px;min-height:60vh}
     .lc-photobooth [hidden]{display:none}
@@ -24,7 +25,8 @@
     .lc-pb-hero p:not(.lc-kicker){font-size:16px;line-height:1.75;color:var(--muted);margin:18px 0 0}
     .lc-pb-hero__photo{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:18px;background:#f0f0f3;overflow:hidden;color:var(--red)}
     .lc-pb-hero__photo svg{width:66px;height:66px}
-    .lc-pb-hero__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .lc-pb-hero__photo.has-photo{aspect-ratio:auto;background:transparent;overflow:visible}
+    .lc-pb-hero__photo img{display:block;width:auto;max-width:100%;height:auto;max-height:clamp(300px,36vw,540px);object-fit:contain;border-radius:18px}
     .lc-pb-hero__photo.has-photo svg{display:none}
     .lc-pb-section{margin-top:42px}
     .lc-pb-section h2{font-size:clamp(32px,3vw,48px);margin-bottom:20px}
@@ -41,8 +43,22 @@
     .lc-pb-contact h2{margin-bottom:10px}
     .lc-pb-contact p{color:var(--muted);margin:0}
     .lc-pb-contact .lc-button{flex-shrink:0}
+    .lc-pb-area{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:clamp(24px,4vw,48px)}
+    .lc-pb-area p:not(.lc-kicker){color:var(--muted);line-height:1.75;margin:0}
+  .lc-pb-map-wrap{margin:0;min-width:0}
+  .lc-pb-map-frame{position:relative;isolation:isolate;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#f0f0f3}
+  .lc-pb-map{height:clamp(284px,29vw,350px);width:100%;background:#eef0ee}
+  .lc-pb-map img{max-width:none;max-height:none}
+  .lc-pb-map .leaflet-tile-pane{filter:saturate(.55)}
+  .lc-pb-map .leaflet-tooltip{font-family:'DM Sans',Arial,sans-serif;font-weight:800;font-size:13px;border-radius:6px;color:var(--ink)}
+  .lc-pb-map .leaflet-control-attribution{font-size:10px}
+  .lc-pb-map-caption{display:flex;align-items:center;gap:8px;margin:9px 0 0;color:var(--muted);font-size:12px}
+  .lc-pb-map-caption::before{content:'';flex:none;width:12px;height:12px;border:2px solid var(--red);border-radius:50%;background:#e6002022}
+    .lc-pb-map-fallback{position:absolute;inset:0;z-index:1001;display:grid;place-content:center;text-align:center;padding:20px;gap:10px;background:#f0f0f3;color:var(--muted)}
+    .lc-pb-map-fallback[hidden]{display:none}
+    .lc-pb-map-fallback a{color:var(--red);font-weight:700}
     #rental-status{color:var(--muted)}
-    @media(max-width:750px){.lc-photobooth{padding:20px 0 36px}.lc-rental-breadcrumb{margin-bottom:20px}.lc-pb-hero,.lc-pb-grid,.lc-pb-grid--two{grid-template-columns:1fr}.lc-pb-section{margin-top:32px}.lc-pb-card{padding:20px}.lc-pb-contact{align-items:flex-start;flex-direction:column;padding:20px}.lc-pb-hero p:not(.lc-kicker){font-size:15px}}
+    @media(max-width:750px){.lc-photobooth{padding:20px 0 36px}.lc-rental-breadcrumb{margin-bottom:20px}.lc-pb-hero,.lc-pb-grid,.lc-pb-grid--two,.lc-pb-area{grid-template-columns:1fr}.lc-pb-section{margin-top:32px}.lc-pb-card{padding:20px}.lc-pb-contact{align-items:flex-start;flex-direction:column;padding:20px}.lc-pb-hero p:not(.lc-kicker){font-size:15px}}
   </style>
 </head>
 <body class="lc-light">
@@ -74,10 +90,24 @@
       </section>
       <section class="lc-pb-section" aria-labelledby="pb-location-title">
         <p class="lc-kicker">Organisation de votre location</p><h2 id="pb-location-title">Une installation prise en charge.</h2>
-        <div class="lc-pb-grid lc-pb-grid--two">
-          <article class="lc-pb-card"><h3>Livraison, montage et récupération</h3><p>Je livre et installe le photobooth sur le lieu de votre événement. Les horaires de livraison et de récupération sont convenus ensemble.</p></article>
-          <article class="lc-pb-card"><h3>À proximité de chez vous</h3><p>Basé près de Saint-Dizier et du Lac du Der, je me déplace en Haute-Marne, dans la Marne, l’Aube et la Meuse, et au-delà selon votre projet.</p></article>
+        <article class="lc-pb-card"><h3>Livraison, montage et récupération</h3><p>Je livre et installe le photobooth sur le lieu de votre événement. Les horaires de livraison et de récupération sont convenus ensemble.</p></article>
+      </section>
+      <section class="lc-pb-section lc-pb-area" aria-labelledby="pb-area-title">
+        <div>
+          <p class="lc-kicker">À proximité de chez vous</p>
+          <h2 id="pb-area-title">Mon secteur d’intervention.</h2>
+          <p>Basé près de Saint-Dizier et du Lac du Der, je me déplace jusqu’à 50 km autour de Saint-Dizier, et au-delà selon votre projet. J’interviens notamment en Haute-Marne (52), Marne (51), Aube (10) et Meuse (55).</p>
         </div>
+        <figure class="lc-pb-map-wrap">
+          <div class="lc-pb-map-frame">
+            <div class="lc-pb-map" id="photobooth-map" aria-label="Carte du secteur d’intervention autour de Saint-Dizier"></div>
+            <div class="lc-pb-map-fallback" id="photobooth-map-fallback">
+              <strong>Saint-Dizier et ses environs</strong>
+              <a href="https://www.openstreetmap.org/#map=9/48.63773/4.94892" target="_blank" rel="noopener noreferrer">Voir la carte sur OpenStreetMap →</a>
+            </div>
+          </div>
+          <figcaption class="lc-pb-map-caption">Rayon indicatif de 50 km autour de Saint-Dizier — déplacements possibles au-delà.</figcaption>
+        </figure>
       </section>
       <section class="lc-pb-section lc-pb-contact" aria-labelledby="pb-contact-title">
         <div><h2 id="pb-contact-title">Parlons de votre projet.</h2><p>Contactez-moi pour connaître les disponibilités et préparer votre location.</p></div>
@@ -90,5 +120,80 @@
 <footer class="lc-footer lc-footer--minimal"><div class="lc-wrap lc-footer__legal"><a class="lc-logo" href="index.html" aria-label="Luka C — Accueil"><img src="assets/img/logo-lukac.png" alt="Luka C" loading="lazy"></a><nav aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Politique de confidentialité</a></nav></div><div class="lc-wrap lc-footer__bottom">© 2026 Luka C — Tous droits réservés</div></footer>
 <script src="assets/js/refonte-2027.js?v=1"></script>
 <script src="assets/js/rental.js?v=2"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<script>
+  (() => {
+    const element = document.getElementById('photobooth-map');
+    const fallback = document.getElementById('photobooth-map-fallback');
+    if (!element || !window.L) return;
+    const init = () => {
+      const centre = [48.63773, 4.94892];
+      const rayon = 50000; // 50 km indicatifs, pas une limite de déplacement.
+      const map = L.map(element, {
+        center: centre,
+        zoom: 8,
+        scrollWheelZoom: false,
+        dragging: false,
+        touchZoom: false,
+        doubleClickZoom: false,
+        boxZoom: false,
+        zoomSnap: 0.25,
+        zoomDelta: 1,
+        minZoom: 5,
+        maxZoom: 13
+      });
+      const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19,
+        referrerPolicy: 'strict-origin-when-cross-origin'
+      });
+      let tileError = false;
+      tiles.on('tileerror', () => { tileError = true; });
+      tiles.once('load', () => { if (!tileError) fallback.hidden = true; });
+      const zone = L.circle(centre, {
+        radius: rayon, color: '#e60020', fillColor: '#e60020',
+        fillOpacity: 0.12, weight: 2, interactive: false
+      }).addTo(map);
+      L.circleMarker(centre, {
+        radius: 6, color: '#fff', weight: 2, fillColor: '#e60020',
+        fillOpacity: 1, interactive: false
+      }).addTo(map).bindTooltip('Saint-Dizier', {
+        permanent: true, direction: 'top', offset: [0,-5]
+      });
+      map.fitBounds(zone.getBounds(), { padding: [18, 18], animate: false });
+      tiles.addTo(map);
+      L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
+      if ('ResizeObserver' in window) {
+        let width = element.clientWidth;
+        let height = element.clientHeight;
+        new ResizeObserver(() => {
+          if (element.clientWidth === width && element.clientHeight === height) return;
+          width = element.clientWidth;
+          height = element.clientHeight;
+          map.invalidateSize();
+          map.fitBounds(zone.getBounds(), { padding: [18, 18], animate: false });
+        }).observe(element);
+      }
+    };
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          observer.disconnect();
+          init();
+        }
+      }, { rootMargin: '100px' });
+      observer.observe(element);
+    } else {
+      const detail = element.closest('[data-rental-detail]');
+      if (!detail || !detail.hidden) init();
+      else if ('MutationObserver' in window) {
+        const observer = new MutationObserver(() => {
+          if (!detail.hidden) { observer.disconnect(); init(); }
+        });
+        observer.observe(detail, { attributes: true, attributeFilter: ['hidden'] });
+      }
+    }
+  })();
+</script>
 <script src="/assets/js/social-links.js?v=2"></script>
 </body></html>
