@@ -423,6 +423,8 @@ function default_content(): array
         'rental.photobooth.title' => 'Photobooth',
         'rental.photobooth.text' => 'Des photos souvenirs à partager, des tirages instantanés et un cadre photo personnalisé. Deux formules au choix : 150 ou 300 tirages.',
         'rental.photobooth.published' => '1',
+        'rental.photobooth.detail.title' => 'Location de photobooth',
+        'rental.photobooth.detail.intro' => 'Offrez à vos invités une animation photo conviviale et repartez avec des souvenirs à partager. Pour un mariage, un anniversaire ou tout autre événement, le photobooth est disponible à la location, même sans prestation DJ.',
         'rental.audio.title' => 'Livre d’or audio',
         'rental.audio.text' => 'Invitez vos proches à enregistrer leurs messages vocaux et conservez les voix et les souvenirs de votre événement.',
         'rental.audio.published' => '1',
