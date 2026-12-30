@@ -238,6 +238,13 @@ function db(): PDO
         created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     )');
 
+    $pdo->exec('CREATE TABLE IF NOT EXISTS rental_reserved_dates (
+        equipment TEXT NOT NULL CHECK(equipment IN ("photobooth","audio")),
+        event_date TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY(equipment, event_date)
+    )');
+
     $pdo->exec('CREATE TABLE IF NOT EXISTS commercial_quotes (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         quote_number TEXT NOT NULL UNIQUE,
@@ -784,6 +791,18 @@ function site_content(): array
         $out[$row['content_key']] = $row['value'];
     }
     return $out;
+}
+
+// Réservations du matériel, indépendantes du calendrier DJ.
+function rental_reserved_calendar(): array
+{
+    $dates = ['photobooth' => [], 'audio' => []];
+    $stmt = db()->prepare('SELECT equipment, event_date FROM rental_reserved_dates WHERE event_date >= :today ORDER BY event_date');
+    $stmt->execute([':today' => date('Y-m-d')]);
+    foreach ($stmt->fetchAll() as $row) {
+        if (isset($dates[$row['equipment']])) $dates[$row['equipment']][] = $row['event_date'];
+    }
+    return $dates;
 }
 
 function event_date_availability(string $date): array
