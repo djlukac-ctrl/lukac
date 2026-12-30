@@ -71,7 +71,7 @@
     .lukac-date-trigger{width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid rgba(24,23,22,.12);border-radius:12px;background:#faf8f5;color:#181716;padding:13px 14px;font:inherit;text-align:left;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
     .lukac-date-trigger:hover,.lukac-date-trigger[aria-expanded="true"]{border-color:#a99f95;box-shadow:0 0 0 3px rgba(201,52,49,.06);background:#fff}
     .lukac-date-trigger__icon{font-size:18px;line-height:1;color:#c93431}.lukac-date-trigger__placeholder{color:#8a837c}
-    .lukac-calendar{position:absolute;left:0;top:calc(100% + 8px);z-index:80;width:min(360px,calc(100vw - 44px));padding:18px;border:1px solid rgba(24,23,22,.12);border-radius:18px;background:#fff;color:#181716;box-shadow:0 24px 60px rgba(43,34,28,.18)}
+    .lukac-calendar{position:fixed;left:0;top:0;z-index:80;width:min(360px,calc(100vw - 28px));overflow-y:auto;overscroll-behavior:contain;padding:18px;border:1px solid rgba(24,23,22,.12);border-radius:18px;background:#fff;color:#181716;box-shadow:0 24px 60px rgba(43,34,28,.18)}
     .lukac-calendar[hidden]{display:none!important}.lukac-calendar__head{display:grid;grid-template-columns:38px 1fr 38px;gap:8px;align-items:center;margin-bottom:14px}
     .lukac-calendar__title{text-align:center;font:600 17px 'Space Grotesk',sans-serif}.lukac-calendar__nav{width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(24,23,22,.10);border-radius:50%;background:#faf8f5;color:#181716;cursor:pointer;font-size:18px}
     .lukac-calendar__nav:hover:not(:disabled){background:#181716;color:#fff}.lukac-calendar__nav:disabled{opacity:.25;cursor:not-allowed}
@@ -84,7 +84,7 @@
     .lukac-calendar__legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:14px;padding-top:13px;border-top:1px solid rgba(24,23,22,.08);font-size:10px;color:#817a73}
     .lukac-calendar__legend span{display:inline-flex;align-items:center;gap:6px}.lukac-calendar__legend i{width:8px;height:8px;border-radius:50%;background:#181716}.lukac-calendar__legend .off i{background:#d7a09c}
     .lukac-date-feedback{min-height:18px;margin-top:5px;font-size:11px;line-height:1.45;color:#817a73}.lukac-date-feedback.is-ok{color:#557347;font-weight:600}.lukac-date-feedback.is-error{color:#b24540;font-weight:600}
-    @media(max-width:620px){.lukac-calendar{position:fixed;left:14px;right:14px;top:50%;width:auto;max-width:390px;margin:auto;transform:translateY(-50%);padding:16px}.lukac-calendar__day,.lukac-calendar__day--unavailable{height:42px}}
+    @media(max-width:620px){.lukac-calendar{width:min(390px,calc(100vw - 28px));padding:16px}.lukac-calendar__day,.lukac-calendar__day--unavailable{height:42px}}
 
     .lc-rental-quote .lukac-date-trigger{background:#fff;border-radius:8px;min-height:44px}
     .lc-rental-quote .lukac-date-trigger:disabled{opacity:.55;cursor:not-allowed}
@@ -154,6 +154,6 @@
 <footer class="lc-footer lc-footer--minimal"><div class="lc-wrap lc-footer__legal"><a class="lc-logo" href="index.html" aria-label="Luka C — Accueil"><img src="assets/img/logo-lukac.png" alt="Luka C" loading="lazy"></a><nav aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Politique de confidentialité</a></nav></div><div class="lc-wrap lc-footer__bottom">© 2026 Luka C — Tous droits réservés</div></footer>
 <script src="assets/js/refonte-2027.js?v=1"></script>
 <script src="assets/js/rental.js?v=3"></script>
-<script src="assets/js/rental-quote.js?v=3"></script>
+<script src="assets/js/rental-quote.js?v=4"></script>
 <script src="/assets/js/social-links.js?v=2"></script>
 </body></html>
