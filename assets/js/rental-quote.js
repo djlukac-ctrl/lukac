@@ -118,7 +118,8 @@
       calendarBusy=false;updateCalendar('Impossible d’actualiser les disponibilités. Réessayez.');
     }
   });
-  document.addEventListener('click',event=>{if(!picker.contains(event.target))closeCalendar();});
+  // The original event path survives a calendar redraw, even if its clicked button was removed.
+  document.addEventListener('click',event=>{if(!event.composedPath().includes(picker))closeCalendar();});
   picker.addEventListener('keydown',event=>{if(event.key==='Escape'){closeCalendar();trigger.focus();}});
   camera.addEventListener('change',()=>updateCalendar());
   audio.addEventListener('change',()=>updateCalendar());
