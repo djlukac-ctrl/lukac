@@ -101,6 +101,7 @@ if ($id > 0) {
           $clientFirstName = $nameParts ? implode(' ', $nameParts) : '—';
 
           $quoteLineName = $services ? implode(', ', $services) : 'Prestation';
+          $isRental = in_array('Location de matériel', $services, true);
           $formulaText = $formulas ? implode(', ', $formulas) : 'Non renseignée';
           $venueText = $quote['venue'] ?: 'À définir';
 
@@ -115,13 +116,13 @@ if ($id > 0) {
               "Pays : France"
           );
 
-          $lineParts = [
-              "Prestation : " . $quoteLineName,
-              "Horaires : " . (($quote['start_time'] ?: '—') . " → " . ($quote['end_time'] ?: '—')),
-              "Formule : " . $formulaText
-          ];
+          $lineParts = ["Prestation : " . $quoteLineName];
+          if (!$isRental) {
+              $lineParts[] = "Horaires : " . (($quote['start_time'] ?: '—') . " → " . ($quote['end_time'] ?: '—'));
+              $lineParts[] = "Formule : " . $formulaText;
+          }
           foreach ($options as $option) {
-              $lineParts[] = "Option : " . $option;
+              $lineParts[] = ($isRental ? "Matériel : " : "Option : ") . $option;
           }
           $lineParts[] = "Lieu : " . $venueText . " (distance en cours)";
           $djenesisLine = implode("\n", $lineParts);
@@ -169,10 +170,12 @@ if ($id > 0) {
               </div>
               <div class="djenesis-service-preview">
                 <p><span>Prestation</span><strong><?= e($quoteLineName) ?></strong></p>
+                <?php if (!$isRental): ?>
                 <p><span>Horaires</span><strong><?= e(($quote['start_time'] ?: '—') . ' → ' . ($quote['end_time'] ?: '—')) ?></strong></p>
                 <p><span>Formule</span><strong><?= e($formulaText) ?></strong></p>
+                <?php endif; ?>
                 <?php if ($options): foreach ($options as $option): ?>
-                  <p><span>Option</span><?= e($option) ?></p>
+                  <p><span><?= $isRental ? 'Matériel' : 'Option' ?></span><?= e($option) ?></p>
                 <?php endforeach; else: ?>
                   <p><span>Option</span>Aucune</p>
                 <?php endif; ?>
@@ -445,7 +448,7 @@ if (isset($_GET['deleted'])): ?><div class="flash flash--success">Demande de dev
 <?php if (!$quotes): ?><tr><td colspan="8">Aucune demande dans cette catégorie.</td></tr><?php else: foreach ($quotes as $quote): ?>
 <tr>
   <td><strong><?= e($quote['name']) ?></strong><br><span style="color:#777"><?= e($quote['email']) ?></span></td>
-  <td><?= e($quote['event_type']) ?></td>
+  <td><?= e($quote['event_type']) ?><?php if (($quote['services'] ?? '') === 'Location de matériel'): ?><br><strong style="color:#c93431">Location de matériel</strong><?php endif; ?></td>
   <td><?= $quote['event_date'] ? e(date('d/m/Y', strtotime($quote['event_date']))) : 'À définir' ?></td>
   <td><?= e($quote['venue'] ?: '—') ?></td>
   <td><?= e(($quote['start_time'] ?: '—') . ' → ' . ($quote['end_time'] ?: '—')) ?></td>
