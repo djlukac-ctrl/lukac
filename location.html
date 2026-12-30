@@ -36,6 +36,37 @@
     .lc-rental-card__copy .lc-button{margin-top:auto}
     .lc-rental-status{color:var(--muted);font-size:15px}
     @media(max-width:700px){.lc-rental-directory{padding:20px 0 36px}.lc-rental-breadcrumb{margin-bottom:18px}.lc-rental-heading{margin-bottom:22px}.lc-rental-heading>p:not(.lc-kicker){font-size:15px}.lc-rental-grid{grid-template-columns:1fr;gap:16px}.lc-rental-card__copy{padding:20px;gap:10px}}
+    .lc-rental-quote{margin-top:42px;scroll-margin-top:20px}
+    .lc-rental-quote h2{font-size:clamp(34px,4vw,48px)}
+    .lc-rental-quote__intro{color:var(--muted);max-width:760px;margin:12px 0 22px;line-height:1.65}
+    .lc-rental-quote__form{padding:26px 28px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 24px #1515150c}
+    .lc-rental-quote__form>fieldset{border:0;padding:0;margin:0;min-width:0}
+    .lc-rental-quote__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .lc-rental-quote__full{grid-column:1/-1}
+    .lc-rental-quote__field{display:grid;gap:6px;min-width:0}
+    .lc-rental-quote__field label,.lc-rental-quote__equipment legend{font-size:14px;font-weight:700}
+    .lc-rental-quote__field input,.lc-rental-quote__field select,.lc-rental-quote__field textarea{font:inherit;width:100%;min-width:0;min-height:44px;background:#fff;border:1px solid #d5d5da;border-radius:8px;padding:10px 12px;color:var(--ink)}
+    .lc-rental-quote__field textarea{resize:vertical;min-height:100px}
+    .lc-rental-quote__field input:focus,.lc-rental-quote__field select:focus,.lc-rental-quote__field textarea:focus{outline:2px solid var(--red);outline-offset:1px}
+    .lc-rental-quote__equipment{margin:0;border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}
+    .lc-rental-quote__equipment legend{padding:0 5px}
+    .lc-rental-quote__choices,.lc-rental-quote__address{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .lc-rental-quote__address{grid-template-columns:2fr 1fr 1.5fr}
+    .lc-rental-quote__choice{border:1px solid var(--line);border-radius:10px;padding:15px;min-width:0}
+    .lc-rental-quote__choice:has(input:checked){border-color:var(--red);background:#fff5f6}
+    .lc-rental-quote__choice>label{display:flex;align-items:center;gap:10px;cursor:pointer}
+    .lc-rental-quote__choice input{width:18px;height:18px;accent-color:var(--red)}
+    #rental-prints-field{margin-top:12px}
+    .lc-rental-quote__actions{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:22px}
+    .lc-rental-quote__actions p{font-size:12px;color:var(--muted);margin:0;max-width:760px}
+    .lc-rental-quote__actions p a{text-decoration:underline}
+    .lc-rental-quote__actions button{cursor:pointer;flex:none}
+    .lc-rental-quote__actions button:disabled{opacity:.55;cursor:wait}
+    .lc-rental-quote__hp{position:absolute;width:1px;height:1px;left:-9999px;overflow:hidden}
+    #rental-quote-status{font-size:14px;color:var(--muted)}
+    #rental-quote-status.is-error,#rental-quote-status.is-success{border:1px solid var(--line);padding:12px 16px;border-radius:10px;background:#fff1f2;color:#99152a}
+    #rental-quote-status.is-success{background:#edf8f0;color:#285d36}
+    @media(max-width:700px){.lc-rental-quote{margin-top:30px}.lc-rental-quote__grid,.lc-rental-quote__choices,.lc-rental-quote__address{grid-template-columns:1fr}.lc-rental-quote__form{padding:16px}.lc-rental-quote__full{grid-column:auto}.lc-rental-quote__actions{align-items:flex-start;flex-direction:column}.lc-rental-quote__actions button{width:100%}}
   </style>
 </head>
 <body class="lc-light">
@@ -47,13 +78,57 @@
     <p class="lc-rental-status" id="rental-status" role="status">Chargement du catalogue…</p>
     <div class="lc-rental-grid">
       <article class="lc-rental-card" data-rental-card="photobooth" hidden><div class="lc-rental-card__photo" data-rental-image><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M8 6l2-3h4l2 3"/><circle cx="12" cy="13" r="4"/></svg></div><div class="lc-rental-card__copy"><h2 data-rental-text="rental.photobooth.title">Photobooth</h2><p data-rental-text="rental.photobooth.text">Des photos souvenirs à partager, des tirages instantanés et un cadre photo personnalisé. Deux formules au choix : 150 ou 300 tirages.</p><ul><li>Impressions instantanées</li><li>Photos numériques illimitées</li><li>Personnalisation de l’écran et du cadre photo</li></ul><a class="lc-button" href="location-photobooth.html">En savoir plus <span aria-hidden="true">→</span></a></div></article>
-      <article class="lc-rental-card" data-rental-card="audio" hidden><div class="lc-rental-card__photo" data-rental-image><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2Z"/></svg></div><div class="lc-rental-card__copy"><h2 data-rental-text="rental.audio.title">Livre d’or audio</h2><p data-rental-text="rental.audio.text">Invitez vos proches à enregistrer leurs messages vocaux et conservez les voix et les souvenirs de votre événement.</p><ul><li>Messages vocaux de vos invités</li><li>Un souvenir à réécouter après l’événement</li></ul><a class="lc-button" href="contact.html#contact-form">Se renseigner <span aria-hidden="true">→</span></a></div></article>
+      <article class="lc-rental-card" data-rental-card="audio" hidden><div class="lc-rental-card__photo" data-rental-image><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2Z"/></svg></div><div class="lc-rental-card__copy"><h2 data-rental-text="rental.audio.title">Livre d’or audio</h2><p data-rental-text="rental.audio.text">Invitez vos proches à enregistrer leurs messages vocaux et conservez les voix et les souvenirs de votre événement.</p><ul><li>Messages vocaux de vos invités</li><li>Un souvenir à réécouter après l’événement</li></ul><a class="lc-button" href="location.html?materiel=audio#devis-location">Demander un devis <span aria-hidden="true">→</span></a></div></article>
     </div>
     <noscript><p>Pour découvrir le matériel, activez JavaScript ou <a href="contact.html">contactez Luka C</a>.</p></noscript>
+    <section class="lc-rental-quote" id="devis-location" aria-labelledby="rental-quote-title">
+      <p class="lc-kicker">Demande de devis</p>
+      <h2 id="rental-quote-title">Préparons votre location.</h2>
+      <p class="lc-rental-quote__intro">Indiquez le matériel souhaité, la date et le lieu de votre événement. Je vous recontacterai avec une proposition personnalisée, sous réserve de disponibilité.</p>
+      <p id="rental-quote-status" role="status" aria-live="polite">Préparation du formulaire…</p>
+      <form class="lc-rental-quote__form" id="rental-quote-form" method="post" action="api/rental-quote.php">
+        <input type="hidden" name="csrf" value="">
+        <div class="lc-rental-quote__hp" aria-hidden="true"><label>Site internet<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <fieldset id="rental-quote-fields" disabled>
+          <div class="lc-rental-quote__grid">
+            <fieldset class="lc-rental-quote__equipment lc-rental-quote__full">
+              <legend>Matériel souhaité *</legend>
+              <div class="lc-rental-quote__choices">
+                <div class="lc-rental-quote__choice" data-quote-equipment="photobooth" hidden>
+                  <label><input type="checkbox" name="photobooth" value="1"> <strong>Photobooth</strong></label>
+                  <div class="lc-rental-quote__field" id="rental-prints-field" hidden><label for="rental-prints">Nombre de tirages *</label><select name="prints" id="rental-prints" disabled><option value="">Choisir une formule</option><option value="150">150 tirages</option><option value="300">300 tirages</option></select></div>
+                </div>
+                <div class="lc-rental-quote__choice" data-quote-equipment="audio" hidden>
+                  <label><input type="checkbox" name="audio" value="1"> <strong>Livre d’or audio</strong></label>
+                </div>
+              </div>
+            </fieldset>
+            <div class="lc-rental-quote__field"><label for="rental-name">Nom et prénom *</label><input name="name" id="rental-name" required maxlength="120" autocomplete="name"></div>
+            <div class="lc-rental-quote__field"><label for="rental-email">E-mail *</label><input name="email" id="rental-email" type="email" required maxlength="254" autocomplete="email"></div>
+            <div class="lc-rental-quote__field"><label for="rental-phone">Téléphone *</label><input name="phone" id="rental-phone" type="tel" required maxlength="40" autocomplete="tel"></div>
+            <div class="lc-rental-quote__field"><label for="rental-event">Type d’événement *</label><select name="event_type" id="rental-event" required><option value="">Choisir</option><option>Mariage</option><option>Anniversaire</option><option>Baptême</option><option>Retraite</option><option>Événement d’entreprise</option><option>Événement associatif</option><option>Autre</option></select></div>
+            <fieldset class="lc-rental-quote__equipment lc-rental-quote__full">
+              <legend>Adresse de facturation *</legend>
+              <div class="lc-rental-quote__address">
+                <div class="lc-rental-quote__field"><label for="rental-street">Numéro et rue *</label><input name="address_street" id="rental-street" required maxlength="180" autocomplete="street-address"></div>
+                <div class="lc-rental-quote__field"><label for="rental-postcode">Code postal *</label><input name="address_postcode" id="rental-postcode" required maxlength="5" pattern="[0-9]{5}" inputmode="numeric" autocomplete="postal-code"></div>
+                <div class="lc-rental-quote__field"><label for="rental-city">Ville *</label><input name="address_city" id="rental-city" required maxlength="120" autocomplete="address-level2"></div>
+              </div>
+            </fieldset>
+            <div class="lc-rental-quote__field"><label for="rental-date">Date de l’événement *</label><input name="event_date" id="rental-date" type="date" required></div>
+            <div class="lc-rental-quote__field"><label for="rental-venue">Lieu de l’événement (adresse ou commune) *</label><input name="venue" id="rental-venue" required maxlength="250"></div>
+            <div class="lc-rental-quote__field lc-rental-quote__full"><label for="rental-message">Précisions sur votre projet (facultatif)</label><textarea name="message" id="rental-message" rows="4" maxlength="3000"></textarea></div>
+          </div>
+          <div class="lc-rental-quote__actions"><p>* Champs obligatoires. Vos informations sont utilisées pour traiter votre demande de devis. Consultez la <a href="confidentialite.html">politique de confidentialité</a>.</p><button class="lc-button" type="submit">Envoyer ma demande <span aria-hidden="true">→</span></button></div>
+        </fieldset>
+      </form>
+      <noscript><p>Activez JavaScript pour envoyer votre demande ou <a href="contact.html">contactez-moi directement</a>.</p></noscript>
+    </section>
   </section>
 </main>
 <footer class="lc-footer lc-footer--minimal"><div class="lc-wrap lc-footer__legal"><a class="lc-logo" href="index.html" aria-label="Luka C — Accueil"><img src="assets/img/logo-lukac.png" alt="Luka C" loading="lazy"></a><nav aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Politique de confidentialité</a></nav></div><div class="lc-wrap lc-footer__bottom">© 2026 Luka C — Tous droits réservés</div></footer>
 <script src="assets/js/refonte-2027.js?v=1"></script>
-<script src="assets/js/rental.js?v=2"></script>
+<script src="assets/js/rental.js?v=3"></script>
+<script src="assets/js/rental-quote.js?v=1"></script>
 <script src="/assets/js/social-links.js?v=2"></script>
 </body></html>
