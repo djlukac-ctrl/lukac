@@ -435,6 +435,8 @@ function default_content(): array
         'rental.audio.title' => 'Livre d’or audio',
         'rental.audio.text' => 'Invitez vos proches à enregistrer leurs messages vocaux et conservez les voix et les souvenirs de votre événement.',
         'rental.audio.published' => '1',
+        'rental.audio.detail.title' => 'Location de livre d’or audio',
+        'rental.audio.detail.intro' => 'Vos proches ont des anecdotes à raconter, des vœux à partager ou quelques mots à vous laisser. Avec ce téléphone au charme rétro, ils enregistrent leurs messages vocaux en toute simplicité. Retrouvez leurs voix après votre événement, même sans prestation DJ.',
         'rental.title' => 'Location de matériel',
 
         'home.hero_line1' => 'Une soirée à votre image.',
