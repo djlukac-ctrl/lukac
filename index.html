@@ -64,6 +64,20 @@
   <style>
     .lc-types.lc-types--six{grid-template-columns:repeat(6,minmax(0,1fr))}
     @media(max-width:1050px){.lc-types.lc-types--six{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.lc-types--six a:nth-child(3){border:0}}
+    /* Accueil mobile : gagner de la place sans modifier la version ordinateur. */
+    @media(max-width:700px){
+      .lc-header__inner{min-height:64px}
+      .lc-header .lc-logo img{height:68px}
+      .lc-intro{padding:14px 0 18px;gap:12px}
+      .lc-intro__visual{padding-top:8px;padding-bottom:8px}
+      .lc-intro__visual:before{inset-block:17px 8px}
+      .lc-intro__photo{height:208px}
+      .lc-intro__copy>p:not(.lc-kicker){margin:10px 0}
+      .lc-types.lc-types--six{margin-top:18px;row-gap:10px}
+      .lc-types--six a{grid-template-rows:25px 1fr 2px;align-content:stretch;align-items:start;gap:5px}
+      .lc-types--six a:after{margin-top:0;align-self:end}
+      .lc-services{padding-top:4px}
+    }
   </style>
   <script>
     // Conserver les anciens liens vers les sections déplacées sur la page DJ.
