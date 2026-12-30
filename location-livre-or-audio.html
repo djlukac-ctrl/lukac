@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Location de livre d’or audio à Saint-Dizier et Lac du Der | Luka C</title>
+  <meta name="description" content="Louez un livre d’or audio pour votre mariage, anniversaire ou événement près de Saint-Dizier et du Lac du Der. Conservez les messages vocaux de vos invités.">
+  <link rel="canonical" href="https://lukac.fr/location-livre-or-audio.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Luka C">
+  <meta property="og:title" content="Location de livre d’or audio | Luka C">
+  <meta property="og:description" content="Un téléphone rétro pour enregistrer les messages vocaux et conserver les souvenirs de votre événement.">
+  <meta property="og:url" content="https://lukac.fr/location-livre-or-audio.html">
+  <link rel="stylesheet" href="assets/css/refonte-2027.css?v=20261223-1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <style>
+    .lc-audio{padding:30px 0 64px;min-height:60vh}
+    .lc-audio [hidden]{display:none}
+    .lc-rental-breadcrumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:13px;margin:0 0 28px}
+    .lc-rental-breadcrumb a:hover{color:var(--red)}
+    .lc-audio-hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:center}
+    .lc-audio-hero h1{font-size:clamp(40px,4.2vw,65px)}
+    .lc-audio-hero p:not(.lc-kicker){font-size:16px;line-height:1.75;color:var(--muted);margin:18px 0 0}
+    .lc-audio-hero__photo{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:18px;background:#f0f0f3;overflow:hidden;color:var(--red)}
+    .lc-audio-hero__photo svg{width:66px;height:66px}
+    .lc-audio-hero__photo.has-photo{aspect-ratio:auto;background:transparent;overflow:visible}
+    .lc-audio-hero__photo img{display:block;width:auto;max-width:100%;height:auto;max-height:clamp(300px,36vw,540px);object-fit:contain;border-radius:18px}
+    .lc-audio-hero__photo.has-photo svg{display:none}
+    .lc-audio-section{margin-top:42px}
+    .lc-audio-section h2{font-size:clamp(32px,3vw,48px);margin-bottom:20px}
+    .lc-audio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .lc-audio-grid--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .lc-audio-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:26px 28px;box-shadow:0 10px 24px #1515150a;min-width:0}
+    .lc-audio-card h3{margin:0 0 10px;font-size:20px;line-height:1.3}
+    .lc-audio-card p,.lc-audio-section>p:not(.lc-kicker){color:var(--muted);line-height:1.65;margin:0}
+    .lc-audio-card svg{color:var(--red);width:32px;height:32px;margin-bottom:12px}
+    .lc-audio-occasion{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding:24px 28px;background:#fff;border:1px solid var(--line);border-radius:16px}
+    .lc-audio-occasion h2{margin-bottom:10px}
+    .lc-audio-occasion p:not(.lc-kicker){color:var(--muted);line-height:1.65;margin:0}
+    .lc-audio-occasion ul{margin:0;padding-left:22px;line-height:1.9}.lc-audio-occasion li::marker{color:var(--red)}
+    @media(max-width:750px){.lc-audio-occasion{grid-template-columns:1fr;padding:20px;gap:12px}}
+    .lc-audio-contact{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 28px;border:1px solid var(--line);border-radius:16px;background:#fff}
+    .lc-audio-contact h2{margin-bottom:10px}
+    .lc-audio-contact p{color:var(--muted);margin:0}
+    .lc-audio-contact .lc-button{flex-shrink:0}
+    .lc-audio-info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start;gap:clamp(24px,4vw,48px)}
+    .lc-audio-info > section{min-width:0}
+    .lc-audio-info h2{font-size:clamp(30px,2.8vw,42px);margin-bottom:14px}
+    .lc-audio-info h3{margin:0 0 8px;font-size:17px}
+    .lc-audio-info p:not(.lc-kicker){color:var(--muted);line-height:1.65;margin:0}
+    .lc-audio-info .lc-audio-map-wrap{margin-top:16px}
+    .lc-audio-info .lc-audio-map{height:clamp(230px,22vw,280px)}
+  .lc-audio-map-wrap{margin:0;min-width:0}
+  .lc-audio-map-frame{position:relative;isolation:isolate;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#f0f0f3}
+  .lc-audio-map{height:clamp(284px,29vw,350px);width:100%;background:#eef0ee}
+  .lc-audio-map img{max-width:none;max-height:none}
+  .lc-audio-map .leaflet-tile-pane{filter:saturate(.55)}
+  .lc-audio-map .leaflet-tooltip{font-family:'DM Sans',Arial,sans-serif;font-weight:800;font-size:13px;border-radius:6px;color:var(--ink)}
+  .lc-audio-map .leaflet-control-attribution{font-size:10px}
+  .lc-audio-map-caption{display:flex;align-items:center;gap:8px;margin:9px 0 0;color:var(--muted);font-size:12px}
+  .lc-audio-map-caption::before{content:'';flex:none;width:12px;height:12px;border:2px solid var(--red);border-radius:50%;background:#e6002022}
+    .lc-audio-map-fallback{position:absolute;inset:0;z-index:1001;display:grid;place-content:center;text-align:center;padding:20px;gap:10px;background:#f0f0f3;color:var(--muted)}
+    .lc-audio-map-fallback[hidden]{display:none}
+    .lc-audio-map-fallback a{color:var(--red);font-weight:700}
+    #rental-status{color:var(--muted)}
+    @media(max-width:750px){.lc-audio{padding:20px 0 36px}.lc-rental-breadcrumb{margin-bottom:20px}.lc-audio-hero,.lc-audio-grid,.lc-audio-grid--two,.lc-audio-info{grid-template-columns:1fr}.lc-audio-section{margin-top:32px}.lc-audio-card{padding:20px}.lc-audio-contact{align-items:flex-start;flex-direction:column;padding:20px}.lc-audio-hero p:not(.lc-kicker){font-size:15px}}
+  </style>
+</head>
+<body class="lc-light">
+<header class="lc-header"><div class="lc-header__inner"><a class="lc-logo" href="index.html"><img src="assets/img/logo-lukac.png" alt="Luka C"></a><nav class="lc-nav" id="navigation" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="dj.html">DJ &amp; Animateur</a><a href="location.html" aria-current="true">Location de matériel</a><a href="contact.html">Contact</a></nav><div class="lc-header-socials" role="group" aria-label="Réseaux sociaux"><a data-social="facebook" href="https://www.facebook.com/profile.php?id=100093212362664" target="_blank" rel="noopener noreferrer" aria-label="Facebook (nouvel onglet)" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-3H14V8c0-1 .4-2 2-2h2V3.3c-.7-.2-1.6-.3-2.6-.3C12 3 10 5 10 8v2H7v3h3v8z" fill="currentColor"/></svg></a><a data-social="instagram" href="https://www.instagram.com/djlukac" target="_blank" rel="noopener noreferrer" aria-label="Instagram (nouvel onglet)" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a data-social="tiktok" href="https://www.tiktok.com/@djluka.c" target="_blank" rel="noopener noreferrer" aria-label="TikTok (nouvel onglet)" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h3c.3 2.7 1.8 4.2 4 4.5v3a8 8 0 0 1-4-1.4v7.1a5.8 5.8 0 1 1-5.8-5.8h.8v3.2a2.7 2.7 0 1 0 2 2.6z"/></svg></a><a data-social="discord" href="https://discord.gg/cUqnnTtzyD" target="_blank" rel="noopener noreferrer" aria-label="Rejoindre Le Palace sur Discord (nouvel onglet)" title="Rejoindre Le Palace sur Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52c-.21.38-.45.89-.62 1.29a18.3 18.3 0 0 0-5.62 0c-.17-.4-.42-.91-.63-1.29a19.7 19.7 0 0 0-4.89 1.53C.58 8.99-.25 13.48.17 17.91a19.9 19.9 0 0 0 6 3.04c.49-.66.93-1.36 1.31-2.1-.72-.27-1.42-.6-2.08-.99l.51-.39c4.01 1.85 8.36 1.85 12.32 0l.51.39c-.66.39-1.36.72-2.08.99.38.74.81 1.44 1.31 2.1a19.8 19.8 0 0 0 6-3.04c.49-5.14-.84-9.59-3.65-13.54ZM8.1 15.22c-1.2 0-2.18-1.1-2.18-2.45s.96-2.46 2.18-2.46c1.23 0 2.2 1.11 2.18 2.46 0 1.35-.96 2.45-2.18 2.45Zm7.8 0c-1.2 0-2.18-1.1-2.18-2.45s.96-2.46 2.18-2.46 2.2 1.11 2.18 2.46c0 1.35-.96 2.45-2.18 2.45Z"/></svg></a></div><button type="button" class="lc-menu" aria-controls="navigation" aria-expanded="false" aria-label="Ouvrir le menu">☰</button></div></header>
+<main class="lc-main">
+  <div class="lc-wrap lc-audio">
+    <nav class="lc-rental-breadcrumb" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><a href="location.html">Location de matériel</a><span aria-hidden="true">/</span><span aria-current="page">Livre d’or audio</span></nav>
+    <p id="rental-status" role="status">Chargement de la fiche…</p>
+    <div data-rental-card="audio" data-rental-detail hidden>
+      <section class="lc-audio-hero" aria-labelledby="audio-title">
+        <div><p class="lc-kicker">Location de matériel</p><h1 id="audio-title" data-rental-text="rental.audio.detail.title">Location de livre d’or audio</h1><p data-rental-text="rental.audio.detail.intro">Vos proches ont des anecdotes à raconter, des vœux à partager ou quelques mots à vous laisser. Avec ce téléphone au charme rétro, ils enregistrent leurs messages vocaux en toute simplicité. Retrouvez leurs voix après votre événement, même sans prestation DJ.</p></div>
+        <div class="lc-audio-hero__photo" data-rental-image><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2Z"/></svg></div>
+      </section>
+      <section class="lc-audio-section" aria-labelledby="audio-use-title">
+        <p class="lc-kicker">Comment ça fonctionne ?</p><h2 id="audio-use-title">Des souvenirs qui s’écoutent.</h2>
+        <div class="lc-audio-grid">
+          <article class="lc-audio-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2Z"/></svg><h3>Décrochez le téléphone</h3><p>Vos invités décrochent le combiné et attendent le signal sonore pour commencer.</p></article>
+          <article class="lc-audio-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg><h3>Laissez votre message</h3><p>Un vœu, une anecdote, un mot du cœur… chacun s’exprime librement, puis raccroche pour terminer l’enregistrement.</p></article>
+          <article class="lc-audio-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 14a2 2 0 0 1 2-2h1v7H5a2 2 0 0 1-2-2v-3ZM21 14a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2v-3Z"/></svg><h3>Réécoutez vos souvenirs</h3><p>Après l’événement, retrouvez les messages vocaux de vos proches pour revivre ces moments et les conserver.</p></article>
+        </div>
+      </section>
+      <section class="lc-audio-section lc-audio-occasion" aria-labelledby="audio-occasions-title">
+        <div><p class="lc-kicker">À chaque occasion</p><h2 id="audio-occasions-title">Plus qu’un livre d’or.</h2><p>Une animation originale pour recueillir des souvenirs spontanés, des éclats de rire et les voix de ceux qui comptent.</p></div>
+        <ul><li>Mariages et anniversaires</li><li>Départs en retraite et fêtes de famille</li><li>Soirées d’entreprise et événements associatifs</li></ul>
+      </section>
+      <div class="lc-audio-section lc-audio-info">
+        <section aria-labelledby="audio-location-title">
+          <p class="lc-kicker">Organisation de votre location</p>
+          <h2 id="audio-location-title">Une location à votre image.</h2>
+          <h3>Organisation de la location</h3>
+          <p>Nous convenons ensemble des modalités de remise et de récupération du livre d’or audio, selon le lieu et la date de votre événement.</p>
+        </section>
+        <section aria-labelledby="audio-area-title">
+          <p class="lc-kicker">À proximité de chez vous</p>
+          <h2 id="audio-area-title">Mon secteur d’intervention.</h2>
+          <p>Basé près de Saint-Dizier et du Lac du Der, je me déplace jusqu’à 50 km autour de Saint-Dizier, et au-delà selon votre projet. J’interviens notamment en Haute-Marne (52), Marne (51), Aube (10) et Meuse (55).</p>
+          <figure class="lc-audio-map-wrap">
+            <div class="lc-audio-map-frame">
+              <div class="lc-audio-map" id="audio-map" aria-label="Carte du secteur d’intervention autour de Saint-Dizier"></div>
+              <div class="lc-audio-map-fallback" id="audio-map-fallback">
+                <strong>Saint-Dizier et ses environs</strong>
+                <a href="https://www.openstreetmap.org/#map=9/48.63773/4.94892" target="_blank" rel="noopener noreferrer">Voir la carte sur OpenStreetMap →</a>
+              </div>
+            </div>
+            <figcaption class="lc-audio-map-caption">Rayon indicatif de 50 km autour de Saint-Dizier — déplacements possibles au-delà.</figcaption>
+          </figure>
+        </section>
+      </div>
+      <section class="lc-audio-section lc-audio-contact" aria-labelledby="audio-contact-title">
+        <div><h2 id="audio-contact-title">Demandez votre devis.</h2><p>Indiquez la date et le lieu de votre événement pour recevoir une proposition personnalisée.</p></div>
+        <a class="lc-button" href="location.html?materiel=audio#devis-location">Demander un devis <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+    <noscript><p>Pour découvrir le livre d’or audio, activez JavaScript ou <a href="contact.html">contactez Luka C</a>.</p></noscript>
+  </div>
+</main>
+<footer class="lc-footer lc-footer--minimal"><div class="lc-wrap lc-footer__legal"><a class="lc-logo" href="index.html" aria-label="Luka C — Accueil"><img src="assets/img/logo-lukac.png" alt="Luka C" loading="lazy"></a><nav aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Politique de confidentialité</a></nav></div><div class="lc-wrap lc-footer__bottom">© 2026 Luka C — Tous droits réservés</div></footer>
+<script src="assets/js/refonte-2027.js?v=1"></script>
+<script src="assets/js/rental.js?v=3"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<script>
+  (() => {
+    const element = document.getElementById('audio-map');
+    const fallback = document.getElementById('audio-map-fallback');
+    if (!element || !window.L) return;
+    const init = () => {
+      const centre = [48.63773, 4.94892];
+      const rayon = 50000; // 50 km indicatifs, pas une limite de déplacement.
+      const map = L.map(element, {
+        center: centre,
+        zoom: 8,
+        scrollWheelZoom: false,
+        dragging: false,
+        touchZoom: false,
+        doubleClickZoom: false,
+        boxZoom: false,
+        zoomSnap: 0.25,
+        zoomDelta: 1,
+        minZoom: 5,
+        maxZoom: 13
+      });
+      const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19,
+        referrerPolicy: 'strict-origin-when-cross-origin'
+      });
+      let tileError = false;
+      tiles.on('tileerror', () => { tileError = true; });
+      tiles.once('load', () => { if (!tileError) fallback.hidden = true; });
+      const zone = L.circle(centre, {
+        radius: rayon, color: '#e60020', fillColor: '#e60020',
+        fillOpacity: 0.12, weight: 2, interactive: false
+      }).addTo(map);
+      L.circleMarker(centre, {
+        radius: 6, color: '#fff', weight: 2, fillColor: '#e60020',
+        fillOpacity: 1, interactive: false
+      }).addTo(map).bindTooltip('Saint-Dizier', {
+        permanent: true, direction: 'top', offset: [0,-5]
+      });
+      map.fitBounds(zone.getBounds(), { padding: [18, 18], animate: false });
+      tiles.addTo(map);
+      L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
+      if ('ResizeObserver' in window) {
+        let width = element.clientWidth;
+        let height = element.clientHeight;
+        new ResizeObserver(() => {
+          if (element.clientWidth === width && element.clientHeight === height) return;
+          width = element.clientWidth;
+          height = element.clientHeight;
+          map.invalidateSize();
+          map.fitBounds(zone.getBounds(), { padding: [18, 18], animate: false });
+        }).observe(element);
+      }
+    };
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          observer.disconnect();
+          init();
+        }
+      }, { rootMargin: '100px' });
+      observer.observe(element);
+    } else {
+      const detail = element.closest('[data-rental-detail]');
+      if (!detail || !detail.hidden) init();
+      else if ('MutationObserver' in window) {
+        const observer = new MutationObserver(() => {
+          if (!detail.hidden) { observer.disconnect(); init(); }
+        });
+        observer.observe(detail, { attributes: true, attributeFilter: ['hidden'] });
+      }
+    }
+  })();
+</script>
+<script src="/assets/js/social-links.js?v=2"></script>
+</body></html>
