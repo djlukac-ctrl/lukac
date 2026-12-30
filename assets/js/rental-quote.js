@@ -13,6 +13,118 @@
   const requestedItem = new URLSearchParams(location.search).get('materiel');
   let busy = false;
 
+  const dateInput = form.elements.event_date;
+  // Format ISO explicite, indépendamment du navigateur.
+  const parisParts = new Intl.DateTimeFormat('fr-FR', {timeZone:'Europe/Paris', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date());
+  const part = type => parisParts.find(p => p.type === type).value;
+  let todayIso = part('year') + '-' + part('month') + '-' + part('day');
+  let reserved = {photobooth:new Set(),audio:new Set()};
+  let calendarReady = false, calendarBusy = false;
+  const monthNames = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  const weekdays = ['L','M','M','J','V','S','D'];
+  const toIso = (y,m,d) => String(y).padStart(4,'0') + '-' + String(m).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+  const dateLabel = iso => {const [y,m,d] = iso.split('-').map(Number);return new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(y,m-1,d));};
+  const [initialYear,initialMonth] = todayIso.split('-').map(Number);
+  let viewYear = initialYear, viewMonth = initialMonth;
+  const picker = document.createElement('div');
+  picker.className = 'lukac-date-picker';
+  const trigger = document.createElement('button');
+  trigger.type = 'button'; trigger.id = 'rental-date-trigger'; trigger.className = 'lukac-date-trigger';
+  trigger.setAttribute('aria-expanded','false');
+  trigger.setAttribute('aria-controls','rental-calendar');
+  const feedback = document.createElement('div');
+  feedback.className = 'lukac-date-feedback'; feedback.setAttribute('aria-live','polite');
+  const calendarPanel = document.createElement('div');
+  calendarPanel.className = 'lukac-calendar'; calendarPanel.id = 'rental-calendar'; calendarPanel.hidden = true;
+  picker.append(trigger, calendarPanel, feedback);
+  dateInput.insertAdjacentElement('afterend',picker);
+  dateInput.type = 'hidden'; dateInput.removeAttribute('required');
+  const dateLabelNode = form.querySelector('label[for="rental-date"]');
+  if (dateLabelNode) dateLabelNode.htmlFor = trigger.id;
+
+  const selectedEquipment = () => [camera.checked && !camera.disabled ? 'photobooth' : null, audio.checked && !audio.disabled ? 'audio' : null].filter(Boolean);
+  const isReserved = iso => selectedEquipment().some(item => reserved[item].has(iso));
+  const isAvailable = iso => !!iso && iso >= todayIso && !isReserved(iso);
+  function closeCalendar() {calendarPanel.hidden = true;trigger.setAttribute('aria-expanded','false');}
+  function updateCalendar(notice = '') {
+    const chosen = selectedEquipment().length > 0;
+    trigger.disabled = !chosen || !calendarReady || calendarBusy;
+    if (dateInput.value && (!chosen || !isAvailable(dateInput.value))) {
+      dateInput.value = '';
+      notice = chosen ? 'Cette date n’est plus disponible pour le matériel choisi.' : '';
+    }
+    trigger.textContent = dateInput.value ? dateLabel(dateInput.value) : 'Choisir une date disponible';
+    feedback.className = 'lukac-date-feedback' + (notice ? ' is-error' : dateInput.value ? ' is-ok' : '');
+    feedback.textContent = notice || (!chosen ? 'Sélectionnez d’abord le matériel souhaité.' : dateInput.value ? (preview ? 'Date de test — aucune réservation.' : '✓ Date disponible selon le calendrier.') : '');
+    if (trigger.disabled) closeCalendar();
+    else if (!calendarPanel.hidden) renderCalendar();
+  }
+  function applyReserved(data) {
+    if (!data || !Array.isArray(data.photobooth) || !Array.isArray(data.audio)) throw new Error('Dates unavailable');
+    reserved = {photobooth:new Set(data.photobooth), audio:new Set(data.audio)};
+    calendarReady = true;
+    updateCalendar();
+  }
+  function renderCalendar() {
+    const first = new Date(viewYear,viewMonth-1,1);
+    const count = new Date(viewYear,viewMonth,0).getDate();
+    const prefix = toIso(viewYear,viewMonth,1).slice(0,7);
+    const blocked = new Set(selectedEquipment().flatMap(item=>[...reserved[item]].filter(iso=>iso.startsWith(prefix))));
+    const [ty,tm] = todayIso.split('-').map(Number);
+    calendarPanel.innerHTML = '<div class="lukac-calendar__head"><button type="button" class="lukac-calendar__nav" data-cal-prev aria-label="Mois précédent">‹</button><div class="lukac-calendar__title"></div><button type="button" class="lukac-calendar__nav" data-cal-next aria-label="Mois suivant">›</button></div><div class="lukac-calendar__status"></div><div class="lukac-calendar__weekdays"></div><div class="lukac-calendar__days"></div><div class="lukac-calendar__legend"><span><i></i> Disponible</span><span class="off"><i></i> Réservée</span></div>';
+    calendarPanel.querySelector('.lukac-calendar__title').textContent = monthNames[viewMonth-1] + ' ' + viewYear;
+    calendarPanel.querySelector('.lukac-calendar__status').textContent = preview ? 'Calendrier de test' : blocked.size ? blocked.size + ' date(s) indisponible(s) pour le matériel choisi' : 'Toutes les dates futures sont disponibles ce mois-ci';
+    const week = calendarPanel.querySelector('.lukac-calendar__weekdays');
+    weekdays.forEach(day=>{const el=document.createElement('span');el.textContent=day;week.append(el);});
+    const days = calendarPanel.querySelector('.lukac-calendar__days');
+    const offset = (first.getDay()+6)%7;
+    for(let i=0;i<offset;i++){const blank=document.createElement('span');blank.className='lukac-calendar__empty';days.append(blank);}
+    for(let d=1;d<=count;d++){
+      const iso = toIso(viewYear,viewMonth,d);
+      const el = document.createElement('button');
+      el.type='button'; el.textContent=String(d);
+      const available = isAvailable(iso);
+      el.className = available ? 'lukac-calendar__day' : 'lukac-calendar__day--unavailable' + (isReserved(iso) && iso >= todayIso ? ' lukac-calendar__day--reserved' : '');
+      if(iso===todayIso) el.classList.add('lukac-calendar__day--today');
+      if(iso===dateInput.value) el.classList.add('is-selected');
+      el.disabled = !available;
+      el.setAttribute('aria-label',dateLabel(iso)+(available?' — disponible':iso<todayIso?' — date passée':' — indisponible'));
+      el.setAttribute('aria-pressed',String(iso===dateInput.value));
+      if(available) el.addEventListener('click',()=>{dateInput.value=iso;closeCalendar();updateCalendar();trigger.focus();});
+      days.append(el);
+    }
+    const prev=calendarPanel.querySelector('[data-cal-prev]'), next=calendarPanel.querySelector('[data-cal-next]');
+    prev.disabled = viewYear*12+viewMonth<=ty*12+tm;
+    next.disabled = viewYear>=9999&&viewMonth===12;
+    prev.addEventListener('click',()=>{if(--viewMonth===0){viewMonth=12;viewYear--;}renderCalendar();calendarPanel.querySelector('[data-cal-prev]').focus();});
+    next.addEventListener('click',()=>{if(++viewMonth===13){viewMonth=1;viewYear++;}renderCalendar();calendarPanel.querySelector('[data-cal-next]').focus();});
+  }
+  trigger.addEventListener('click', async () => {
+    if (!calendarPanel.hidden) {closeCalendar();return;}
+    calendarBusy = true;updateCalendar();
+    try {
+      if (preview) {
+        const response = await fetch('api/site-data.php', {credentials:'same-origin',cache:'no-store'});
+        if(!response.ok) throw new Error('Dates unavailable');
+        const data = await response.json(); applyReserved(data.rental_reserved_dates);
+      } else {
+        await loadConfig();
+      }
+      calendarBusy=false;updateCalendar();
+      if (!selectedEquipment().length) return;
+      calendarPanel.hidden=false;trigger.setAttribute('aria-expanded','true');renderCalendar();
+      calendarPanel.querySelector('.lukac-calendar__day:not(:disabled)')?.focus();
+    } catch (_) {
+      calendarBusy=false;updateCalendar('Impossible d’actualiser les disponibilités. Réessayez.');
+    }
+  });
+  document.addEventListener('click',event=>{if(!picker.contains(event.target))closeCalendar();});
+  picker.addEventListener('keydown',event=>{if(event.key==='Escape'){closeCalendar();trigger.focus();}});
+  camera.addEventListener('change',()=>updateCalendar());
+  audio.addEventListener('change',()=>updateCalendar());
+  updateCalendar();
+
+
   function message(text, type = '') {
     status.textContent = text;
     status.className = type ? 'is-' + type : '';
@@ -44,7 +156,8 @@
     const data = await response.json();
     if (!response.ok || !data.csrf || !data.items) throw new Error('Form unavailable');
     form.elements.csrf.value = data.csrf;
-    form.elements.event_date.min = data.today;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(data.today)) todayIso = data.today;
+    applyReserved(data.reserved_dates);
     return data.items;
   }
 
@@ -54,7 +167,8 @@
       if (preview) {
         const response = await fetch('api/site-data.php', { credentials: 'same-origin', cache: 'no-store' });
         if (!response.ok) throw new Error('Form unavailable');
-        const {content} = await response.json();
+        const {content, rental_reserved_dates} = await response.json();
+        applyReserved(rental_reserved_dates);
         if (!content) throw new Error('Form unavailable');
         items = {photobooth: String(content['rental.photobooth.published'] ?? '1') === '1', audio: String(content['rental.audio.published'] ?? '1') === '1'};
       } else {
@@ -68,6 +182,7 @@
       if (requestedItem === 'audio' && !audio.disabled) audio.checked = true;
       fields.disabled = false;
       updatePrints();
+      updateCalendar();
       message(preview ? 'Prévisualisation : aucune demande ne sera transmise.' : '');
     } catch (_) {
       message('Le formulaire est momentanément indisponible. Vous pouvez me contacter directement.', 'error');
@@ -80,6 +195,12 @@
     if (!camera.checked && !audio.checked) {
       message('Sélectionnez au moins un matériel.', 'error');
       status.scrollIntoView({block:'center'});
+      return;
+    }
+    if (!calendarReady || !isAvailable(dateInput.value)) {
+      updateCalendar('Choisissez une date disponible pour le matériel souhaité.');
+      trigger.scrollIntoView({block:'center'});
+      trigger.focus();
       return;
     }
     if (!form.reportValidity()) return;
@@ -100,15 +221,18 @@
           message('Le matériel sélectionné a changé. Vérifiez votre demande.', 'error');
           return;
         }
-        if (!form.reportValidity()) return;
+        if (!isAvailable(dateInput.value) || !form.reportValidity()) { updateCalendar('Choisissez une date disponible.'); return; }
         response = await send();
       }
       const result = await response.json();
       if (response.ok && result.ok === true) {
         form.reset();
+        dateInput.value = '';
         updatePrints();
+        updateCalendar();
         message('Merci ! Votre demande de devis a bien été enregistrée. Je reviendrai vers vous dès que possible.', 'success');
       } else {
+        if (response.status === 409 && result.reserved_dates) applyReserved(result.reserved_dates);
         message(result.message || 'La demande n’a pas pu être confirmée. Veuillez réessayer.', 'error');
       }
     } catch (_) {
