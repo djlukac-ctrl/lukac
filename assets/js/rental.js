@@ -39,6 +39,7 @@
       card.hidden = false;
       count++;
     });
+    if (location.hash === '#devis-location') requestAnimationFrame(() => document.getElementById('devis-location')?.scrollIntoView());
     setStatus(count ? '' : (isDetail ? 'Cet article n’est pas actuellement présenté. Contactez-nous pour votre projet.' : 'Aucun article n’est actuellement présenté. Contactez-nous pour votre projet.'));
   }).catch(() => { setStatus(isDetail ? 'Cette fiche est momentanément indisponible. Contactez-nous pour votre projet.' : 'Le catalogue est momentanément indisponible. Contactez-nous pour votre projet.'); });
   fetch('api/visit.php', { method: 'POST', credentials: 'same-origin', cache: 'no-store', keepalive: true }).catch(() => {});
