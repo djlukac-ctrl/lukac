@@ -43,8 +43,13 @@
     .lc-pb-contact h2{margin-bottom:10px}
     .lc-pb-contact p{color:var(--muted);margin:0}
     .lc-pb-contact .lc-button{flex-shrink:0}
-    .lc-pb-area{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:clamp(24px,4vw,48px)}
-    .lc-pb-area p:not(.lc-kicker){color:var(--muted);line-height:1.75;margin:0}
+    .lc-pb-info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start;gap:clamp(24px,4vw,48px)}
+    .lc-pb-info > section{min-width:0}
+    .lc-pb-info h2{font-size:clamp(30px,2.8vw,42px);margin-bottom:14px}
+    .lc-pb-info h3{margin:0 0 8px;font-size:17px}
+    .lc-pb-info p:not(.lc-kicker){color:var(--muted);line-height:1.65;margin:0}
+    .lc-pb-info .lc-pb-map-wrap{margin-top:16px}
+    .lc-pb-info .lc-pb-map{height:clamp(230px,22vw,280px)}
   .lc-pb-map-wrap{margin:0;min-width:0}
   .lc-pb-map-frame{position:relative;isolation:isolate;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#f0f0f3}
   .lc-pb-map{height:clamp(284px,29vw,350px);width:100%;background:#eef0ee}
@@ -58,7 +63,7 @@
     .lc-pb-map-fallback[hidden]{display:none}
     .lc-pb-map-fallback a{color:var(--red);font-weight:700}
     #rental-status{color:var(--muted)}
-    @media(max-width:750px){.lc-photobooth{padding:20px 0 36px}.lc-rental-breadcrumb{margin-bottom:20px}.lc-pb-hero,.lc-pb-grid,.lc-pb-grid--two,.lc-pb-area{grid-template-columns:1fr}.lc-pb-section{margin-top:32px}.lc-pb-card{padding:20px}.lc-pb-contact{align-items:flex-start;flex-direction:column;padding:20px}.lc-pb-hero p:not(.lc-kicker){font-size:15px}}
+    @media(max-width:750px){.lc-photobooth{padding:20px 0 36px}.lc-rental-breadcrumb{margin-bottom:20px}.lc-pb-hero,.lc-pb-grid,.lc-pb-grid--two,.lc-pb-info{grid-template-columns:1fr}.lc-pb-section{margin-top:32px}.lc-pb-card{padding:20px}.lc-pb-contact{align-items:flex-start;flex-direction:column;padding:20px}.lc-pb-hero p:not(.lc-kicker){font-size:15px}}
   </style>
 </head>
 <body class="lc-light">
@@ -88,27 +93,29 @@
         </div>
         <p style="margin-top:16px">Une fois les tirages épuisés, vos invités peuvent continuer à prendre des photos en version numérique.</p>
       </section>
-      <section class="lc-pb-section" aria-labelledby="pb-location-title">
-        <p class="lc-kicker">Organisation de votre location</p><h2 id="pb-location-title">Une installation prise en charge.</h2>
-        <article class="lc-pb-card"><h3>Livraison, montage et récupération</h3><p>Je livre et installe le photobooth sur le lieu de votre événement. Les horaires de livraison et de récupération sont convenus ensemble.</p></article>
-      </section>
-      <section class="lc-pb-section lc-pb-area" aria-labelledby="pb-area-title">
-        <div>
+      <div class="lc-pb-section lc-pb-info">
+        <section aria-labelledby="pb-location-title">
+          <p class="lc-kicker">Organisation de votre location</p>
+          <h2 id="pb-location-title">Une installation prise en charge.</h2>
+          <h3>Livraison, montage et récupération</h3>
+          <p>Je livre et installe le photobooth sur le lieu de votre événement. Les horaires de livraison et de récupération sont convenus ensemble.</p>
+        </section>
+        <section aria-labelledby="pb-area-title">
           <p class="lc-kicker">À proximité de chez vous</p>
           <h2 id="pb-area-title">Mon secteur d’intervention.</h2>
           <p>Basé près de Saint-Dizier et du Lac du Der, je me déplace jusqu’à 50 km autour de Saint-Dizier, et au-delà selon votre projet. J’interviens notamment en Haute-Marne (52), Marne (51), Aube (10) et Meuse (55).</p>
-        </div>
-        <figure class="lc-pb-map-wrap">
-          <div class="lc-pb-map-frame">
-            <div class="lc-pb-map" id="photobooth-map" aria-label="Carte du secteur d’intervention autour de Saint-Dizier"></div>
-            <div class="lc-pb-map-fallback" id="photobooth-map-fallback">
-              <strong>Saint-Dizier et ses environs</strong>
-              <a href="https://www.openstreetmap.org/#map=9/48.63773/4.94892" target="_blank" rel="noopener noreferrer">Voir la carte sur OpenStreetMap →</a>
+          <figure class="lc-pb-map-wrap">
+            <div class="lc-pb-map-frame">
+              <div class="lc-pb-map" id="photobooth-map" aria-label="Carte du secteur d’intervention autour de Saint-Dizier"></div>
+              <div class="lc-pb-map-fallback" id="photobooth-map-fallback">
+                <strong>Saint-Dizier et ses environs</strong>
+                <a href="https://www.openstreetmap.org/#map=9/48.63773/4.94892" target="_blank" rel="noopener noreferrer">Voir la carte sur OpenStreetMap →</a>
+              </div>
             </div>
-          </div>
-          <figcaption class="lc-pb-map-caption">Rayon indicatif de 50 km autour de Saint-Dizier — déplacements possibles au-delà.</figcaption>
-        </figure>
-      </section>
+            <figcaption class="lc-pb-map-caption">Rayon indicatif de 50 km autour de Saint-Dizier — déplacements possibles au-delà.</figcaption>
+          </figure>
+        </section>
+      </div>
       <section class="lc-pb-section lc-pb-contact" aria-labelledby="pb-contact-title">
         <div><h2 id="pb-contact-title">Parlons de votre projet.</h2><p>Contactez-moi pour connaître les disponibilités et préparer votre location.</p></div>
         <a class="lc-button" href="contact.html#contact-form">Me contacter <span aria-hidden="true">→</span></a>
