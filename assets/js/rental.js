@@ -1,6 +1,7 @@
 (() => {
   const cards = [...document.querySelectorAll('[data-rental-card]')];
   if (!cards.length) return;
+  const isDetail = cards.some(card => card.hasAttribute('data-rental-detail'));
   const status = document.getElementById('rental-status');
   const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/gi, '').toLowerCase();
   const percent = value => value == null || value === '' || !Number.isFinite(Number(value)) ? 50 : Math.max(0, Math.min(100, Number(value)));
@@ -29,7 +30,7 @@
       const frame = card.querySelector('[data-rental-image]');
       if (path) {
         const image = new Image();
-        image.alt = card.querySelector('h2').textContent.trim();
+        image.alt = card.querySelector('h1, h2').textContent.trim();
         image.decoding = 'async';
         image.style.objectPosition = percent(custom ? content[key + '.position_x'] : fallback.x) + '% ' + percent(custom ? content[key + '.position_y'] : fallback.y) + '%';
         image.addEventListener('load', () => { frame.append(image); frame.classList.add('has-photo'); });
@@ -38,7 +39,7 @@
       card.hidden = false;
       count++;
     });
-    setStatus(count ? '' : 'Aucun article n’est actuellement présenté. Contactez-nous pour votre projet.');
-  }).catch(() => { setStatus('Le catalogue est momentanément indisponible. Contactez-nous pour votre projet.'); });
+    setStatus(count ? '' : (isDetail ? 'Cet article n’est pas actuellement présenté. Contactez-nous pour votre projet.' : 'Aucun article n’est actuellement présenté. Contactez-nous pour votre projet.'));
+  }).catch(() => { setStatus(isDetail ? 'Cette fiche est momentanément indisponible. Contactez-nous pour votre projet.' : 'Le catalogue est momentanément indisponible. Contactez-nous pour votre projet.'); });
   fetch('api/visit.php', { method: 'POST', credentials: 'same-origin', cache: 'no-store', keepalive: true }).catch(() => {});
 })();
