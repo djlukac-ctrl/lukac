@@ -95,6 +95,10 @@
         if (path) el.src = path;
         el.style.objectFit = 'cover';
         el.style.objectPosition = position;
+        if (key === 'home.hero.image') {
+          el.style.setProperty('--home-crop-x', `${x}%`);
+          el.style.setProperty('--home-crop-y', `${y}%`);
+        }
       } else {
         queueBackgroundImage(el, path, position);
       }
