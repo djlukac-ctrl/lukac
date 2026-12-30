@@ -43,6 +43,12 @@
   if (dateLabelNode) dateLabelNode.htmlFor = trigger.id;
 
   const selectedEquipment = () => [camera.checked && !camera.disabled ? 'photobooth' : null, audio.checked && !audio.disabled ? 'audio' : null].filter(Boolean);
+  const equipmentNames = {photobooth:'Photobooth', audio:'Livre d’or audio'};
+  const availableEquipment = iso => iso >= todayIso ? selectedEquipment().filter(item => !reserved[item].has(iso)) : [];
+  const isPartiallyAvailable = iso => {
+    const count = availableEquipment(iso).length;
+    return count > 0 && count < selectedEquipment().length;
+  };
   const isReserved = iso => selectedEquipment().some(item => reserved[item].has(iso));
   const isAvailable = iso => !!iso && iso >= todayIso && !isReserved(iso);
   function closeCalendar() {calendarPanel.hidden = true;trigger.setAttribute('aria-expanded','false');}
@@ -91,15 +97,64 @@
     calendarPanel.style.left = Math.max(left + gap, Math.min(x, left + width - gap - panel.width)) + 'px';
     calendarPanel.style.top = Math.max(minTop, Math.min(y, bottom - panel.height)) + 'px';
   }
+  function showPartialDate(iso) {
+    if (!isPartiallyAvailable(iso)) return;
+    const available = availableEquipment(iso);
+    const unavailable = selectedEquipment().filter(item => !available.includes(item));
+    const details = calendarPanel.querySelector('.lukac-calendar__details');
+    calendarPanel.querySelectorAll('.lukac-calendar__day--partial').forEach(day => {
+      day.classList.toggle('is-inspected', day.dataset.date === iso);
+      day.setAttribute('aria-expanded', String(day.dataset.date === iso));
+    });
+    details.hidden = false;
+    details.replaceChildren();
+    const title = document.createElement('strong');
+    title.textContent = dateLabel(iso);
+    const yes = document.createElement('div');
+    yes.className = 'lukac-calendar__availability is-available';
+    yes.textContent = '✓ ' + available.map(item=>equipmentNames[item]).join(', ') + ' : disponible';
+    const no = document.createElement('div');
+    no.className = 'lukac-calendar__availability is-unavailable';
+    no.textContent = '✕ ' + unavailable.map(item=>equipmentNames[item]).join(', ') + ' : réservé';
+    const continueButton = document.createElement('button');
+    continueButton.type = 'button';
+    continueButton.className = 'lukac-calendar__continue';
+    continueButton.textContent = 'Choisir uniquement : ' + available.map(item=>equipmentNames[item]).join(', ');
+    continueButton.addEventListener('click', () => {
+      if (!isPartiallyAvailable(iso)) return;
+      const keep = availableEquipment(iso);
+      if (!keep.includes('photobooth')) camera.checked = false;
+      if (!keep.includes('audio')) audio.checked = false;
+      dateInput.value = iso;
+      closeCalendar();
+      updatePrints();
+      updateCalendar();
+      feedback.textContent = '✓ ' + keep.map(item=>equipmentNames[item]).join(', ') + ' uniquement — date disponible.';
+      trigger.focus({preventScroll:true});
+    });
+    details.append(title,yes,no,continueButton);
+    positionCalendar();
+    const panelRect = calendarPanel.getBoundingClientRect();
+    const detailsRect = details.getBoundingClientRect();
+    if (detailsRect.bottom > panelRect.bottom - 8) calendarPanel.scrollTop += detailsRect.bottom - panelRect.bottom + 12;
+    continueButton.focus({preventScroll:true});
+  }
   function renderCalendar() {
     const first = new Date(viewYear,viewMonth-1,1);
     const count = new Date(viewYear,viewMonth,0).getDate();
     const prefix = toIso(viewYear,viewMonth,1).slice(0,7);
     const blocked = new Set(selectedEquipment().flatMap(item=>[...reserved[item]].filter(iso=>iso.startsWith(prefix))));
+    const partialCount = [...blocked].filter(isPartiallyAvailable).length;
+    const fullyBlocked = blocked.size - partialCount;
+    const monthSummary = [
+      partialCount ? partialCount + ' date(s) partiellement disponible(s)' : '',
+      fullyBlocked ? fullyBlocked + ' date(s) indisponible(s)' : ''
+    ].filter(Boolean).join(' · ');
     const [ty,tm] = todayIso.split('-').map(Number);
-    calendarPanel.innerHTML = '<div class="lukac-calendar__head"><button type="button" class="lukac-calendar__nav" data-cal-prev aria-label="Mois précédent">‹</button><div class="lukac-calendar__title"></div><button type="button" class="lukac-calendar__nav" data-cal-next aria-label="Mois suivant">›</button></div><div class="lukac-calendar__status"></div><div class="lukac-calendar__weekdays"></div><div class="lukac-calendar__days"></div><div class="lukac-calendar__legend"><span><i></i> Disponible</span><span class="off"><i></i> Réservée</span></div>';
+    calendarPanel.innerHTML = '<div class="lukac-calendar__head"><button type="button" class="lukac-calendar__nav" data-cal-prev aria-label="Mois précédent">‹</button><div class="lukac-calendar__title"></div><button type="button" class="lukac-calendar__nav" data-cal-next aria-label="Mois suivant">›</button></div><div class="lukac-calendar__status"></div><div class="lukac-calendar__weekdays"></div><div class="lukac-calendar__days"></div><div class="lukac-calendar__legend"><span><i></i> Disponible</span><span class="partial"><i></i> Partiellement disponible</span><span class="off"><i></i> Réservée</span></div><div class="lukac-calendar__details" id="rental-calendar-details" hidden></div>';
     calendarPanel.querySelector('.lukac-calendar__title').textContent = monthNames[viewMonth-1] + ' ' + viewYear;
-    calendarPanel.querySelector('.lukac-calendar__status').textContent = preview ? 'Calendrier de test' : blocked.size ? blocked.size + ' date(s) indisponible(s) pour le matériel choisi' : 'Toutes les dates futures sont disponibles ce mois-ci';
+    calendarPanel.querySelector('.lukac-calendar__status').textContent = preview ? 'Calendrier de test' : monthSummary || 'Toutes les dates futures sont disponibles ce mois-ci';
+    calendarPanel.querySelector('.lukac-calendar__legend .partial').hidden = selectedEquipment().length < 2;
     const week = calendarPanel.querySelector('.lukac-calendar__weekdays');
     weekdays.forEach(day=>{const el=document.createElement('span');el.textContent=day;week.append(el);});
     const days = calendarPanel.querySelector('.lukac-calendar__days');
@@ -110,13 +165,21 @@
       const el = document.createElement('button');
       el.type='button'; el.textContent=String(d);
       const available = isAvailable(iso);
-      el.className = available ? 'lukac-calendar__day' : 'lukac-calendar__day--unavailable' + (isReserved(iso) && iso >= todayIso ? ' lukac-calendar__day--reserved' : '');
+      const partial = isPartiallyAvailable(iso);
+      el.className = partial ? 'lukac-calendar__day lukac-calendar__day--partial' : available ? 'lukac-calendar__day' : 'lukac-calendar__day--unavailable' + (isReserved(iso) && iso >= todayIso ? ' lukac-calendar__day--reserved' : '');
       if(iso===todayIso) el.classList.add('lukac-calendar__day--today');
       if(iso===dateInput.value) el.classList.add('is-selected');
-      el.disabled = !available;
-      el.setAttribute('aria-label',dateLabel(iso)+(available?' — disponible':iso<todayIso?' — date passée':' — indisponible'));
-      el.setAttribute('aria-pressed',String(iso===dateInput.value));
-      if(available) el.addEventListener('click',()=>{dateInput.value=iso;closeCalendar();updateCalendar();trigger.focus();});
+      el.disabled = !available && !partial;
+      el.setAttribute('aria-label',dateLabel(iso)+(available?' — disponible':partial?' — disponibilité partielle : '+availableEquipment(iso).map(item=>equipmentNames[item]).join(', ')+' disponible':iso<todayIso?' — date passée':' — indisponible'));
+      if (partial) {
+        el.dataset.date = iso;
+        el.setAttribute('aria-controls','rental-calendar-details');
+        el.setAttribute('aria-expanded','false');
+        el.addEventListener('click',()=>showPartialDate(iso));
+      } else {
+        el.setAttribute('aria-pressed',String(iso===dateInput.value));
+        if(available) el.addEventListener('click',()=>{dateInput.value=iso;closeCalendar();updateCalendar();trigger.focus();});
+      }
       days.append(el);
     }
     const prev=calendarPanel.querySelector('[data-cal-prev]'), next=calendarPanel.querySelector('[data-cal-next]');
